@@ -175,6 +175,7 @@ Notas sobre el orden:
 | — | Generador de islas propio en C#; no se usa el asset comercial. | — | GDD §9.4, §13.3 |
 | — | Ruta principal, checkpoints, personajes, acertijos principales y transformaciones narrativas se diseñan a mano. | — | GDD §9.2 |
 | — | Guardado basado en eventos (no cada frame), con identificadores estables y escritura segura (temporal + reemplazo). | — | GDD §8 |
+| D-24 | **Excepción a GDD §9.2 (ruta cambiante).** En el prototipo, al resolver el acertijo de las tres luces, las islas intermedias de la ruta principal se reordenan con generación procedural: semilla **fija** (reproducible), islas ancla fijas (`Paso_1`, `Isla_Cristales`, `Isla_Destino`) y cada salto validado contra las métricas reales del protagonista con margen de seguridad. La disposición inicial es sencilla y determinista. El guardián lo justifica en la historia («aquí todo está en constante cambio»). Implica crear `01_Scripts/Procedural` (T-0.3.5). | 2026-10-30 | Usuaria |
 
 ---
 
@@ -207,8 +208,8 @@ Comprobado por inspección de archivos (no se abrió el Editor ni se ejecutó Pl
 
 | # | Tipo | Hallazgo | Acción propuesta |
 |---|---|---|---|
-| H-01 | Configuración | `EditorBuildSettings` apunta a `Assets/Scenes/SampleScene.unity`, pero la escena está en `Assets/00_Scenes/`. El GUID coincide, por lo que Unity probablemente lo resuelva, pero hay que verificarlo en el Editor. | T-0.3 |
-| H-02 | Organización | Existe la carpeta vacía `Assets/Scenes` duplicando a `Assets/00_Scenes`. | T-0.3 |
+| H-01 | Configuración | **RESUELTO (2026-10-29).** `EditorBuildSettings` apunta a `Assets/Scenes/SampleScene.unity`, pero la escena está en `Assets/00_Scenes/`. El GUID coincide y la verificación en el Editor (T-0.3.2) confirmó que la Scene List muestra `00_Scenes/SampleScene` habilitada en el índice 0; no hizo falta ningún cambio. | T-0.3.2 |
+| H-02 | Organización | **RESUELTO (2026-10-29).** Existía la carpeta vacía `Assets/Scenes` duplicando a `Assets/00_Scenes`; se eliminó tras verificar que estaba vacía (T-0.3.3). | T-0.3.3 |
 | H-03 | Dependencias | El GDD §13.2 presenta Splines como instalado; solo llega de forma indirecta por Cinemachine. Funciona, pero si se usa directamente conviene **decidir** si declararlo en el manifiesto (no se cambia sin aprobación). | T-0.2, D-16 |
 | H-04 | Entrada | `Interact` usa interacción **Hold**; el GDD pide una activación por pulsación salvo diseño específico. Hay acciones sobrantes (Attack, Crouch, Previous, Next) que no corresponden al diseño. | T-2.1, D-06 |
 | H-05 | Dependencias | Paquetes no previstos por el GDD (Visual Scripting, Multiplayer Center, collab-proxy, AI Navigation). El GDD pide evitar dependencias innecesarias. | D-16, T-0.2 |
@@ -227,15 +228,15 @@ Comprobado por inspección de archivos (no se abrió el Editor ni se ejecutó Pl
 
 ## ETAPA 0 — Preparación y organización del proyecto
 
-### [ ] T-0.1 — Verificación del entorno base
+### [x] T-0.1 — Verificación del entorno base
 - **Prioridad:** `OBL`
 - **Descripción:** Confirmar versión de editor, pipeline, plataforma y que el proyecto abre sin errores.
 - **Subtareas:**
   - [x] T-0.1.1 Confirmar versión de editor (6000.5.5f1) en `ProjectVersion.txt`.
   - [x] T-0.1.2 Confirmar URP asignado en Graphics/Quality (`PC_RPAsset`, `Mobile_RPAsset`).
   - [x] T-0.1.3 Confirmar Input System activo como único manejador (`activeInputHandler: 1`).
-  - [ ] T-0.1.4 Abrir el proyecto en el Editor y comprobar consola sin errores ni advertencias.
-  - [ ] T-0.1.5 Confirmar que la plataforma activa de build es Windows (Standalone).
+  - [x] T-0.1.4 Abrir el proyecto en el Editor y comprobar consola sin errores ni advertencias. *Evidencia:* verificado por la usuaria en el Editor (2026-10-29): el proyecto abre, la consola no muestra errores ni advertencias y se entró y salió de Play Mode correctamente.
+  - [x] T-0.1.5 Confirmar que la plataforma activa de build es Windows (Standalone). *Evidencia:* verificado por la usuaria en Build Profiles del Editor (2026-10-29): Windows es la plataforma activa.
 - **Dependencias:** —
 - **Criterios de aceptación:** El proyecto abre sin errores en la consola; plataforma Windows activa.
 - **Pruebas:** Abrir el Editor, limpiar consola, entrar y salir de Play Mode con `SampleScene`.
@@ -257,8 +258,8 @@ Comprobado por inspección de archivos (no se abrió el Editor ni se ejecutó Pl
 - **Descripción:** Corregir la referencia de Build Settings y eliminar duplicados/residuos con aprobación.
 - **Subtareas:**
   - [x] T-0.3.1 Crear estructura de carpetas numeradas en `Assets/` (existente).
-  - [ ] T-0.3.2 Verificar en Build Settings qué ruta muestra la escena (H-01) y corregirla.
-  - [ ] T-0.3.3 Decidir y, con aprobación, eliminar `Assets/Scenes` vacía (H-02).
+  - [x] T-0.3.2 Verificar en Build Settings qué ruta muestra la escena (H-01) y corregirla. *Evidencia:* verificado por la usuaria en el Editor (2026-10-29): la Scene List muestra `00_Scenes/SampleScene` habilitada en el índice 0. La ruta es correcta y no fue necesario modificarla.
+  - [x] T-0.3.3 Decidir y, con aprobación, eliminar `Assets/Scenes` vacía (H-02). *Evidencia:* la usuaria verificó que estaba vacía y la eliminó manualmente desde Unity (2026-10-29); `git status` muestra `Assets/Scenes.meta` eliminado (pendiente de commit).
   - [ ] T-0.3.4 Decidir y, con aprobación, eliminar contenido de plantilla `TutorialInfo`/`Readme.asset` (H-07).
   - [ ] T-0.3.5 Subcarpetas adicionales mínimas (D-21). Se conservan todas las carpetas existentes y se reparte el código según el GDD §14: diálogos en `01_Scripts/Interaction`; mecanismos, acertijos y transformaciones en `01_Scripts/World`; islas y decoración procedural en `01_Scripts/Procedural`. Solo se proponen, y se crean **cuando se necesite el primer archivo** y con aprobación:
     - `01_Scripts/Core`: arranque, estado de juego, identificadores persistentes, eventos, escenas y servicio de audio. El GDD no prevé carpeta para estos servicios transversales y no encajan en ninguna existente.
@@ -1371,3 +1372,26 @@ Plantilla para cada sesión:
 3. **Pendiente:** aprobación del plan y todo el desarrollo.
 4. **Errores o bloqueos:** sin cambios respecto a la revisión 2.
 5. **Siguiente tarea recomendada:** la misma de la revisión 2.
+
+### Sesión 2026-10-29 — Verificaciones en el Editor
+1. **Implementado:** nada; solo actualización de estados en este documento.
+2. **Probado realmente (verificado por la usuaria en el Editor de Unity):**
+   - Build Profiles: Windows es la plataforma activa → T-0.1.5 completada.
+   - Scene List: `00_Scenes/SampleScene` habilitada en el índice 0 → T-0.3.2 completada; H-01 resuelto sin cambios.
+3. **Pendiente:** T-0.1.4 (falta probar Play Mode y revisar la consola), por lo que T-0.1 sigue abierta. T-0.3 sigue abierta (T-0.3.3–T-0.3.6 pendientes).
+4. **Errores o bloqueos:** ninguno nuevo. Siguen abiertos H-04 (Interact en Hold) y H-06 (`companyName` por defecto).
+5. **Siguiente tarea recomendada:** T-0.1.4 (abrir Play Mode con `SampleScene` y comprobar la consola); después T-0.4 y T-0.5.
+
+### Sesión 2026-10-29 — Verificación de consola y Play Mode
+1. **Implementado:** nada; solo actualización de estados en este documento.
+2. **Probado realmente (verificado por la usuaria en el Editor de Unity):** el proyecto abre; la consola no muestra errores ni advertencias; se entró y salió de Play Mode correctamente → T-0.1.4 completada. Con T-0.1.1–T-0.1.5 completadas y sus criterios cumplidos (sin errores en consola, plataforma Windows activa), **T-0.1 completada**. T-0.1.5 y T-0.3.2 siguen completadas por la verificación anterior.
+3. **Pendiente:** T-0.3 sigue abierta (T-0.3.3–T-0.3.6). Resto de la etapa 0: T-0.2.2–T-0.2.4, T-0.4, T-0.5, T-0.6.3, T-0.6.5, T-0.6.6.
+4. **Errores o bloqueos:** ninguno nuevo. Siguen abiertos H-04 (Interact en Hold) y H-06 (`companyName` por defecto).
+5. **Siguiente tarea recomendada:** T-0.4 (fijar `companyName` y `productName` antes del guardado) y T-0.5 (build de humo); en paralelo, T-0.2.4 y decidir D-03 a D-06.
+
+### Sesión 2026-10-29 — Eliminación de `Assets/Scenes`
+1. **Implementado (por la usuaria, en Unity):** se comprobó que `Assets/Scenes` estaba vacía y se eliminó manualmente desde el proyecto. Este documento solo registra el cambio.
+2. **Probado realmente:** verificación de la usuaria de que la carpeta estaba vacía antes de eliminarla. Comprobado en el repositorio: `Assets/Scenes` ya no existe y `git status` muestra `Assets/Scenes.meta` como eliminado (cambio aún sin commit) → **T-0.3.3 completada; H-02 resuelto**.
+3. **Pendiente:** T-0.3 sigue abierta (T-0.3.4–T-0.3.6 pendientes). Resto de la etapa 0: T-0.2.2–T-0.2.4, T-0.4, T-0.5, T-0.6.3, T-0.6.5, T-0.6.6.
+4. **Errores o bloqueos:** ninguno nuevo. Siguen abiertos H-04 y H-06. La eliminación de `Assets/Scenes.meta` debe incluirse en el próximo commit.
+5. **Siguiente tarea recomendada:** T-0.4 y T-0.5; en paralelo, T-0.2.4 y decidir D-03 a D-06.

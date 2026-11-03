@@ -1,0 +1,207 @@
+using Unity.Cinemachine;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace HuellasDeLuz.Player
+{
+    /// <summary>
+    /// Controlador en tercera persona del protagonista: caminar, correr, saltar y control en el aire,
+    /// con movimiento relativo a la cámara. Basado en CharacterController.
+    /// </summary>
+    [RequireComponent(typeof(CharacterController))]
+    public class PlayerController : MonoBehaviour
+    {
+        [Header("Entrada (Assets/InputSystem_Actions)")]
+        [SerializeField] InputActionAsset actions = null;
+        [SerializeField] string moveAction = "Player/Move";
+        [SerializeField] string jumpAction = "Player/Jump";
+        [SerializeField] string sprintAction = "Player/Sprint";
+
+        [Header("Referencias")]
+        [Tooltip("Cámara usada como referencia de dirección. Si está vacío se usa Camera.main.")]
+        [SerializeField] Transform cameraTransform = null;
+        [Tooltip("Objetivo que sigue la cámara de Cinemachine; se notifica al teletransportar.")]
+        [SerializeField] Transform cameraTarget = null;
+
+        [Header("Movimiento")]
+        [SerializeField] float walkSpeed = 4f;
+        [SerializeField] float runSpeed = 7f;
+        [SerializeField] float acceleration = 30f;
+        [SerializeField] float deceleration = 40f;
+        [SerializeField, Range(0f, 1f)] float airControl = 0.5f;
+        [SerializeField] float turnSpeed = 720f;
+
+        [Header("Salto y gravedad")]
+        [SerializeField] float jumpHeight = 1.4f;
+        [SerializeField] float gravity = 20f;
+        [SerializeField] float fallGravityMultiplier = 1.6f;
+        [SerializeField] float maxFallSpeed = 30f;
+        [Tooltip("Margen para saltar justo después de dejar un borde.")]
+        [SerializeField] float coyoteTime = 0.12f;
+        [Tooltip("Margen para registrar un salto pulsado justo antes de tocar el suelo.")]
+        [SerializeField] float jumpBufferTime = 0.12f;
+
+        [Header("Suelo")]
+        [SerializeField] LayerMask groundLayers = ~0;
+        [SerializeField] float groundCheckDistance = 0.15f;
+        [SerializeField] float groundedStickVelocity = 2f;
+
+        CharacterController controller;
+        InputAction move, jump, sprint;
+        Vector3 horizontalVelocity;
+        float verticalVelocity;
+        float lastGroundedTime = float.NegativeInfinity;
+        float lastJumpPressedTime = float.NegativeInfinity;
+
+        public bool IsGrounded { get; private set; }
+
+        /// <summary>Si es falso se ignoran Move, Jump y Sprint (por ejemplo durante un diálogo); la gravedad sigue actuando.</summary>
+        public bool InputEnabled { get; set; } = true;
+
+        // Métricas de movimiento (solo lectura) para validar saltos de la generación procedural.
+        public float WalkSpeed => walkSpeed;
+        public float RunSpeed => runSpeed;
+        public float JumpHeight => jumpHeight;
+        public float Gravity => gravity;
+        public float FallGravityMultiplier => fallGravityMultiplier;
+
+        void Awake()
+        {
+            controller = GetComponent<CharacterController>();
+            if (actions != null)
+            {
+                move = actions.FindAction(moveAction, true);
+                jump = actions.FindAction(jumpAction, true);
+                sprint = actions.FindAction(sprintAction, true);
+            }
+            else
+            {
+                Debug.LogError("PlayerController: falta asignar el Input Actions Asset.", this);
+            }
+        }
+
+        void OnEnable()
+        {
+            move?.Enable();
+            jump?.Enable();
+            sprint?.Enable();
+        }
+
+        void OnDisable()
+        {
+            move?.Disable();
+            jump?.Disable();
+            sprint?.Disable();
+        }
+
+        void Update()
+        {
+            if (move == null)
+                return;
+
+            float dt = Time.deltaTime;
+
+            IsGrounded = verticalVelocity <= 0.01f && CheckGrounded();
+            if (IsGrounded)
+            {
+                lastGroundedTime = Time.time;
+                if (verticalVelocity < 0f)
+                    verticalVelocity = -groundedStickVelocity;
+            }
+
+            if (InputEnabled && jump.WasPressedThisFrame())
+                lastJumpPressedTime = Time.time;
+
+            bool jumpBuffered = Time.time - lastJumpPressedTime <= jumpBufferTime;
+            bool canJump = Time.time - lastGroundedTime <= coyoteTime;
+            if (jumpBuffered && canJump)
+            {
+                verticalVelocity = Mathf.Sqrt(2f * jumpHeight * gravity);
+                lastJumpPressedTime = float.NegativeInfinity;
+                lastGroundedTime = float.NegativeInfinity;
+                IsGrounded = false;
+            }
+
+            // Movimiento horizontal relativo a la cámara.
+            Vector2 input = InputEnabled ? Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1f) : Vector2.zero;
+            Vector3 direction = CameraRelative(input);
+            float speed = InputEnabled && sprint.IsPressed() ? runSpeed : walkSpeed;
+            Vector3 targetVelocity = direction * speed;
+
+            float rate = direction.sqrMagnitude > 0.0001f ? acceleration : deceleration;
+            if (!IsGrounded)
+                rate *= airControl;
+            horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, targetVelocity, rate * dt);
+
+            if (direction.sqrMagnitude > 0.0001f)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(direction, Vector3.up);
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, turnSpeed * dt);
+            }
+
+            // Gravedad, más fuerte en la caída para un salto menos flotante.
+            float g = verticalVelocity < 0f ? gravity * fallGravityMultiplier : gravity;
+            verticalVelocity = Mathf.Max(verticalVelocity - g * dt, -maxFallSpeed);
+
+            Vector3 motion = (horizontalVelocity + Vector3.up * verticalVelocity) * dt;
+            CollisionFlags flags = controller.Move(motion);
+
+            if ((flags & CollisionFlags.Above) != 0 && verticalVelocity > 0f)
+                verticalVelocity = 0f;
+            if ((flags & CollisionFlags.Sides) != 0)
+                horizontalVelocity = Vector3.ProjectOnPlane(controller.velocity, Vector3.up);
+        }
+
+        Vector3 CameraRelative(Vector2 input)
+        {
+            if (input.sqrMagnitude < 0.0001f)
+                return Vector3.zero;
+
+            Transform cam = cameraTransform != null ? cameraTransform : (Camera.main != null ? Camera.main.transform : null);
+            if (cam == null)
+                return new Vector3(input.x, 0f, input.y);
+
+            Vector3 forward = Vector3.ProjectOnPlane(cam.forward, Vector3.up).normalized;
+            Vector3 right = Vector3.ProjectOnPlane(cam.right, Vector3.up).normalized;
+            return forward * input.y + right * input.x;
+        }
+
+        bool CheckGrounded()
+        {
+            if (controller.isGrounded)
+                return true;
+
+            float radius = controller.radius * 0.9f;
+            Vector3 bottomSphere = transform.position + controller.center
+                                   + Vector3.down * (controller.height * 0.5f - controller.radius);
+            Vector3 origin = bottomSphere + Vector3.up * 0.05f;
+            float distance = controller.radius - radius + controller.skinWidth + groundCheckDistance + 0.05f;
+
+            if (Physics.SphereCast(origin, radius, Vector3.down, out RaycastHit hit, distance,
+                    groundLayers, QueryTriggerInteraction.Ignore))
+            {
+                return Vector3.Angle(hit.normal, Vector3.up) <= controller.slopeLimit;
+            }
+            return false;
+        }
+
+        /// <summary>Coloca al protagonista en una posición segura sin que la cámara barra el escenario.</summary>
+        public void Teleport(Vector3 position, Quaternion rotation)
+        {
+            Vector3 delta = position - transform.position;
+
+            controller.enabled = false;
+            transform.SetPositionAndRotation(position, rotation);
+            controller.enabled = true;
+
+            horizontalVelocity = Vector3.zero;
+            verticalVelocity = 0f;
+            lastGroundedTime = float.NegativeInfinity;
+            lastJumpPressedTime = float.NegativeInfinity;
+
+            CinemachineCore.OnTargetObjectWarped(transform, delta);
+            if (cameraTarget != null)
+                CinemachineCore.OnTargetObjectWarped(cameraTarget, delta);
+        }
+    }
+}

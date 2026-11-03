@@ -321,6 +321,8 @@ La generación procedural aporta variedad y reduce trabajo manual, pero no contr
 - Transformaciones narrativas importantes.
 - Puntos de interacción y escenas clave.
 
+> **Excepción aprobada (2026-10-30, D-24 del plan):** tras restaurar la luz en el primer nivel, las islas intermedias de la ruta principal se reordenan mediante generación procedural con semilla fija y saltos validados. Las islas de inicio y fin de cada tramo siguen siendo fijas. En la historia, el guardián lo explica: en este lugar todo está en constante cambio.
+
 ### 9.3 Reglas de seguridad
 
 - Utilizar semillas configurables y reproducibles.

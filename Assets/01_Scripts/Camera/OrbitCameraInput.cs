@@ -48,7 +48,7 @@ namespace HuellasDeLuz.CameraSystem
 
             Vector2 delta = look.ReadValue<Vector2>();
             bool fromPointer = look.activeControl != null && look.activeControl.device is Pointer;
-            float scale = fromPointer ? mouseSensitivity : gamepadSensitivity * Time.deltaTime;
+            float scale = fromPointer ? mouseSensitivity * UI.GameSettings.MouseSensitivity : gamepadSensitivity * Time.deltaTime;
 
             float yaw = orbital.HorizontalAxis.Value + delta.x * scale;
             orbital.HorizontalAxis.Value = Mathf.Repeat(yaw + 180f, 360f) - 180f;

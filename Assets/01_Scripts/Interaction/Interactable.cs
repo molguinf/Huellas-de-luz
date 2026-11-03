@@ -15,13 +15,19 @@ namespace HuellasDeLuz.Interaction
         [SerializeField] float interactionRadius = 2f;
         [Tooltip("Punto desde el que se mide la distancia. Si está vacío se usa la posición del objeto.")]
         [SerializeField] Transform interactionPoint = null;
+        [Tooltip("Bandera necesaria para poder interactuar (vacío: ninguna).")]
+        [SerializeField] protected string requiresFlag = "";
+        [Tooltip("Si esta bandera está activa ya no se puede interactuar (vacío: ninguna).")]
+        [SerializeField] protected string forbidsFlag = "";
 
         public float InteractionRadius => interactionRadius;
         public Vector3 InteractionPosition => interactionPoint != null ? interactionPoint.position : transform.position;
 
         /// <summary>Texto de la acción, sin la tecla (por ejemplo «Hablar con el guardián»).</summary>
         public abstract string Prompt { get; }
-        public virtual bool CanInteract => true;
+        public virtual bool CanInteract =>
+            (string.IsNullOrEmpty(requiresFlag) || Save.GameState.Has(requiresFlag))
+            && (string.IsNullOrEmpty(forbidsFlag) || !Save.GameState.Has(forbidsFlag));
         public abstract void Interact(PlayerInteractor interactor);
         public virtual void SetFocused(bool focused) { }
 

@@ -31,6 +31,13 @@ namespace HuellasDeLuz.Interaction
         /// <summary>Durante una secuencia (por ejemplo, una cámara cinemática) bloquea movimiento e interacción; E sigue avanzando los diálogos.</summary>
         public bool Suspended { get; set; }
 
+        bool automationPress;
+
+        /// <summary>Simula una pulsación de E (solo pruebas automáticas).</summary>
+        public void AutomationPress() => automationPress = true;
+
+        public Interactable Focused => focused;
+
         void Awake()
         {
             player = GetComponent<PlayerController>();
@@ -49,7 +56,8 @@ namespace HuellasDeLuz.Interaction
                 return;
 
             // WasPressedThisFrame responde a la pulsación aunque la acción tenga la interacción Hold.
-            bool pressed = interact.WasPressedThisFrame();
+            bool pressed = interact.WasPressedThisFrame() || automationPress;
+            automationPress = false;
 
             if (hud.IsDialogueOpen)
             {

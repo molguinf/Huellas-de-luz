@@ -14,7 +14,7 @@ namespace HuellasDeLuz.Interaction
     /// </summary>
     public class GameHUD : MonoBehaviour
     {
-        [SerializeField] string initialObjective = "Habla con el guardián";
+        [SerializeField] string initialObjective = "";
         [SerializeField] float charactersPerSecond = 45f;
 
         static readonly Color PanelColor = new Color(0.02f, 0.035f, 0.07f, 0.86f);
@@ -31,6 +31,9 @@ namespace HuellasDeLuz.Interaction
         CanvasGroup toastGroup, bannerGroup;
         Text toastText, bannerText;
         Coroutine objectiveRoutine, toastRoutine, bannerRoutine;
+        CanvasGroup fadeGroup;
+        CanvasGroup titleGroup;
+        Text titleText, subtitleText;
 
         IList<string> lines;
         int lineIndex;
@@ -162,6 +165,26 @@ namespace HuellasDeLuz.Interaction
             bannerRoutine = StartCoroutine(ShowMessage(bannerText, bannerGroup, message, 1.2f, duration, 1.5f));
         }
 
+        /// <summary>Fundido a negro (1) o a la imagen (0). Se puede esperar desde una corrutina.</summary>
+        public IEnumerator FadeTo(float alpha, float time, Color? color = null)
+        {
+            if (color.HasValue)
+                fadeGroup.GetComponent<Image>().color = color.Value;
+            yield return Fade(fadeGroup, fadeGroup.alpha, alpha, time);
+        }
+
+        public void SetFadeInstant(float alpha) => fadeGroup.alpha = alpha;
+
+        /// <summary>Título de zona o capítulo, grande y centrado.</summary>
+        public IEnumerator ShowTitle(string title, string subtitle, float hold = 3f)
+        {
+            titleText.text = title;
+            subtitleText.text = subtitle;
+            yield return Fade(titleGroup, 0f, 1f, 1.2f);
+            yield return new WaitForSecondsRealtime(hold);
+            yield return Fade(titleGroup, 1f, 0f, 1.4f);
+        }
+
         static IEnumerator ShowMessage(Text text, CanvasGroup group, string message, float fadeIn, float hold, float fadeOut)
         {
             text.text = message;
@@ -236,6 +259,28 @@ namespace HuellasDeLuz.Interaction
             var outline = bannerText.gameObject.AddComponent<Outline>();
             outline.effectColor = new Color(0.1f, 0.05f, 0f, 0.6f);
             outline.effectDistance = new Vector2(2f, -2f);
+
+            // Título de zona.
+            RectTransform title = Panel(root, "Titulo_Zona", new Vector2(0.5f, 0.5f), new Vector2(0f, 200f),
+                new Vector2(1600f, 210f), new Color(0f, 0f, 0f, 0f));
+            titleGroup = title.gameObject.AddComponent<CanvasGroup>();
+            titleGroup.alpha = 0f;
+            titleText = Label(title, "Titulo", string.Empty, 72, SoftWhite, TextAnchor.UpperCenter, FontStyle.Normal, Vector4.zero);
+            subtitleText = Label(title, "Subtitulo", string.Empty, 30, Gold, TextAnchor.LowerCenter, FontStyle.Italic, Vector4.zero);
+
+            // Fundido a pantalla completa (por encima de todo lo demás).
+            var fade = new GameObject("Fundido", typeof(RectTransform), typeof(Image));
+            var fadeRect = (RectTransform)fade.transform;
+            fadeRect.SetParent(root, false);
+            fadeRect.anchorMin = Vector2.zero;
+            fadeRect.anchorMax = Vector2.one;
+            fadeRect.offsetMin = Vector2.zero;
+            fadeRect.offsetMax = Vector2.zero;
+            fade.GetComponent<Image>().color = Color.black;
+            fade.GetComponent<Image>().raycastTarget = false;
+            fadeGroup = fade.AddComponent<CanvasGroup>();
+            fadeGroup.alpha = 0f;
+            fadeGroup.blocksRaycasts = false;
         }
 
         static RectTransform Panel(Transform parent, string name, Vector2 anchor, Vector2 anchoredPosition, Vector2 size, Color color)

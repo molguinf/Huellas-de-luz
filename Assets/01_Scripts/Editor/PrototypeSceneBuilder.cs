@@ -611,7 +611,7 @@ namespace HuellasDeLuz.EditorTools
             return cameraTarget;
         }
 
-        static void BuildCamera(InputActionAsset actions, Transform cameraTarget)
+        internal static void BuildCamera(InputActionAsset actions, Transform cameraTarget)
         {
             var cameraObject = new GameObject("Main Camera");
             cameraObject.tag = "MainCamera";
@@ -700,14 +700,14 @@ namespace HuellasDeLuz.EditorTools
             return light;
         }
 
-        static void SetReference(Object target, string field, Object value)
+        internal static void SetReference(Object target, string field, Object value)
         {
             var serialized = new SerializedObject(target);
             serialized.FindProperty(field).objectReferenceValue = value;
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        static void EnsureFolder(string path)
+        internal static void EnsureFolder(string path)
         {
             string[] parts = path.Split('/');
             string current = parts[0];

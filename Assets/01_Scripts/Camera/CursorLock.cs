@@ -5,11 +5,13 @@ namespace HuellasDeLuz.CameraSystem
 {
     /// <summary>
     /// Oculta y bloquea el cursor durante el juego. Esc lo libera y un clic izquierdo lo vuelve a bloquear.
-    /// Provisional hasta que exista el menú de pausa (T-15.2).
+    /// Con «managed» activo, el bloqueo lo decide el menú de pausa mediante SetLocked.
     /// </summary>
     public class CursorLock : MonoBehaviour
     {
         [SerializeField] bool lockOnStart = true;
+        [Tooltip("Activado cuando un menú de pausa gestiona el cursor.")]
+        [SerializeField] bool managed = false;
 
         void Start()
         {
@@ -19,6 +21,8 @@ namespace HuellasDeLuz.CameraSystem
 
         void Update()
         {
+            if (managed)
+                return;
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
 
@@ -30,7 +34,7 @@ namespace HuellasDeLuz.CameraSystem
 
         void OnDisable() => SetLocked(false);
 
-        static void SetLocked(bool locked)
+        public static void SetLocked(bool locked)
         {
             Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !locked;

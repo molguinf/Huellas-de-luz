@@ -531,14 +531,14 @@ namespace HuellasDeLuz.EditorTools
             return go.GetComponent<Renderer>();
         }
 
-        static void Edit(Object target, Action<SerializedObject> edit)
+        internal static void Edit(Object target, Action<SerializedObject> edit)
         {
             var serialized = new SerializedObject(target);
             edit(serialized);
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        static void SetArray<T>(SerializedObject serialized, string field, List<T> values) where T : Object
+        internal static void SetArray<T>(SerializedObject serialized, string field, List<T> values) where T : Object
         {
             SerializedProperty property = serialized.FindProperty(field);
             property.arraySize = values.Count;

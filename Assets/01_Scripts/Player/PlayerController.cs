@@ -65,6 +65,18 @@ namespace HuellasDeLuz.Player
         public float Gravity => gravity;
         public float FallGravityMultiplier => fallGravityMultiplier;
 
+        /// <summary>Velocidad horizontal actual (para animación y pasos).</summary>
+        public float HorizontalSpeed => horizontalVelocity.magnitude;
+        public float VerticalVelocity => verticalVelocity;
+
+        // Entrada simulada para las pruebas automáticas del recorrido; no se usa durante el juego normal.
+        public bool AutomationActive { get; set; }
+        public Vector2 AutomationMove { get; set; }
+        public bool AutomationSprint { get; set; }
+
+        /// <summary>Solicita un salto desde las pruebas automáticas.</summary>
+        public void AutomationJump() => lastJumpPressedTime = Time.time;
+
         void Awake()
         {
             controller = GetComponent<CharacterController>();
@@ -123,9 +135,9 @@ namespace HuellasDeLuz.Player
             }
 
             // Movimiento horizontal relativo a la cámara.
-            Vector2 input = InputEnabled ? Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1f) : Vector2.zero;
-            Vector3 direction = CameraRelative(input);
-            float speed = InputEnabled && sprint.IsPressed() ? runSpeed : walkSpeed;
+            Vector2 input = InputEnabled ? Vector2.ClampMagnitude(AutomationActive ? AutomationMove : move.ReadValue<Vector2>(), 1f) : Vector2.zero;
+            Vector3 direction = AutomationActive ? new Vector3(input.x, 0f, input.y) : CameraRelative(input);
+            float speed = InputEnabled && (AutomationActive ? AutomationSprint : sprint.IsPressed()) ? runSpeed : walkSpeed;
             Vector3 targetVelocity = direction * speed;
 
             float rate = direction.sqrMagnitude > 0.0001f ? acceleration : deceleration;

@@ -13,19 +13,20 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector, noise
 
-STONE = (0.62, 0.60, 0.55)
-STONE_DK = (0.36, 0.35, 0.36)
-STONE_LT = (0.76, 0.73, 0.66)
-GOLD = (0.95, 0.66, 0.24)
-MOSS = (0.20, 0.32, 0.16)
-ROCK = (0.27, 0.27, 0.31)
-ROCK_DK = (0.15, 0.15, 0.19)
-BARK = (0.17, 0.12, 0.10)
-BARK_ASH = (0.25, 0.24, 0.25)
-LEAF = (0.22, 0.42, 0.20)
-LEAF_LT = (0.42, 0.58, 0.24)
-BLOSSOM = (0.95, 0.52, 0.60)
-CRYSTAL = (0.40, 0.72, 0.95)
+# Nada de este reino tiene color de tierra: piedra de nácar, oro pálido y flora de luz.
+STONE = (0.80, 0.79, 0.88)
+STONE_DK = (0.50, 0.50, 0.66)
+STONE_LT = (0.90, 0.89, 0.95)
+GOLD = (1.0, 0.78, 0.42)
+MOSS = (0.20, 0.45, 0.42)
+ROCK = (0.30, 0.30, 0.44)
+ROCK_DK = (0.16, 0.15, 0.28)
+BARK = (0.72, 0.66, 0.74)
+BARK_ASH = (0.66, 0.66, 0.80)
+LEAF = (0.25, 0.75, 0.68)
+LEAF_LT = (0.45, 0.90, 0.80)
+BLOSSOM = (1.0, 0.62, 0.80)
+CRYSTAL = (0.50, 0.85, 1.0)
 CLOTH = (0.10, 0.11, 0.17)
 CLOTH_LT = (0.42, 0.40, 0.46)
 SKIN = (0.72, 0.56, 0.45)
@@ -242,41 +243,62 @@ def export(name):
 # ------------------------------------------------------------------ Elementos de arquitectura
 
 def masonry_wall(p, width, height, thick, center=(0, 0, 0), block=(0.95, 0.46), broken=None, hole=None, color=STONE):
-    """Muro de sillares. broken(x) devuelve la altura máxima en x; hole(x, z) excluye bloques."""
-    rows = int(height / block[1])
-    for r in range(rows):
-        z = (r + 0.5) * block[1]
-        x = -width * 0.5 + (0 if r % 2 == 0 else -block[0] * 0.5)
-        while x < width * 0.5:
-            w = block[0] * p.rnd.uniform(0.8, 1.2)
-            x0, x1 = max(x, -width * 0.5), min(x + w, width * 0.5)
-            cx = (x0 + x1) * 0.5
-            x += w
-            if x1 - x0 < 0.12:
-                continue
-            if broken and z > broken(cx):
-                continue
-            if hole and hole(cx, z):
-                continue
-            c = color if p.rnd.random() > 0.12 else STONE_DK
-            p.box((center[0] + cx, center[1], center[2] + z),
-                  (x1 - x0 - 0.03, thick * p.rnd.uniform(0.92, 1.05), block[1] - 0.03), c, jitter=0.012)
+    """Muro liso de nácar con una línea de luz. broken(x) da la altura máxima en x; hole(x, z) abre huecos.
+
+    Se construye por franjas sin juntas: sin sillares, que es lo que lo haría parecer una ruina terrestre.
+    """
+    step = 0.5
+    n = max(1, int(round(width / step)))
+    w = width / n
+    line = height * 0.62
+    for i in range(n):
+        cx = -width * 0.5 + (i + 0.5) * w
+        top = min(height, broken(cx)) if broken else height
+        cells = [(0.0, top)]
+        if hole:
+            cells, z, start = [], 0.0, None
+            while z < top:
+                solid = not hole(cx, z + 0.125)
+                if solid and start is None:
+                    start = z
+                if not solid and start is not None:
+                    cells.append((start, z))
+                    start = None
+                z += 0.25
+            if start is not None:
+                cells.append((start, top))
+        for z0, z1 in cells:
+            p.box((center[0] + cx, center[1], center[2] + (z0 + z1) * 0.5), (w + 0.004, thick, z1 - z0), color, vary=0.012)
+        p.box((center[0] + cx, center[1], center[2] + 0.22), (w + 0.004, thick + 0.12, 0.44), STONE_DK, vary=0.01)
+        if top > line and not (hole and hole(cx, line)):
+            p.box((center[0] + cx, center[1], center[2] + line), (w + 0.004, thick + 0.05, 0.07), GOLD, emission=0.9, vary=0)
+        if broken and top < height - 0.4 and p.rnd.random() < 0.5:
+            # Lo que se rompió no cayó: sigue flotando sobre el muro.
+            z = top + p.rnd.uniform(0.5, 1.5)
+            p.box((center[0] + cx, center[1], center[2] + z), (w * 0.8, thick * 0.8, p.rnd.uniform(0.2, 0.45)), color,
+                  rot=(p.rnd.uniform(-0.4, 0.4), p.rnd.uniform(-0.4, 0.4), p.rnd.uniform(-0.5, 0.5)), vary=0.02)
+
+
+def crystal_tip(p, x, y, z, size, color=CRYSTAL, emission=1.2):
+    """Cristal biapuntado que levita."""
+    p.cyl((x, y, z), 0.004, size * 0.34, size * 0.45, color, seg=6, emission=emission, vary=0.02)
+    p.cyl((x, y, z + size * 0.45), size * 0.34, 0.004, size * 0.8, color, seg=6, emission=emission, vary=0.02)
 
 
 def column(p, x, y, z, radius, height, drums=5, broken=False, color=STONE):
-    """Columna de tambores con basa y capitel."""
-    p.cyl((x, y, z), radius * 1.45, radius * 1.3, 0.22, STONE_DK, seg=10)
-    zz = z + 0.22
-    h = height / drums
-    for i in range(drums):
-        if broken and i == drums - 1:
-            break
-        o = p.rnd.uniform(-0.03, 0.03)
-        p.cyl((x + o, y - o, zz), radius, radius * 0.96, h - 0.02, color, seg=10, jitter=0.008)
-        zz += h
-    if not broken:
-        p.cyl((x, y, zz), radius * 1.0, radius * 1.5, 0.26, color, seg=10)
-        p.box((x, y, zz + 0.34), (radius * 3.1, radius * 3.1, 0.16), STONE_DK)
+    """Columna esbelta de una pieza; el remate no toca el fuste: flota sobre él."""
+    p.cyl((x, y, z), radius * 1.5, radius * 1.05, 0.34, STONE_DK, seg=12)
+    top = height * (0.62 if broken else 1.0)
+    p.cyl((x, y, z + 0.34), radius * 1.0, radius * 0.66, top - 0.34, color, seg=12, vary=0.012)
+    p.cyl((x, y, z + top * 0.72), radius * 0.86, radius * 0.86, 0.08, GOLD, seg=12, emission=0.9, vary=0)
+    if broken:
+        for i in range(3):
+            a = i * 2.3
+            p.box((x + math.cos(a) * radius * 0.4, y + math.sin(a) * radius * 0.4, z + top + 0.55 + i * 0.5),
+                  (radius * 0.7, radius * 0.7, 0.34), color, rot=(a, a * 0.6, a * 0.3), vary=0.02)
+    else:
+        p.cyl((x, y, z + top), radius * 0.66, radius * 1.25, 0.2, color, seg=12)
+        crystal_tip(p, x, y, z + top + 0.5, radius * 1.5)
 
 
 def ogive_points(span, height, n):
@@ -302,7 +324,7 @@ def arch(p, span, spring, rise, thick, center=(0, 0, 0), n=7, color=STONE, keyst
             ang = math.atan2(b[1] - a[1], b[0] - a[0])
             seg = math.dist(a, b)
             p.box((center[0] + sign * mx * 1.0 + sign * 0.22, center[1], center[2] + spring + mz),
-                  (seg + 0.05, thick, 0.5), color, rot=(0, -ang * sign, 0), jitter=0.01)
+                  (seg + 0.05, thick, 0.5), color, rot=(0, -ang * sign, 0), vary=0.012)
     if keystone:
         p.box((center[0], center[1], center[2] + spring + rise + 0.12), (0.5, thick * 1.2, 0.72), GOLD, emission=0.35)
 

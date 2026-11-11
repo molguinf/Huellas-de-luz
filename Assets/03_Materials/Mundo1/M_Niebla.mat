@@ -31,11 +31,13 @@ Material:
     m_Floats:
     - _Density: 0.55
     - _EdgeFade: 0.45
+    - _Glow: 0
     - _NearFade: 26
     - _Scale: 0.018
     - _Speed: 0.01
     - _UseFogColor: 1
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Crest: {r: 0.8, g: 0.7, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

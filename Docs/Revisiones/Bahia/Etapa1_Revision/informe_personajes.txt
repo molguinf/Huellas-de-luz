@@ -1,0 +1,14 @@
+Alma_Alba_alba en (636.00, 118.00, 340.00) (activo al empezar: True): suelo «Loseta_050» a +0,00 m de los pies; no atraviesa nada
+Alma_Alba_alba_final en (703.00, 258.00, -52.00) (activo al empezar: True): suelo «Zona_Cabo» a +0,00 m de los pies; no atraviesa nada
+Alma_Bruma_bruma en (664.00, -55.90, 196.00) (activo al empezar: True): suelo «Zona_Galerias» a +0,10 m de los pies; no atraviesa nada
+Alma_Bruma_Pie_ en (664.00, -55.90, 196.00) (activo al empezar: True): suelo «Zona_Galerias» a +0,10 m de los pies; no atraviesa nada
+Alma_Bruma_Pie_bruma_final en (710.00, 258.00, -40.00) (activo al empezar: True): suelo «Zona_Cabo» a +0,00 m de los pies; no atraviesa nada
+Alma_Eloy_eloy en (312.00, 88.00, 282.00) (activo al empezar: True): suelo «Loseta_019» a +0,00 m de los pies; no atraviesa nada
+Alma_Eloy_eloy_final en (706.00, 258.00, -45.00) (activo al empezar: True): suelo «Zona_Cabo» a +0,00 m de los pies; no atraviesa nada
+Alma_Guardian_guardian_inicio en (-12.00, 3.60, 30.00) (activo al empezar: True): suelo «Orilla_Primer_Plano» a -2,27 m de los pies; no atraviesa nada
+Alma_Guardian_guardian_umbral en (738.00, 258.00, -44.00) (activo al empezar: True): suelo «Zona_Cabo» a +0,00 m de los pies; no atraviesa nada
+Alma_Musgo_musgo en (22.00, 22.05, 226.00) (activo al empezar: True): suelo «Prop_Roca_Errante» a +0,05 m de los pies; no atraviesa nada
+Alma_Noa_noa en (449.00, 96.00, 233.00) (activo al empezar: True): suelo «Zona_Campanario» a +0,00 m de los pies; no atraviesa nada
+Alma_Sereno_sereno en (290.00, 88.00, 250.00) (activo al empezar: True): suelo «Loseta_019» a -0,06 m de los pies; no atraviesa nada
+Alma_Tadeo_tadeo en (72.00, 57.50, 274.00) (activo al empezar: True): suelo «Loseta_004» a +1,96 m de los pies; no atraviesa nada
+Canales con agua: 10

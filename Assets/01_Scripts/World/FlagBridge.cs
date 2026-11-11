@@ -10,11 +10,18 @@ namespace HuellasDeLuz.World
         [SerializeField] Transform[] slabs = null;
         [SerializeField] float interval = 0.14f;
         [SerializeField] float travel = 1.2f;
+        [Tooltip("Espera antes de la primera losa: da tiempo a que llegue la cámara que muestra el tramo.")]
+        [SerializeField] float startDelay = 0f;
         [SerializeField] Material particleMaterial = null;
 
         Vector3[] finalPositions, debrisPositions;
         Quaternion[] finalRotations, debrisRotations;
         Collider[][] colliders;
+        int placed;
+
+        /// <summary>Todas las losas están en su sitio y tienen colisión.</summary>
+        public bool Complete => slabs != null && placed >= slabs.Length;
+        public Vector3 LastSlab => finalPositions[finalPositions.Length - 1];
 
         protected override void ApplyInitial()
         {
@@ -52,16 +59,20 @@ namespace HuellasDeLuz.World
                 slabs[i].SetPositionAndRotation(finalPositions[i], finalRotations[i]);
                 SetColliders(i, true);
             }
+            placed = slabs.Length;
         }
 
-        protected override void Play()
+        protected override void Play() => StartCoroutine(Rebuild());
+
+        IEnumerator Rebuild()
         {
+            yield return new WaitForSeconds(startDelay);
             Audio.AudioDirector.Sfx("muros");
             for (int i = 0; i < slabs.Length; i++)
                 StartCoroutine(Move(i, i * interval));
         }
 
-        public float PlayDuration => (slabs != null ? slabs.Length : 0) * interval + travel;
+        public float PlayDuration => startDelay + (slabs != null ? slabs.Length : 0) * interval + travel;
 
         IEnumerator Move(int i, float wait)
         {
@@ -78,6 +89,7 @@ namespace HuellasDeLuz.World
             }
             s.SetPositionAndRotation(finalPositions[i], finalRotations[i]);
             SetColliders(i, true);
+            placed++;
             LightBurst.Spawn(s.position, new Color(1f, 0.8f, 0.5f), particleMaterial, burstCount: 10, speed: 1.2f, size: 0.18f, lifetime: 0.8f);
         }
 

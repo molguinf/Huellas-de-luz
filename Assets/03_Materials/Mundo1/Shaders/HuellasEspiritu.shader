@@ -51,7 +51,7 @@ Shader "Huellas/Espiritu"
                 half a = (_Core + f * _Rim + saturate(i.glow) * 0.5) * (1.0 + (band - 0.5) * _Bands);
                 half fade = lerp(1.0, saturate(0.5 - i.y * 0.5), _HeightFade);
                 half center = pow(saturate(abs(dot(n, view))), 3.0);
-                a = lerp(a, center * (0.75 + 0.25 * band), _Beam);
+                a = lerp(a, center * 0.85, _Beam);
                 return half4(_Color.rgb, saturate(a * _Alpha * fade));
             }
             ENDHLSL

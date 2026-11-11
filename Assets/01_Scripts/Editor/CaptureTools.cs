@@ -57,7 +57,7 @@ namespace HuellasDeLuz.EditorTools
             RenderSettings.fog = true;
             RenderSettings.fogColor = color;
             RenderSettings.fogDensity = fog[3];
-            Color ambient = Color.Lerp(color, Color.white, 0.14f + warm * 0.1f) * 1.5f;
+            Color ambient = Color.Lerp(color, Color.white, 0.3f - warm * 0.1f) * Mathf.Lerp(1.15f, 0.8f, warm);
             RenderSettings.ambientSkyColor = ambient;
             RenderSettings.ambientEquatorColor = ambient * 0.72f;
             RenderSettings.ambientGroundColor = ambient * 0.34f;
@@ -65,8 +65,8 @@ namespace HuellasDeLuz.EditorTools
                 RenderSettings.skybox.SetFloat("_Warm", warm);
             if (RenderSettings.sun != null)
             {
-                RenderSettings.sun.color = Color.Lerp(new Color(0.74f, 0.79f, 0.92f), new Color(1f, 0.85f, 0.66f), warm);
-                RenderSettings.sun.intensity = Mathf.Lerp(1.05f, 1.7f, warm);
+                RenderSettings.sun.color = Color.Lerp(new Color(0.8f, 0.86f, 1f), new Color(1f, 0.85f, 0.66f), warm);
+                RenderSettings.sun.intensity = Mathf.Lerp(1.05f, 1.25f, warm);
             }
 
             var go = new GameObject("CapturaTemporal");

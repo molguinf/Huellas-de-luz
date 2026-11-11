@@ -29,18 +29,24 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Stars: 0.8
-    - _Warm: 0.9999575
+    - _Aurora: 0.55
+    - _PlanetSize: 0.13
+    - _Stars: 1.2
+    - _Warm: 0
     m_Colors:
-    - _Bottom: {r: 0.2, g: 0.25, b: 0.33, a: 1}
-    - _BottomW: {r: 0.41999996, g: 0.31999996, b: 0.35999998, a: 1}
-    - _Horizon: {r: 0.36, g: 0.42, b: 0.5, a: 1}
-    - _HorizonW: {r: 1, g: 0.65999997, b: 0.39999998, a: 1}
-    - _Mid: {r: 0.12, g: 0.18, b: 0.28, a: 1}
-    - _MidW: {r: 0.41999996, g: 0.35999998, b: 0.5, a: 1}
+    - _AuroraA: {r: 0.19999996, g: 1, b: 0.8, a: 1}
+    - _AuroraB: {r: 0.65, g: 0.29999998, b: 1, a: 1}
+    - _AuroraW: {r: 1, g: 0.7, b: 0.5, a: 1}
+    - _Bottom: {r: 0.12, g: 0.16, b: 0.32, a: 1}
+    - _BottomW: {r: 0.7, g: 0.42, b: 0.5, a: 1}
+    - _Horizon: {r: 0.26, g: 0.42, b: 0.56, a: 1}
+    - _HorizonW: {r: 1, g: 0.72, b: 0.46, a: 1}
+    - _Mid: {r: 0.05, g: 0.09, b: 0.24, a: 1}
+    - _MidW: {r: 0.56, g: 0.36, b: 0.56, a: 1}
     - _MoonColor: {r: 0.8, g: 0.86, b: 1, a: 1}
     - _MoonDir: {r: -0.36994866, g: 0.61566144, b: -0.69577223, a: 0}
-    - _Top: {r: 0.035, g: 0.06, b: 0.12, a: 1}
-    - _TopW: {r: 0.09999997, g: 0.16999996, b: 0.35999998, a: 1}
+    - _PlanetDir: {r: 0.34, g: 0.34, b: 0.88, a: 0}
+    - _Top: {r: 0.015, g: 0.025, b: 0.09, a: 1}
+    - _TopW: {r: 0.16, g: 0.2, b: 0.52, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

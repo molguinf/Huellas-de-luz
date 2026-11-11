@@ -82,20 +82,20 @@ def escalera():
 
 
 def losas():
-    """Suelo de 8 x 8 m de losas irregulares."""
+    """Suelo de 8 x 8 m: teselas hexagonales de nácar sobre un lecho de luz."""
     p = Part(19)
-    y = -4.0
-    while y < 4.0:
-        h = p.rnd.uniform(0.8, 1.3)
-        x = -4.0
-        while x < 4.0:
-            w = p.rnd.uniform(0.9, 1.7)
-            x1, y1 = min(x + w, 4.0), min(y + h, 4.0)
-            if p.rnd.random() > 0.05:
-                c = STONE_LT if p.rnd.random() > 0.3 else STONE
-                p.box(((x + x1) / 2, (y + y1) / 2, -0.08 + p.rnd.uniform(-0.012, 0.012)), (x1 - x - 0.05, y1 - y - 0.05, 0.2), c, jitter=0.01)
-            x += w
-        y += h
+    p.box((0, 0, -0.13), (8.0, 8.0, 0.2), GOLD, emission=0.55, vary=0)
+    # Hexágonos con vértice en X: columnas cada 1,5 r y filas cada raíz de 3 por r, con la junta justa para la luz.
+    r, col = 0.8, 0
+    x = -3.6
+    while x <= 3.9:
+        y = -3.7 + (0.69 if col % 2 else 0)
+        while y <= 3.9:
+            c = STONE_LT if p.rnd.random() > 0.35 else STONE
+            p.cyl((x, y, -0.14), r * 0.95, r * 0.93, 0.14, c, seg=6, vary=0.015)
+            y += 1.386
+        x += 1.2
+        col += 1
     p.to_object("Losas")
     export("Losas")
 
@@ -122,26 +122,31 @@ def puente():
 def tablon():
     """Losa suelta de puente, para los puentes que se reconstruyen."""
     p = Part(21)
-    p.box((0, 0, -0.12), (3.0, 1.0, 0.26), STONE_LT, jitter=0.02)
-    p.box((0, -0.3, -0.2), (2.6, 0.12, 0.2), GOLD, emission=0.7)
+    p.box((0, 0, -0.12), (3.0, 1.0, 0.26), STONE_LT, vary=0.02)
+    for s in (-1, 1):
+        p.box((s * 1.42, 0, -0.03), (0.09, 1.0, 0.1), GOLD, emission=1.1, vary=0)
+    p.cyl((0, 0, -0.5), 0.05, 0.5, 0.25, CRYSTAL, seg=6, emission=0.6)
     p.to_object("Losa_Puente")
     export("Losa_Puente")
 
 
-def round_tower(p, radius, height, block=(1.1, 0.6), taper=0.0, skip=None):
+def round_tower(p, radius, height, block=(1.1, 0.6), taper=0.0, skip=None, flare=0.0, helix=True):
+    """Torre lisa de nácar, con una espiral de luz que la recorre."""
     rows = int(height / block[1])
     for r in range(rows):
         z = (r + 0.5) * block[1]
-        rad = radius * (1.0 - taper * z / height)
-        n = max(10, int(math.tau * rad / block[0]))
-        off = (r % 2) * 0.5
+        rad = radius * (1.0 - taper * z / height) + flare * math.exp(-z / 2.4)
+        n = max(14, int(math.tau * rad / block[0]))
         for i in range(n):
-            a = (i + off) / n * math.tau
+            a = i / n * math.tau
             if skip and skip(a, z):
                 continue
             x, y = math.cos(a) * rad, math.sin(a) * rad
-            c = STONE if p.rnd.random() > 0.1 else STONE_DK
-            p.box((x, y, z), (0.62, math.tau * rad / n - 0.03, block[1] - 0.03), c, rot=(0, 0, a), jitter=0.012)
+            p.box((x, y, z), (0.62, math.tau * rad / n + 0.05, block[1] + 0.02), STONE, rot=(0, 0, a), vary=0.012)
+        if helix:
+            a = z * 0.62
+            if not (skip and skip(a % math.tau, z)):
+                p.box((math.cos(a) * (rad + 0.31), math.sin(a) * (rad + 0.31), z), (0.05, 0.42, block[1] + 0.06), GOLD, rot=(0, 0, a), emission=1.0, vary=0)
 
 
 def torre_archivo():
@@ -149,7 +154,7 @@ def torre_archivo():
     p = Part(22)
     window = lambda a, z: abs(((a - 4.71) + math.pi) % math.tau - math.pi) < 0.34 and 15 < z < 18.6
     door = lambda a, z: abs(((a - 4.71) + math.pi) % math.tau - math.pi) < 0.36 and z < 3.2
-    round_tower(p, 4.6, 24, skip=lambda a, z: window(a, z) or door(a, z))
+    round_tower(p, 4.6, 24, skip=lambda a, z: window(a, z) or door(a, z), flare=0.5)
     p.cyl((0, 0, 0), 5.6, 5.3, 0.22, STONE_DK, seg=18)
     p.cyl((0, 0, 24), 5.3, 5.4, 0.5, STONE_DK, seg=18)
     for i in range(12):
@@ -182,12 +187,12 @@ def faro():
     """Faro de las Huellas: fuste cónico, rampa exterior en espiral y terraza."""
     p = Part(24)
     H, R0, R1 = 46.0, 11.0, 7.0
-    round_tower(p, R0, H, block=(1.5, 1.0), taper=1 - R1 / R0)
+    p.cyl((0, 0, 0), R0, R1, H, STONE, seg=48, vary=0.01)
     # Bandas doradas.
     for z in (12, 24, 36):
         rad = R0 + (R1 - R0) * z / H + 0.3
         p.cyl((0, 0, z), rad, rad - 0.05, 0.3, GOLD, seg=28, emission=0.35)
-    p.cyl((0, 0, 0), R0 + 1.5, R0 + 0.9, 1.0, STONE_DK, seg=28)
+    p.cyl((0, 0, 0), R0 + 1.0, R0 + 0.8, 0.22, STONE_DK, seg=28)
     p.to_object("Faro_Fuste")
 
     # Terraza: suelo circular, pretil con aberturas y linterna.
@@ -426,19 +431,30 @@ def ruina_casa():
     obj = bpy.data.objects["tmp"]
     bpy.data.objects.remove(obj)
     for s in (-1, 1):
-        for i in range(7):
-            for r in range(10):
-                if r * 0.5 < 5:
-                    p.box((s * 3.7, i - 3 + (r % 2) * 0.4 - 0.2, r * 0.5 + 0.25), (0.6, 0.94, 0.47), STONE, jitter=0.01)
+        p.box((s * 3.7, 0, 2.5), (0.6, 7.0, 5.0), STONE, vary=0.012)
+        p.box((s * 3.7, 0, 3.1), (0.65, 7.0, 0.07), GOLD, emission=0.9, vary=0)
     p.box((0, 0, 5.1), (8.4, 7.8, 0.3), STONE_DK)
     p.to_object("Casa_Ruina")
     export("Casa_Ruina")
 
 
+def anillo_astral():
+    """Aro de oro con cristales engastados: orbita sobre los hitos. Radio 1."""
+    p = Part(48)
+    n = 56
+    pts = [(math.cos(i / n * math.tau), math.sin(i / n * math.tau), 0.0) for i in range(n + 1)]
+    p.tube(pts, [0.012] * (n + 1), GOLD, seg=5, emission=1.3)
+    for i in range(6):
+        a = i / 6 * math.tau
+        crystal_tip(p, math.cos(a), math.sin(a), -0.05, 0.1)
+    p.to_object("Anillo_Astral")
+    export("Anillo_Astral")
+
+
 def run(out_dir):
     K.OUT_DIR = out_dir
     clear_scene()
-    for fn in (pilar_alto, pilar_roto, muro_a, muro_b, muro_c, arco, arco_roto, escalera, losas, puente, tablon,
+    for fn in (anillo_astral, pilar_alto, pilar_roto, muro_a, muro_b, muro_c, arco, arco_roto, escalera, losas, puente, tablon,
                torre_archivo, campanario, faro, faro_rampa, espejo, brasero, santuario, campana, mural, reloj,
                glifos, puerta, monolito, ruina_casa):
         fn()

@@ -46,8 +46,13 @@ namespace HuellasDeLuz.Player
         [SerializeField] float groundCheckDistance = 0.15f;
         [SerializeField] float groundedStickVelocity = 2f;
 
+        [Tooltip("Velocidad con la que resbala por pendientes que no se pueden pisar.")]
+        [SerializeField] float slideSpeed = 9f;
+
         CharacterController controller;
         InputAction move, jump, sprint;
+        Vector3 steepNormal;
+        float steepTime = float.NegativeInfinity;
         Vector3 horizontalVelocity;
         float verticalVelocity;
         float lastGroundedTime = float.NegativeInfinity;
@@ -55,8 +60,23 @@ namespace HuellasDeLuz.Player
 
         public bool IsGrounded { get; private set; }
 
+        /// <summary>Está resbalando por una pendiente que no se puede pisar.</summary>
+        public bool Resbalando => Time.time - steepTime < 0.1f;
+
+        /// <summary>Componente vertical de la normal del último suelo pisado: 1 es llano.</summary>
+        public float SueloNormalY { get; private set; } = 1f;
+
         /// <summary>Si es falso se ignoran Move, Jump y Sprint (por ejemplo durante un diálogo); la gravedad sigue actuando.</summary>
         public bool InputEnabled { get; set; } = true;
+
+        /// <summary>Otro sistema la lleva (sentada en un banco, deslizándose por una ladera): no hay física propia.</summary>
+        public bool Guiada { get; private set; }
+
+        /// <summary>Lo que pide el jugador con el stick o WASD, aunque la entrada esté cedida.</summary>
+        public Vector2 Movimiento => move == null ? Vector2.zero : Vector2.ClampMagnitude(AutomationActive ? AutomationMove : move.ReadValue<Vector2>(), 1f);
+
+        /// <summary>Se pulsó saltar en este fotograma.</summary>
+        public bool SaltoPulsado => jump != null && jump.WasPressedThisFrame();
 
         // Métricas de movimiento (solo lectura) para validar saltos de la generación procedural.
         public float WalkSpeed => walkSpeed;
@@ -108,7 +128,7 @@ namespace HuellasDeLuz.Player
 
         void Update()
         {
-            if (move == null)
+            if (move == null || Guiada)
                 return;
 
             float dt = Time.deltaTime;
@@ -155,13 +175,25 @@ namespace HuellasDeLuz.Player
             float g = verticalVelocity < 0f ? gravity * fallGravityMultiplier : gravity;
             verticalVelocity = Mathf.Max(verticalVelocity - g * dt, -maxFallSpeed);
 
-            Vector3 motion = (horizontalVelocity + Vector3.up * verticalVelocity) * dt;
+            Vector3 slide = Time.time - steepTime < 0.1f ? Vector3.ProjectOnPlane(Vector3.down, steepNormal).normalized * slideSpeed : Vector3.zero;
+            Vector3 motion = (horizontalVelocity + slide + Vector3.up * verticalVelocity) * dt;
             CollisionFlags flags = controller.Move(motion);
 
             if ((flags & CollisionFlags.Above) != 0 && verticalVelocity > 0f)
                 verticalVelocity = 0f;
             if ((flags & CollisionFlags.Sides) != 0)
                 horizontalVelocity = Vector3.ProjectOnPlane(controller.velocity, Vector3.up);
+        }
+
+        void OnControllerColliderHit(ControllerColliderHit hit)
+        {
+            if (hit.point.y < transform.position.y + 0.4f)
+                SueloNormalY = hit.normal.y;
+            float angle = Vector3.Angle(hit.normal, Vector3.up);
+            if (angle <= controller.slopeLimit + 3f || angle >= 86f)
+                return;
+            steepNormal = hit.normal;
+            steepTime = Time.time;
         }
 
         Vector3 CameraRelative(Vector2 input)
@@ -196,6 +228,28 @@ namespace HuellasDeLuz.Player
             }
             return false;
         }
+
+        /// <summary>Mueve al protagonista con lo que tiene debajo (una barca que sube con la marea).</summary>
+        public void Empujar(Vector3 delta)
+        {
+            if (controller.enabled)
+                controller.Move(delta);
+        }
+
+        /// <summary>Cede o recupera el control: mientras está guiada, quien la guía mueve el transform directamente.</summary>
+        public void Guiar(bool guiada)
+        {
+            Guiada = guiada;
+            controller.enabled = !guiada;
+            InputEnabled = !guiada;
+            horizontalVelocity = Vector3.zero;
+            verticalVelocity = 0f;
+            if (!guiada)
+                lastGroundedTime = Time.time;
+        }
+
+        /// <summary>Velocidad con la que la lleva quien la guía, para que la animación y la cámara la vean moverse.</summary>
+        public void VelocidadGuiada(Vector3 v) => horizontalVelocity = Vector3.ProjectOnPlane(v, Vector3.up);
 
         /// <summary>Coloca al protagonista en una posición segura sin que la cámara barra el escenario.</summary>
         public void Teleport(Vector3 position, Quaternion rotation)

@@ -34,7 +34,7 @@ namespace HuellasDeLuz.Quests
             ApplyRules();
             RefreshObjective();
 
-            foreach (JournalEntry entry in Mundo1Guion.Journal)
+            foreach (JournalEntry entry in Guion.Journal)
             {
                 if (entry.Flag != flag)
                     continue;
@@ -51,7 +51,7 @@ namespace HuellasDeLuz.Quests
 
         static void ApplyRules()
         {
-            foreach (Rule rule in Mundo1Guion.Rules)
+            foreach (Rule rule in Guion.Rules)
             {
                 if (GameState.Has(rule.Then))
                     continue;
@@ -65,7 +65,7 @@ namespace HuellasDeLuz.Quests
 
         void RefreshObjective()
         {
-            string objective = Mundo1Guion.Objective();
+            string objective = Guion.Objective();
             if (objective == shownObjective || hud == null)
                 return;
             shownObjective = objective;

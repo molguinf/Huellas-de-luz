@@ -8,6 +8,12 @@ float _HL_SphereCount;
 float4 _HL_HeightFog; // x: altura superior, y: altura inferior, z: fuerza
 float4 _HL_Wind;      // xy: dirección, z: fuerza
 
+// Paleta iridiscente del nácar: recorre aguamarina, lila y rosa sin pasar por tonos apagados.
+half3 HL_Iris(float t)
+{
+    return 0.62 + 0.38 * cos(6.2831 * (t + float3(0.55, 0.78, 0.98)));
+}
+
 // Devuelve 0 (apagado) a 1 (restaurado) en un punto del mundo.
 float HL_Restore(float3 p)
 {

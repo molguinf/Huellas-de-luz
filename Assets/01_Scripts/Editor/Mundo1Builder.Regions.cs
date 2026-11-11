@@ -34,6 +34,7 @@ namespace HuellasDeLuz.EditorTools
             BuildFaro(Group("Sector_Faro", world));
             BuildUmbral(Group("Sector_Umbral", world));
             BuildBridges(Group("Puentes", world));
+            BuildSpiritSky(Group("Reino_Espiritual", world));
             BuildCave(Group("Cueva_del_Eco", world));
             BuildDrift(Group("Isla_Errante_Grupo", world));
             BuildBackground(Group("Fondo", world));
@@ -218,6 +219,8 @@ namespace HuellasDeLuz.EditorTools
             List<Vector3> zones = Zones(island, (0f, -24f, 6f), (5f, -21f, 3f), (-15f, 10f, 6f), (0f, 30f, 5f));
             Rocks(island, parent, 9, zones, new Vector2(0.6f, 1.7f));
             Scatter(island, 11, zones,
+                Layer("Coral", 0.9f, new Vector2(0.7f, 1.5f), Growth.Always, 0.5f, "Coral_Luz"),
+                Layer("Faroles", 0.16f, new Vector2(0.8f, 1.4f), Growth.Always, 0.6f, "Farol_Flor"),
                 Layer("Hierba seca", 13f, new Vector2(0.8f, 1.5f), Growth.DiesWhenRestored, 0.3f, "Hierba_Seca"),
                 Layer("Hierba", 20f, new Vector2(0.8f, 1.6f), Growth.AppearsWhenRestored, 0.25f, "Hierba_Viva"),
                 Layer("Flores", 3.2f, new Vector2(0.9f, 1.6f), Growth.AppearsWhenRestored, 0.5f, "Flor_Celeste", "Flor_Dorada"),
@@ -280,6 +283,8 @@ namespace HuellasDeLuz.EditorTools
             List<Vector3> zones = Zones(island, (0f, 84f, 15f), (-40f, 88f, 9f), (32f, 82f, 13f), (0f, 122f, 40f), (20f, 72f, 8f), (7f, 74f, 3f), (-50f, 118f, 5f), (50f, 118f, 5f), (0f, 160f, 5f));
             Rocks(island, parent, 6, zones, new Vector2(0.5f, 1.2f));
             Scatter(island, 22, zones,
+                Layer("Coral", 0.9f, new Vector2(0.7f, 1.5f), Growth.Always, 0.5f, "Coral_Luz"),
+                Layer("Faroles", 0.16f, new Vector2(0.8f, 1.4f), Growth.Always, 0.6f, "Farol_Flor"),
                 Layer("Hierba seca", 7f, new Vector2(0.8f, 1.4f), Growth.DiesWhenRestored, 0.45f, "Hierba_Seca"),
                 Layer("Hierba", 13f, new Vector2(0.8f, 1.5f), Growth.AppearsWhenRestored, 0.4f, "Hierba_Viva"),
                 Layer("Flores", 2.2f, new Vector2(0.9f, 1.5f), Growth.AppearsWhenRestored, 0.5f, "Flor_Dorada", "Flor_Rosa"),
@@ -370,6 +375,8 @@ namespace HuellasDeLuz.EditorTools
 
             List<Vector3> zones = new List<Vector3> { new Vector3(-3f, 3f, 6f), new Vector3(9f, -6f, 3f), new Vector3(4f, 3f, 3f) };
             Scatter(torre, 32, zones,
+                Layer("Coral", 0.9f, new Vector2(0.7f, 1.5f), Growth.Always, 0.5f, "Coral_Luz"),
+                Layer("Faroles", 0.16f, new Vector2(0.8f, 1.4f), Growth.Always, 0.6f, "Farol_Flor"),
                 Layer("Hierba seca", 8f, new Vector2(0.8f, 1.3f), Growth.DiesWhenRestored, 0.3f, "Hierba_Seca"),
                 Layer("Hierba", 14f, new Vector2(0.8f, 1.5f), Growth.AppearsWhenRestored, 0.3f, "Hierba_Viva"),
                 Layer("Flores", 3f, new Vector2(0.9f, 1.5f), Growth.AppearsWhenRestored, 0.4f, "Flor_Celeste"));
@@ -459,8 +466,9 @@ namespace HuellasDeLuz.EditorTools
             Kit("Roca_Grande", Ground(island, 152f, 164f), 150f, parent, Solid.Mesh, new Vector3(0.9f, 1.4f, 0.9f));
 
             // Árbol Madre: la copa aparece al ayudar a Alba.
-            Kit("Arbol_Madre", ArbolCenter, 40f, parent);
-            GameObject crown = Kit("Arbol_Madre_Copa", ArbolCenter, 40f, parent, Solid.None, null, matFoliage);
+            Vector3 arbolScale = new Vector3(1.8f, 1.1f, 1.8f);
+            Kit("Arbol_Madre", ArbolCenter, 40f, parent, Solid.Mesh, arbolScale);
+            GameObject crown = Kit("Arbol_Madre_Copa", ArbolCenter, 40f, parent, Solid.None, arbolScale, matFoliage);
             Toggle("Copa_Arbol", parent, Ids.AlbaDone, new[] { crown }, null, 2f);
             Glimmer("pagina2", Ground(island, 160f, 160f) + Vector3.up * 0.1f, parent, Warm);
 
@@ -483,6 +491,8 @@ namespace HuellasDeLuz.EditorTools
 
             List<Vector3> plants = Zones(island, (100f, 124f, 4f), (106f, 110f, 3f), (178f, 135f, 8f));
             Scatter(island, 41, plants,
+                Layer("Coral", 0.9f, new Vector2(0.7f, 1.5f), Growth.Always, 0.5f, "Coral_Luz"),
+                Layer("Faroles", 0.16f, new Vector2(0.8f, 1.4f), Growth.Always, 0.6f, "Farol_Flor"),
                 Layer("Hierba seca", 9f, new Vector2(0.8f, 1.5f), Growth.DiesWhenRestored, 0.3f, "Hierba_Seca"),
                 Layer("Hierba", 15f, new Vector2(0.8f, 1.7f), Growth.AppearsWhenRestored, 0.3f, "Hierba_Viva"),
                 Layer("Setas", 1.3f, new Vector2(0.9f, 1.8f), Growth.Always, 0.6f, "Seta_Luz"),
@@ -515,6 +525,8 @@ namespace HuellasDeLuz.EditorTools
 
             List<Vector3> zones = Zones(island, (0f, 262f, 19f), (9f, 232f, 3f), (-9f, 236f, 4f));
             Scatter(island, 51, zones,
+                Layer("Coral", 0.9f, new Vector2(0.7f, 1.5f), Growth.Always, 0.5f, "Coral_Luz"),
+                Layer("Faroles", 0.16f, new Vector2(0.8f, 1.4f), Growth.Always, 0.6f, "Farol_Flor"),
                 Layer("Hierba seca", 6f, new Vector2(0.8f, 1.4f), Growth.DiesWhenRestored, 0.3f, "Hierba_Seca"),
                 Layer("Hierba", 12f, new Vector2(0.8f, 1.5f), Growth.AppearsWhenRestored, 0.3f, "Hierba_Viva"),
                 Layer("Flores", 3f, new Vector2(0.9f, 1.5f), Growth.AppearsWhenRestored, 0.4f, "Flor_Dorada"));
@@ -669,6 +681,8 @@ namespace HuellasDeLuz.EditorTools
             return slabs;
         }
 
+        const float BridgeCameraDelay = 2.5f;
+
         static void BuildBridges(Transform parent)
         {
             ProceduralIsland archivo = GameObject.Find("Isla_Archivo").GetComponent<ProceduralIsland>();
@@ -684,18 +698,96 @@ namespace HuellasDeLuz.EditorTools
             RampOnto("Puente_Raices", new Vector3(50f, 8.05f, 118f), bosque, parent);
 
             // Puente del Faro: un tramo por cada alma ayudada.
-            List<Transform> slabs = RampOnto("Puente_Faro", new Vector3(0f, 8.05f, 170f), faro, parent);
-            int third = slabs.Count / 3;
+            // Empieza en el borde real del Archivo y los tramos se reparten solo sobre el vacío: si no, el primero
+            // quedaría sobre tierra y ayudar a Tizón no cambiaría nada visible.
+            Vector3 archivoEdge = archivo.EdgePoint(Vector3.forward) - Vector3.forward * 1.5f;
+            archivoEdge.y = archivo.transform.position.y + archivo.Height(archivoEdge.x - archivo.transform.position.x, archivoEdge.z - archivo.transform.position.z) + 0.05f;
+            List<Transform> slabs = RampOnto("Puente_Faro", archivoEdge, faro, parent);
+            int overGap = slabs.FindLastIndex(t => t.position.z < faro.EdgePoint(Vector3.back).z) + 1;
+            int third = overGap / 3;
             string[] flags = { Ids.TizonDone, Ids.NoaDone, Ids.AlbaDone };
             for (int i = 0; i < 3; i++)
             {
                 List<Transform> part = slabs.GetRange(i * third, i == 2 ? slabs.Count - 2 * third : third);
-                Add<FlagBridge>("Tramo_Puente_" + i, parent, ("flag", flags[i]), ("slabs", part.ToArray()), ("particleMaterial", matParticle));
+                Add<FlagBridge>("Tramo_Puente_" + i, parent, ("flag", flags[i]), ("slabs", part.ToArray()), ("particleMaterial", matParticle),
+                    ("startDelay", BridgeCameraDelay + 2.2f), ("interval", 0.2f));
+                Vector3 mid = part[part.Count / 2].position;
+                CameraShot[] shot = { Shot(mid + new Vector3(30f, 6f, -14f), mid + new Vector3(26f, 9f, 6f), mid, part[part.Count - 1].position, 7f, "El puente hacia el faro empieza a recordar su forma") };
+                Add<FlagCinematic>("Puente_" + flags[i], parent, ("flag", flags[i]), ("shots", shot), ("delay", BridgeCameraDelay));
             }
 
             // Escalera de Luz desde la abertura norte de la terraza.
             List<Transform> stairs = RampOnto("Escalera_de_Luz", new Vector3(0f, TerraceHeight + 0.02f, FaroCenter.z + 13f), umbral, parent, 1.1f);
             Add<FlagBridge>("Escalera_Reaccion", parent, ("flag", Ids.FaroEncendido), ("slabs", stairs.ToArray()), ("interval", 0.04f), ("particleMaterial", matParticle));
+        }
+
+        // ------------------------------------------------------------------ Reino de los espíritus
+
+        /// <summary>
+        /// Lo que hace que el lugar no sea la Tierra: la roca flota, la luz cae de las islas como agua y
+        /// los hitos llevan anillos en órbita. Todo es decorado sin colisión, fuera de la superficie transitable.
+        /// </summary>
+        static void BuildSpiritSky(Transform parent)
+        {
+            string[] islands = { "Isla_Despertar", "Isla_Archivo", "Isla_Cornisa", "Isla_Campanario", "Isla_Bosque", "Isla_Faro", "Isla_Umbral" };
+            for (int i = 0; i < islands.Length; i++)
+                IslandAura(GameObject.Find(islands[i]).GetComponent<ProceduralIsland>(), parent, 1000 + i);
+
+            Orbit(FaroCenter + new Vector3(0f, TerraceHeight - FaroCenter.y + 15f, 0f), 13f, new Vector3(14f, 0f, 8f), 7f, parent);
+            Orbit(FaroCenter + new Vector3(0f, TerraceHeight - FaroCenter.y + 15f, 0f), 17.5f, new Vector3(-10f, 30f, 12f), -4.5f, parent);
+            Orbit(TorreCenter + Vector3.up * 30f, 8.5f, new Vector3(12f, 0f, -6f), 9f, parent);
+            Orbit(UmbralCenter + new Vector3(0f, 20f, 20f), 15f, new Vector3(80f, 0f, 0f), 5f, parent);
+        }
+
+        static void Orbit(Vector3 center, float radius, Vector3 tilt, float speed, Transform parent)
+        {
+            GameObject ring = Kit("Anillo_Astral", center, 0f, parent, Solid.None, Vector3.one * radius);
+            ring.transform.rotation = Quaternion.Euler(tilt) * ring.transform.rotation;
+            foreach (MeshRenderer r in ring.GetComponentsInChildren<MeshRenderer>())
+                r.shadowCastingMode = ShadowCastingMode.Off;
+            Configure(ring.AddComponent<SlowSpin>(), ("axis", Vector3.up), ("degreesPerSecond", speed));
+        }
+
+        static void IslandAura(ProceduralIsland island, Transform parent, int seed)
+        {
+            var random = new System.Random(seed);
+            float U(float a, float b) => a + (float)random.NextDouble() * (b - a);
+            Transform group = Group("Aura_" + island.name, parent);
+            float radius = island.radius;
+
+            var floating = new List<Transform>();
+            int rocks = Mathf.RoundToInt(radius * 0.45f);
+            string[] models = { "Roca_A", "Roca_B", "Roca_C", "Cristal_Alto" };
+            for (int i = 0; i < rocks; i++)
+            {
+                float angle = U(0f, Mathf.PI * 2f);
+                Vector3 dir = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
+                Vector3 position = island.EdgePoint(dir) + dir * U(2f, 16f) + Vector3.down * U(2f, 26f);
+                float size = U(0.5f, 2.6f);
+                GameObject rock = Kit(models[random.Next(models.Length)], position, U(0f, 360f), group, Solid.None, Vector3.one * size);
+                foreach (MeshRenderer r in rock.GetComponentsInChildren<MeshRenderer>())
+                    r.shadowCastingMode = ShadowCastingMode.Off;
+                floating.Add(rock.transform);
+            }
+            Add<LevitationField>("Levitacion", group, ("items", floating.ToArray()));
+
+            int veils = Mathf.Clamp(Mathf.RoundToInt(radius * 0.13f), 2, 8);
+            for (int i = 0; i < veils; i++)
+            {
+                float angle = (i + U(0f, 0.7f)) / veils * Mathf.PI * 2f;
+                Vector3 dir = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
+                float height = U(45f, 85f), width = U(8f, 18f);
+                GameObject veil = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                veil.name = "Velo_de_Luz";
+                Object.DestroyImmediate(veil.GetComponent<Collider>());
+                veil.transform.SetParent(group, false);
+                veil.transform.position = island.EdgePoint(dir) + dir * 0.6f + Vector3.down * (height * 0.5f + 0.6f);
+                veil.transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
+                veil.transform.localScale = new Vector3(width, height, 1f);
+                var renderer = veil.GetComponent<MeshRenderer>();
+                renderer.sharedMaterial = matVeil;
+                renderer.shadowCastingMode = ShadowCastingMode.Off;
+            }
         }
 
         // ------------------------------------------------------------------ Secretos
@@ -895,11 +987,6 @@ namespace HuellasDeLuz.EditorTools
             Toggle("Faro_Torre", root, Ids.TizonDone, new[] { torreBeam }, null, 3f, false);
             Toggle("Faro_Campanario", root, Ids.NoaDone, new[] { campanarioBeam }, null, 3f, false);
             Toggle("Faro_Arbol", root, Ids.AlbaDone, new[] { arbolBeam }, null, 3f, false);
-
-            // Cada alma muestra su tramo del puente hacia el faro.
-            CameraShot[] bridgeShot = { Shot(new Vector3(36f, 22f, 176f), new Vector3(30f, 30f, 214f), new Vector3(0f, 16f, 190f), new Vector3(0f, 34f, 262f), 6f, "El puente hacia el faro empieza a recordar su forma") };
-            foreach (string flag in new[] { Ids.TizonDone, Ids.NoaDone, Ids.AlbaDone })
-                Add<FlagCinematic>("Puente_" + flag, root, ("flag", flag), ("shots", bridgeShot), ("delay", 2.5f));
 
             // Despedidas en la terraza.
             GameObject t = Soul("Alma_Gato", "despedida_tizon", OnTerrace(140f, 5.9f), 320f, root, 2.8f);

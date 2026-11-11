@@ -28,13 +28,16 @@ namespace HuellasDeLuz.EditorTools
         const string AudioFolder = "Assets/05_Audio/Mundo1";
         const string InputActionsPath = "Assets/InputSystem_Actions.inputactions";
 
-        static Material matWorld, matCharacter, matSoul, matGlow, matBeam, matFog, matCloud, matSky, matParticle, matFoliage;
+        static Material matVeil, matWorld, matCharacter, matSoul, matGlow, matBeam, matFog, matCloud, matSky, matParticle, matFoliage;
         static Texture2D noise;
         static System.Random rng;
 
         [MenuItem("Huellas de Luz/Mundo 1/Construir mundo y menú")]
         public static void BuildAll()
         {
+            // Antes de la primera partida guardada: fijan la carpeta de guardado (H-06, T-0.4).
+            PlayerSettings.companyName = "HuellasDeLuz";
+            PlayerSettings.productName = "Huellas de luz";
             CreateMaterials();
             VolumeProfile profile = CreateVolumeProfile();
             BuildMenuScene(profile);
@@ -95,14 +98,22 @@ namespace HuellasDeLuz.EditorTools
             matWorld = GetMaterial("M_Mundo", "Huellas/Mundo");
             matWorld.SetTexture("_Noise", noise);
             matWorld.enableInstancing = false;
-            matWorld.SetColor("_DeadTint", new Color(0.76f, 0.8f, 0.88f));
-            matWorld.SetFloat("_Saturation", 0.24f);
+            matWorld.SetColor("_DeadTint", new Color(0.86f, 0.88f, 1f));
+            matWorld.SetFloat("_Saturation", 0.55f);
+            matWorld.SetFloat("_Rim", 0.34f);
+            matWorld.SetFloat("_Nacre", 0.75f);
+            matWorld.SetFloat("_Sparkle", 1.1f);
+            matWorld.SetFloat("_Veins", 1.3f);
+            matWorld.SetFloat("_Under", 0.4f);
+            matWorld.SetFloat("_EmissionDead", 0.6f);
 
             matFoliage = GetMaterial("M_Mundo_Follaje", "Huellas/Mundo");
             matFoliage.SetTexture("_Noise", noise);
             matFoliage.SetFloat("_Cull", (float)CullMode.Off);
-            matFoliage.SetColor("_DeadTint", new Color(0.76f, 0.8f, 0.88f));
-            matFoliage.SetFloat("_Saturation", 0.24f);
+            matFoliage.SetColor("_DeadTint", new Color(0.86f, 0.88f, 1f));
+            matFoliage.SetFloat("_Saturation", 0.5f);
+            matFoliage.SetFloat("_Nacre", 0.9f);
+            matFoliage.SetFloat("_EmissionDead", 0.7f);
 
             matCharacter = GetMaterial("M_Personaje", "Huellas/Mundo");
             matCharacter.SetTexture("_Noise", noise);
@@ -136,6 +147,9 @@ namespace HuellasDeLuz.EditorTools
             matFog.SetFloat("_EdgeFade", 0.45f);
             matFog.SetFloat("_NearFade", 26f);
 
+            matVeil = GetMaterial("M_Velo", "Huellas/Velo");
+            matVeil.SetTexture("_Noise", noise);
+
             matCloud = GetMaterial("M_Mar_Nubes", "Huellas/Niebla");
             matCloud.SetTexture("_Noise", noise);
             matCloud.SetFloat("_Scale", 0.0035f);
@@ -143,14 +157,22 @@ namespace HuellasDeLuz.EditorTools
             matCloud.SetFloat("_Density", 1.5f);
             matCloud.SetFloat("_EdgeFade", 0.08f);
             matCloud.SetFloat("_NearFade", 10f);
+            matCloud.SetFloat("_Glow", 1.1f);
+            matCloud.SetColor("_Crest", new Color(0.85f, 0.75f, 1f));
 
             matSky = GetMaterial("M_Cielo", "Huellas/Cielo");
             matSky.SetTexture("_Noise", noise);
-            matSky.SetColor("_Top", new Color(0.035f, 0.06f, 0.12f));
-            matSky.SetColor("_Mid", new Color(0.12f, 0.18f, 0.28f));
-            matSky.SetColor("_Horizon", new Color(0.36f, 0.42f, 0.5f));
-            matSky.SetColor("_Bottom", new Color(0.2f, 0.25f, 0.33f));
-            matSky.SetFloat("_Stars", 0.8f);
+            matSky.SetColor("_Top", new Color(0.015f, 0.025f, 0.09f));
+            matSky.SetColor("_Mid", new Color(0.05f, 0.09f, 0.24f));
+            matSky.SetColor("_Horizon", new Color(0.26f, 0.42f, 0.56f));
+            matSky.SetColor("_Bottom", new Color(0.12f, 0.16f, 0.32f));
+            matSky.SetColor("_TopW", new Color(0.16f, 0.2f, 0.52f));
+            matSky.SetColor("_MidW", new Color(0.56f, 0.36f, 0.56f));
+            matSky.SetColor("_HorizonW", new Color(1f, 0.72f, 0.46f));
+            matSky.SetColor("_BottomW", new Color(0.7f, 0.42f, 0.5f));
+            matSky.SetFloat("_Stars", 1.2f);
+            matSky.SetFloat("_Aurora", 0.55f);
+            matSky.SetFloat("_PlanetSize", 0.13f);
 
             matParticle = AssetDatabase.LoadAssetAtPath<Material>("Assets/03_Materials/Prototipo/M_Particula_Luz.mat");
             AssetDatabase.SaveAssets();
@@ -163,18 +185,24 @@ namespace HuellasDeLuz.EditorTools
                 AssetDatabase.DeleteAsset(path);
             var profile = ScriptableObject.CreateInstance<VolumeProfile>();
             AssetDatabase.CreateAsset(profile, path);
-            profile.Add<Tonemapping>(true).mode.Override(TonemappingMode.ACES);
+            // Neutral conserva la saturación de los tonos pastel; ACES los llevaría hacia el realismo.
+            profile.Add<Tonemapping>(true).mode.Override(TonemappingMode.Neutral);
             Bloom bloom = profile.Add<Bloom>(true);
-            bloom.threshold.Override(1.0f);
+            bloom.threshold.Override(0.85f);
             bloom.intensity.Override(0.9f);
-            bloom.scatter.Override(0.7f);
+            bloom.scatter.Override(0.78f);
             ColorAdjustments color = profile.Add<ColorAdjustments>(true);
-            color.postExposure.Override(0.5f);
-            color.contrast.Override(10f);
+            color.postExposure.Override(0f);
+            color.contrast.Override(8f);
             color.saturation.Override(6f);
+            SplitToning toning = profile.Add<SplitToning>(true);
+            toning.shadows.Override(new Color(0.36f, 0.4f, 0.62f));
+            toning.highlights.Override(new Color(1f, 0.84f, 0.7f));
+            toning.balance.Override(-30f);
             Vignette vignette = profile.Add<Vignette>(true);
-            vignette.intensity.Override(0.26f);
-            vignette.smoothness.Override(0.5f);
+            vignette.color.Override(new Color(0.08f, 0.03f, 0.2f));
+            vignette.intensity.Override(0.24f);
+            vignette.smoothness.Override(0.55f);
             foreach (VolumeComponent component in profile.components)
                 AssetDatabase.AddObjectToAsset(component, profile);
             EditorUtility.SetDirty(profile);
@@ -327,13 +355,20 @@ namespace HuellasDeLuz.EditorTools
 
         // ------------------------------------------------------------------ Paletas
 
+        /// <summary>
+        /// Paleta de isla. Ninguna tierra de este reino es de color tierra: el tono lo marca la región
+        /// y las entradas solo aportan la vena. El resultado no depende del valor de entrada, se puede reaplicar.
+        /// </summary>
         static void Palette(ProceduralIsland i, Color ground, Color alt, Color path, Color cliff, Color vein)
         {
-            i.ground = ground;
-            i.groundAlt = alt;
-            i.path = path;
-            i.cliff = cliff;
-            i.vein = vein;
+            string n = i.name;
+            float hue = n.Contains("Bosque") ? 0.43f : n.Contains("Faro") || n.Contains("Errante") ? 0.83f : n.Contains("Archivo") || n.Contains("Balcon") ? 0.66f
+                : n.Contains("Umbral") ? 0.1f : n.Contains("Despertar") || n.Contains("Inicio") ? 0.53f : 0.57f;
+            i.ground = Color.HSVToRGB(hue, 0.6f, 0.4f);
+            i.groundAlt = Color.HSVToRGB(Mathf.Repeat(hue + 0.05f, 1f), 0.52f, 0.46f);
+            i.path = Color.HSVToRGB(Mathf.Repeat(hue + 0.08f, 1f), 0.14f, 0.72f);
+            i.cliff = Color.HSVToRGB(Mathf.Repeat(hue + 0.08f, 1f), 0.34f, 0.3f);
+            i.vein = new Color(0.32f, 0.58f, 0.86f);
         }
 
         static ProceduralIsland NewIsland(string name, Transform parent, Vector3 center, float radius, int seed, float depth,

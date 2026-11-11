@@ -31,6 +31,7 @@ namespace HuellasDeLuz.World
         [SerializeField] Material particleMaterial = null;
         [SerializeField] Transform lensCenter = null;
         [SerializeField] float wrongHintAfter = 3;
+        [SerializeField] string solvedBanner = "Las tres luces arden sobre el archipiélago";
 
         readonly List<RitualBrazier> lit = new List<RitualBrazier>();
         int failures;
@@ -92,7 +93,7 @@ namespace HuellasDeLuz.World
             if (problem == null)
             {
                 AudioDirector.Sfx("restauracion");
-                hud.ShowBanner("Las tres luces arden sobre el archipiélago", 3f);
+                hud.ShowBanner(solvedBanner, 3f);
                 GameState.Set(Ids.RitoTres);
                 busy = false;
                 yield break;

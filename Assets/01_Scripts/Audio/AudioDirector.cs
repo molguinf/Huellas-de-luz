@@ -88,6 +88,23 @@ namespace HuellasDeLuz.Audio
                 Instance.sfx.PlayOneShot(clip, volume);
         }
 
+        /// <summary>Efecto a otro tono: la misma campana da las cuatro notas de la canción.</summary>
+        public static void SfxTono(string name, float pitch, float volume = 1f)
+        {
+            if (Instance == null || !Instance.byName.TryGetValue(name, out AudioClip clip))
+                return;
+            var go = new GameObject("Nota");
+            var source = go.AddComponent<AudioSource>();
+            source.clip = clip;
+            source.pitch = pitch;
+            source.volume = volume * GameSettings.EffectsVolume;
+            source.Play();
+            Destroy(go, clip.length / Mathf.Max(pitch, 0.1f) + 0.2f);
+        }
+
+        /// <summary>Nombre de la música que suena ahora, para volver a ella después de un momento especial.</summary>
+        public static string MusicaActual => Instance != null ? Instance.currentMusic : null;
+
         public static void Music(string name)
         {
             if (Instance != null)

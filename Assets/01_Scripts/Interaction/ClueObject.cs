@@ -20,7 +20,7 @@ namespace HuellasDeLuz.Interaction
 
         Readable data;
 
-        Readable Data => data ??= Mundo1Guion.Readables[readableKey];
+        Readable Data => data ??= Guion.Readables[readableKey];
 
         public override string Prompt => Data.Prompt;
 

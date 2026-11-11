@@ -37,7 +37,7 @@ namespace HuellasDeLuz.EditorTools
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
             RenderSettings.fogDensity = 0.004f;
-            RenderSettings.fogColor = new Color(0.12f, 0.15f, 0.22f);
+            RenderSettings.fogColor = new Color(0.2f, 0.18f, 0.48f);
             RenderSettings.ambientMode = AmbientMode.Trilight;
             RenderSettings.ambientSkyColor = new Color(0.32f, 0.36f, 0.46f);
             RenderSettings.ambientEquatorColor = new Color(0.2f, 0.23f, 0.3f);
@@ -110,8 +110,8 @@ namespace HuellasDeLuz.EditorTools
             RenderSettings.skybox = matSky;
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogDensity = 0.0075f;
-            RenderSettings.fogColor = new Color(0.21f, 0.26f, 0.34f);
+            RenderSettings.fogDensity = 0.0042f;
+            RenderSettings.fogColor = new Color(0.2f, 0.2f, 0.5f);
             RenderSettings.ambientMode = AmbientMode.Trilight;
 
             moon = new GameObject("Luna").AddComponent<Light>();
@@ -157,6 +157,7 @@ namespace HuellasDeLuz.EditorTools
             Configure(go.AddComponent<ProceduralLimbs>(),
                 ("controller", player), ("torso", Limb("Torso")), ("head", Limb("Cabeza")), ("cape", Limb("Capa")),
                 ("armLeft", Limb("BrazoI")), ("armRight", Limb("BrazoD")), ("legLeft", Limb("PiernaI")), ("legRight", Limb("PiernaD")));
+            Configure(go.AddComponent<SpiritTrail>(), ("particleMaterial", matParticle), ("controller", player));
             return cameraTarget;
         }
 
@@ -219,19 +220,19 @@ namespace HuellasDeLuz.EditorTools
                 {
                     name = name, center = center, radius = radius, restoreFlag = flag, fogDead = fogDead, fogLive = fogLive,
                     densityDead = densityDead, densityLive = densityLive,
-                    ambientDead = Color.Lerp(fogDead, Color.white, 0.14f) * 1.5f, ambientLive = Color.Lerp(fogLive, Color.white, 0.25f) * 1.05f,
+                    ambientDead = Color.Lerp(fogDead, Color.white, 0.3f) * 1.15f, ambientLive = Color.Lerp(fogLive, Color.white, 0.2f) * 0.8f,
                     musicDead = musicDead, musicLive = musicLive,
                 };
             }
 
             var zones = new[]
             {
-                Zone("Despertar", Vector3.zero, 70f, "", new Color(0.21f, 0.26f, 0.34f), new Color(0.62f, 0.52f, 0.54f), "despertar", "restaurado", 0.0058f),
-                Zone("Archivo", archivo, 90f, Ids.TizonDone, new Color(0.24f, 0.26f, 0.32f), new Color(0.68f, 0.54f, 0.44f), "archivo", "restaurado", 0.0052f),
-                Zone("Viento", viento, 110f, Ids.NoaDone, new Color(0.25f, 0.32f, 0.4f), new Color(0.6f, 0.7f, 0.8f), "islas", "restaurado", 0.0042f),
-                Zone("Bosque", bosque, 90f, Ids.AlbaDone, new Color(0.18f, 0.21f, 0.24f), new Color(0.58f, 0.58f, 0.44f), "bosque", "restaurado", 0.0072f),
-                Zone("Faro", faro, 70f, Ids.FaroEncendido, new Color(0.3f, 0.32f, 0.4f), new Color(0.74f, 0.57f, 0.48f), "faro", "faro", 0.0026f),
-                Zone("Umbral", umbral, 70f, Ids.FaroEncendido, new Color(0.42f, 0.4f, 0.46f), new Color(0.88f, 0.74f, 0.6f), "umbral", "umbral", 0.0026f, 0.0016f),
+                Zone("Despertar", Vector3.zero, 70f, "", new Color(0.1f, 0.17f, 0.32f), new Color(0.62f, 0.44f, 0.56f), "despertar", "restaurado", 0.0036f),
+                Zone("Archivo", archivo, 90f, Ids.TizonDone, new Color(0.14f, 0.15f, 0.34f), new Color(0.7f, 0.48f, 0.46f), "archivo", "restaurado", 0.0034f),
+                Zone("Viento", viento, 110f, Ids.NoaDone, new Color(0.08f, 0.2f, 0.36f), new Color(0.4f, 0.6f, 0.7f), "islas", "restaurado", 0.003f),
+                Zone("Bosque", bosque, 90f, Ids.AlbaDone, new Color(0.06f, 0.2f, 0.26f), new Color(0.38f, 0.6f, 0.48f), "bosque", "restaurado", 0.0044f),
+                Zone("Faro", faro, 70f, Ids.FaroEncendido, new Color(0.18f, 0.14f, 0.34f), new Color(0.74f, 0.5f, 0.46f), "faro", "faro", 0.0024f),
+                Zone("Umbral", umbral, 70f, Ids.FaroEncendido, new Color(0.3f, 0.28f, 0.48f), new Color(0.78f, 0.64f, 0.52f), "umbral", "umbral", 0.0024f, 0.0016f),
             };
             Add<AtmosphereDirector>("Atmosfera", systems, ("zones", zones), ("moon", moon), ("skyMaterial", matSky), ("mainCamera", mainCamera));
         }

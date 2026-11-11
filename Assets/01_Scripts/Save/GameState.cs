@@ -10,7 +10,7 @@ namespace HuellasDeLuz.Save
     /// </summary>
     public static class GameState
     {
-        public const string DefaultScene = "Mundo1_Faro";
+        public const string DefaultScene = "Mundo1_Bahia";
 
         static SaveData data;
         static readonly HashSet<string> flags = new HashSet<string>();

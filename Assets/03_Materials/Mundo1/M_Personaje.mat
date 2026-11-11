@@ -33,10 +33,14 @@ Material:
     - _EmissionDead: 1
     - _EmissionScale: 1
     - _IgnoreRestore: 1
+    - _Nacre: 0
     - _Rim: 0.5
     - _Saturation: 0.12
     - _Smoothness: 0.12
+    - _Sparkle: 0
     - _SwayScale: 2.4
+    - _Under: 0
+    - _Veins: 0
     m_Colors:
     - _DeadTint: {r: 0.56, g: 0.63, b: 0.78, a: 1}
     - _Tint: {r: 1, g: 1, b: 1, a: 1}

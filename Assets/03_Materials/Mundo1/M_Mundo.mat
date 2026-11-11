@@ -30,15 +30,19 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cull: 0
-    - _EmissionDead: 0.3
+    - _EmissionDead: 0.6
     - _EmissionScale: 1
     - _IgnoreRestore: 0
-    - _Rim: 0.22
-    - _Saturation: 0.24
+    - _Nacre: 0.75
+    - _Rim: 0.34
+    - _Saturation: 0.55
     - _Smoothness: 0.12
+    - _Sparkle: 1.1
     - _SwayScale: 1
+    - _Under: 0.4
+    - _Veins: 1.3
     m_Colors:
-    - _DeadTint: {r: 0.76, g: 0.8, b: 0.88, a: 1}
+    - _DeadTint: {r: 0.86, g: 0.88, b: 1, a: 1}
     - _Tint: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

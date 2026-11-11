@@ -1,0 +1,988 @@
+{
+ "base_cruces": {
+  "Prota_Vestido": 10,
+  "Prota_Falda": 0,
+  "Prota_Manto": 0,
+  "Prota_Velos": 0,
+  "Prota_Bufanda": 35,
+  "Prota_Botas": 40,
+  "Prota_Cabello": 174
+ },
+ "poses": {
+  "neutral": {
+   "Prota_Cuerpo": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0
+   },
+   "Prota_Vestido": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Falda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Manto": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Velos": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Bufanda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Botas": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Cabello": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   }
+  },
+  "brazos_arriba": {
+   "Prota_Cuerpo": {
+    "estira_max": 4.19,
+    "estira_p99": 1.24,
+    "comprime_min": 0.26
+   },
+   "Prota_Vestido": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 8,
+    "zonas": [
+     [
+      -0.1,
+      1.2
+     ],
+     [
+      0.1,
+      1.2
+     ]
+    ]
+   },
+   "Prota_Falda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Manto": {
+    "estira_max": 3.44,
+    "estira_p99": 2.64,
+    "comprime_min": 0.22,
+    "cruces": 48,
+    "zonas": [
+     [
+      -0.4,
+      1.5
+     ],
+     [
+      -0.1,
+      1.2
+     ],
+     [
+      -0.1,
+      1.3
+     ],
+     [
+      0.1,
+      1.2
+     ],
+     [
+      0.1,
+      1.3
+     ]
+    ]
+   },
+   "Prota_Velos": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Bufanda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 41,
+    "zonas": [
+     [
+      -0.2,
+      1.2
+     ],
+     [
+      -0.2,
+      1.3
+     ],
+     [
+      0.2,
+      1.2
+     ],
+     [
+      0.2,
+      1.3
+     ]
+    ]
+   },
+   "Prota_Botas": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Cabello": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 28,
+    "zonas": [
+     [
+      -0.3,
+      1.4
+     ],
+     [
+      0.2,
+      1.4
+     ],
+     [
+      0.3,
+      1.4
+     ]
+    ]
+   }
+  },
+  "brazos_horizontal": {
+   "Prota_Cuerpo": {
+    "estira_max": 2.74,
+    "estira_p99": 1.12,
+    "comprime_min": 0.67
+   },
+   "Prota_Vestido": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 8,
+    "zonas": [
+     [
+      -0.1,
+      1.2
+     ],
+     [
+      0.1,
+      1.2
+     ]
+    ]
+   },
+   "Prota_Falda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Manto": {
+    "estira_max": 2.3,
+    "estira_p99": 1.86,
+    "comprime_min": 0.38,
+    "cruces": 6,
+    "zonas": [
+     [
+      -0.1,
+      1.3
+     ],
+     [
+      0.1,
+      1.3
+     ]
+    ]
+   },
+   "Prota_Velos": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Bufanda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 8,
+    "zonas": [
+     [
+      -0.2,
+      1.3
+     ],
+     [
+      0.2,
+      1.2
+     ],
+     [
+      0.2,
+      1.3
+     ]
+    ]
+   },
+   "Prota_Botas": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Cabello": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   }
+  },
+  "brazos_abajo": {
+   "Prota_Cuerpo": {
+    "estira_max": 1.35,
+    "estira_p99": 1.05,
+    "comprime_min": 0.28
+   },
+   "Prota_Vestido": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 24,
+    "zonas": [
+     [
+      -0.1,
+      1.1
+     ],
+     [
+      -0.1,
+      1.2
+     ],
+     [
+      0.1,
+      1.1
+     ],
+     [
+      0.1,
+      1.2
+     ]
+    ]
+   },
+   "Prota_Falda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 16,
+    "zonas": [
+     [
+      -0.2,
+      0.9
+     ],
+     [
+      -0.2,
+      1.0
+     ],
+     [
+      0.2,
+      0.9
+     ],
+     [
+      0.2,
+      1.0
+     ]
+    ]
+   },
+   "Prota_Manto": {
+    "estira_max": 1.41,
+    "estira_p99": 1.35,
+    "comprime_min": 0.42,
+    "cruces": 0
+   },
+   "Prota_Velos": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Bufanda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Botas": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Cabello": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   }
+  },
+  "brazos_delante": {
+   "Prota_Cuerpo": {
+    "estira_max": 2.16,
+    "estira_p99": 1.13,
+    "comprime_min": 0.31
+   },
+   "Prota_Vestido": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 18,
+    "zonas": [
+     [
+      -0.1,
+      1.2
+     ],
+     [
+      0.1,
+      1.2
+     ]
+    ]
+   },
+   "Prota_Falda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Manto": {
+    "estira_max": 3.06,
+    "estira_p99": 2.23,
+    "comprime_min": 0.34,
+    "cruces": 14,
+    "zonas": [
+     [
+      -0.1,
+      1.3
+     ],
+     [
+      0.1,
+      1.3
+     ]
+    ]
+   },
+   "Prota_Velos": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Bufanda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 2,
+    "zonas": [
+     [
+      0.2,
+      1.3
+     ]
+    ]
+   },
+   "Prota_Botas": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Cabello": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   }
+  },
+  "codos": {
+   "Prota_Cuerpo": {
+    "estira_max": 1.55,
+    "estira_p99": 1.18,
+    "comprime_min": 0.35
+   },
+   "Prota_Vestido": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 16,
+    "zonas": [
+     [
+      -0.1,
+      1.2
+     ],
+     [
+      0.1,
+      1.2
+     ]
+    ]
+   },
+   "Prota_Falda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Manto": {
+    "estira_max": 1.79,
+    "estira_p99": 1.33,
+    "comprime_min": 0.57,
+    "cruces": 62,
+    "zonas": [
+     [
+      -0.3,
+      0.9
+     ],
+     [
+      -0.3,
+      1.0
+     ],
+     [
+      0.3,
+      0.9
+     ],
+     [
+      0.3,
+      1.0
+     ],
+     [
+      0.4,
+      0.9
+     ]
+    ]
+   },
+   "Prota_Velos": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Bufanda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Botas": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Cabello": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   }
+  },
+  "manos_dedos": {
+   "Prota_Cuerpo": {
+    "estira_max": 1.76,
+    "estira_p99": 1.22,
+    "comprime_min": 0.51
+   },
+   "Prota_Vestido": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Falda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Manto": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Velos": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Bufanda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Botas": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Cabello": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   }
+  },
+  "rodillas": {
+   "Prota_Cuerpo": {
+    "estira_max": 1.85,
+    "estira_p99": 1.22,
+    "comprime_min": 0.2
+   },
+   "Prota_Vestido": {
+    "estira_max": 1.54,
+    "estira_p99": 1.29,
+    "comprime_min": 0.42,
+    "cruces": 9,
+    "zonas": [
+     [
+      0.0,
+      0.8
+     ],
+     [
+      0.1,
+      0.8
+     ]
+    ]
+   },
+   "Prota_Falda": {
+    "estira_max": 2.16,
+    "estira_p99": 1.45,
+    "comprime_min": 0.28,
+    "cruces": 2,
+    "zonas": [
+     [
+      0.1,
+      0.8
+     ]
+    ]
+   },
+   "Prota_Manto": {
+    "estira_max": 1.33,
+    "estira_p99": 1.08,
+    "comprime_min": 0.87,
+    "cruces": 0
+   },
+   "Prota_Velos": {
+    "estira_max": 2.84,
+    "estira_p99": 1.53,
+    "comprime_min": 0.13,
+    "cruces": 0
+   },
+   "Prota_Bufanda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Botas": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 6,
+    "zonas": [
+     [
+      0.1,
+      0.7
+     ]
+    ]
+   },
+   "Prota_Cabello": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   }
+  },
+  "pies": {
+   "Prota_Cuerpo": {
+    "estira_max": 1.3,
+    "estira_p99": 1.0,
+    "comprime_min": 0.65
+   },
+   "Prota_Vestido": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Falda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Manto": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Velos": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Bufanda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Botas": {
+    "estira_max": 1.94,
+    "estira_p99": 1.69,
+    "comprime_min": 0.16,
+    "cruces": 8,
+    "zonas": [
+     [
+      -0.1,
+      0.1
+     ],
+     [
+      0.1,
+      0.1
+     ]
+    ]
+   },
+   "Prota_Cabello": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   }
+  },
+  "cabeza_cuello": {
+   "Prota_Cuerpo": {
+    "estira_max": 1.34,
+    "estira_p99": 1.09,
+    "comprime_min": 0.7
+   },
+   "Prota_Vestido": {
+    "estira_max": 1.14,
+    "estira_p99": 1.11,
+    "comprime_min": 0.82,
+    "cruces": 0
+   },
+   "Prota_Falda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Manto": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Velos": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Bufanda": {
+    "estira_max": 1.57,
+    "estira_p99": 1.38,
+    "comprime_min": 0.69,
+    "cruces": 8,
+    "zonas": [
+     [
+      0.0,
+      1.4
+     ],
+     [
+      0.1,
+      1.4
+     ]
+    ]
+   },
+   "Prota_Botas": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Cabello": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   }
+  },
+  "torso": {
+   "Prota_Cuerpo": {
+    "estira_max": 1.23,
+    "estira_p99": 1.08,
+    "comprime_min": 0.79
+   },
+   "Prota_Vestido": {
+    "estira_max": 1.15,
+    "estira_p99": 1.15,
+    "comprime_min": 0.88,
+    "cruces": 4,
+    "zonas": [
+     [
+      0.1,
+      1.1
+     ],
+     [
+      0.1,
+      1.2
+     ]
+    ]
+   },
+   "Prota_Falda": {
+    "estira_max": 1.33,
+    "estira_p99": 1.2,
+    "comprime_min": 0.76,
+    "cruces": 0
+   },
+   "Prota_Manto": {
+    "estira_max": 1.57,
+    "estira_p99": 1.19,
+    "comprime_min": 0.19,
+    "cruces": 0
+   },
+   "Prota_Velos": {
+    "estira_max": 1.59,
+    "estira_p99": 1.54,
+    "comprime_min": 0.68,
+    "cruces": 0
+   },
+   "Prota_Bufanda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Botas": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Cabello": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   }
+  },
+  "caminar": {
+   "Prota_Cuerpo": {
+    "estira_max": 1.54,
+    "estira_p99": 1.15,
+    "comprime_min": 0.29
+   },
+   "Prota_Vestido": {
+    "estira_max": 1.38,
+    "estira_p99": 1.18,
+    "comprime_min": 0.78,
+    "cruces": 34,
+    "zonas": [
+     [
+      -0.1,
+      0.8
+     ],
+     [
+      -0.1,
+      1.2
+     ],
+     [
+      0.1,
+      1.1
+     ],
+     [
+      0.1,
+      1.2
+     ]
+    ]
+   },
+   "Prota_Falda": {
+    "estira_max": 1.81,
+    "estira_p99": 1.32,
+    "comprime_min": 0.72,
+    "cruces": 0
+   },
+   "Prota_Manto": {
+    "estira_max": 2.13,
+    "estira_p99": 1.5,
+    "comprime_min": 0.22,
+    "cruces": 0
+   },
+   "Prota_Velos": {
+    "estira_max": 2.51,
+    "estira_p99": 1.35,
+    "comprime_min": 0.52,
+    "cruces": 49,
+    "zonas": [
+     [
+      -0.3,
+      0.8
+     ],
+     [
+      -0.2,
+      0.7
+     ],
+     [
+      -0.2,
+      0.8
+     ]
+    ]
+   },
+   "Prota_Bufanda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   },
+   "Prota_Botas": {
+    "estira_max": 1.26,
+    "estira_p99": 1.19,
+    "comprime_min": 0.69,
+    "cruces": 3,
+    "zonas": [
+     [
+      0.1,
+      0.2
+     ]
+    ]
+   },
+   "Prota_Cabello": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   }
+  },
+  "salto": {
+   "Prota_Cuerpo": {
+    "estira_max": 3.59,
+    "estira_p99": 1.36,
+    "comprime_min": 0.19
+   },
+   "Prota_Vestido": {
+    "estira_max": 1.32,
+    "estira_p99": 1.24,
+    "comprime_min": 0.5,
+    "cruces": 10,
+    "zonas": [
+     [
+      -0.1,
+      1.2
+     ],
+     [
+      0.1,
+      0.8
+     ],
+     [
+      0.1,
+      1.2
+     ]
+    ]
+   },
+   "Prota_Falda": {
+    "estira_max": 1.67,
+    "estira_p99": 1.27,
+    "comprime_min": 0.31,
+    "cruces": 0
+   },
+   "Prota_Manto": {
+    "estira_max": 2.93,
+    "estira_p99": 2.32,
+    "comprime_min": 0.31,
+    "cruces": 34,
+    "zonas": [
+     [
+      -0.5,
+      1.4
+     ],
+     [
+      -0.1,
+      1.3
+     ],
+     [
+      0.1,
+      1.3
+     ]
+    ]
+   },
+   "Prota_Velos": {
+    "estira_max": 2.18,
+    "estira_p99": 1.37,
+    "comprime_min": 0.11,
+    "cruces": 0
+   },
+   "Prota_Bufanda": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 27,
+    "zonas": [
+     [
+      -0.2,
+      1.3
+     ],
+     [
+      0.2,
+      1.2
+     ],
+     [
+      0.2,
+      1.3
+     ]
+    ]
+   },
+   "Prota_Botas": {
+    "estira_max": 1.94,
+    "estira_p99": 1.7,
+    "comprime_min": 0.47,
+    "cruces": 12,
+    "zonas": [
+     [
+      -0.1,
+      0.2
+     ],
+     [
+      0.1,
+      0.4
+     ],
+     [
+      0.1,
+      0.7
+     ]
+    ]
+   },
+   "Prota_Cabello": {
+    "estira_max": 1.0,
+    "estira_p99": 1.0,
+    "comprime_min": 1.0,
+    "cruces": 0
+   }
+  }
+ }
+}

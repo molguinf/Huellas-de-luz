@@ -1,0 +1,78 @@
+[    3,9s] escena lista en (0.00, 1.35, 1.00); hud True, interactor True, regreso True
+[    3,9s]     rápido: 69,0 m/s en (0.00, 1.35, 1.00), mover (0.00, 0.00), regresos 0
+[    4,3s] --- Personajes
+[    4,6s]   bien: Alma_Alba_alba en (636.00, 118.00, 340.00): suelo «Loseta_050» a +0,00 m de los pies
+[    7,1s]   bien: Alma_Alba_alba_final en (703.00, 258.00, -52.00): suelo «Zona_Cabo» a +0,00 m de los pies
+[    7,7s]   bien: Alma_Bruma_bruma en (664.00, -55.90, 196.00): suelo «Zona_Galerias» a +0,10 m de los pies
+[    8,0s]   bien: Alma_Bruma_Pie_ en (664.00, -55.90, 196.00): suelo «Zona_Galerias» a +0,10 m de los pies
+[    8,4s]   bien: Alma_Bruma_Pie_bruma_final en (710.00, 258.00, -40.00): suelo «Zona_Cabo» a +0,00 m de los pies
+[    9,0s]   bien: Alma_Eloy_eloy en (312.00, 88.00, 282.00): suelo «Loseta_019» a +0,00 m de los pies
+[    9,3s]   bien: Alma_Eloy_eloy_final en (706.00, 258.00, -45.00): suelo «Zona_Cabo» a +0,00 m de los pies
+[    9,9s] ok: Alma_Guardian_guardian_inicio en (-7.00, 2.00, 14.00): suelo «Bahia_Cerca» a -0,06 m de los pies
+[   10,3s]   bien: Alma_Guardian_guardian_umbral en (738.00, 258.00, -44.00): suelo «Zona_Cabo» a +0,00 m de los pies
+[   10,9s]   bien: Alma_Musgo_musgo en (22.00, 22.05, 226.00): suelo «Prop_Roca_Errante» a +0,05 m de los pies
+[   11,3s]   bien: Alma_Noa_noa en (449.00, 96.00, 233.00): suelo «Zona_Campanario» a +0,00 m de los pies
+[   11,7s]   bien: Alma_Sereno_sereno en (297.91, 88.00, 249.21): suelo «Bahia_Lejos» a -0,03 m de los pies
+[   12,2s] ok: Alma_Tadeo_tadeo en (70.60, 55.50, 275.60): suelo «Loseta_004» a +0,05 m de los pies
+[   13,6s]     rápido: 21,3 m/s en (-1.55, 1.51, 4.27), mover (-0.43, 0.90), regresos 0
+[   14,6s] Andando hasta el Guardián: recorrido en (-4.72, 1.96, 10.96), saltos por atasco 0, regresos 0
+[   14,7s]     rápido: 14,2 m/s en (-4.87, 1.98, 11.27), mover (0.00, 0.00), regresos 0
+[   17,4s] ok: se habla con el Guardián en la playa
+[   17,4s]     rápido: 15377,6 m/s en (52.00, 44.30, 262.00), mover (0.00, 0.00), regresos 0
+[   20,9s]     rápido: 29,5 m/s en (68.28, 53.57, 272.06), mover (0.85, 0.53), regresos 0
+[   21,3s] Andando hasta Tadeo: recorrido en (70.69, 54.98, 273.57), saltos por atasco 0, regresos 0
+[   22,7s] ok: se habla con Tadeo
+[   22,7s] --- Agua de los Jardines
+[   22,7s]     rápido: 44877,9 m/s en (588.00, 108.30, 338.00), mover (0.00, 0.00), regresos 0
+[   24,1s] ok: el árbol empieza seco, sin hojas
+[   24,1s] ok: el estanque tiene poca agua antes de abrir la compuerta (0,25)
+[   24,2s] ok: Manantial → Estanque: hueco 0,00 m, el agua baja 0,45 m
+[   24,2s] ok: Estanque → Estanque_P1: hueco 0,00 m, el agua baja 0,12 m
+[   24,2s] ok: Estanque_P1 → P1_T1: hueco 0,00 m, el agua sube 0,05 m
+[   24,2s] ok: Estanque_P1 → P1_Arbol: hueco 0,00 m, el agua sube 0,05 m
+[   24,2s] ok: P1_T1 → P2_T2: hueco 0,00 m, el agua sube 0,01 m
+[   24,2s] ok: P1_T1 → P2_Desague: hueco 0,00 m, el agua sube 0,01 m
+[   24,2s] ok: P2_Desague → Cascada_P2: hueco 0,00 m, el agua baja 0,00 m
+[   24,2s] ok: P2_T2 → P3_Arbol: hueco 0,00 m, el agua baja 0,00 m
+[   24,2s] ok: P2_T2 → P3_Acueducto: hueco 0,00 m, el agua baja 0,00 m
+[   24,2s] ok: P1_Arbol → Poza_Arbol: hueco 0,00 m, el agua baja 0,01 m
+[   24,2s] ok: P3_Arbol → Poza_Arbol: hueco 0,00 m, el agua sube 0,02 m
+[   24,2s] ok: Poza_Arbol → Arbol_P4: hueco 0,00 m, el agua sube 0,02 m
+[   24,2s] ok: Arbol_P4 → P4_Acueducto: hueco 0,00 m, el agua sube 0,06 m
+[   24,2s] ok: Arbol_P4 → P4_Desague: hueco 0,00 m, el agua sube 0,06 m
+[   24,2s] ok: P4_Desague → Cascada_P4: hueco 0,00 m, el agua baja 0,00 m
+[   24,2s] ok: P3_Acueducto → Cano_Acueducto: hueco 0,00 m, el agua sube 0,15 m
+[   24,2s] ok: P4_Acueducto → Cano_Acueducto: hueco 0,00 m, el agua sube 0,11 m
+[   24,2s] ok: Cano_Acueducto → Acueducto: hueco 0,56 m, el agua baja 0,28 m
+[   24,2s] ok: Acueducto → Cascada_Acueducto: hueco 0,00 m, el agua baja 0,00 m
+[   38,7s] ok: el agua directa al árbol solo lo moja
+[   38,7s] ok: el estanque se ha llenado
+[   38,7s] ok: la poza apenas recibe agua (0,35)
+[   38,7s] ok: con un hilo de agua el árbol sigue seco
+[   39,4s]     rápido: 20,6 m/s en (589.24, 108.20, 338.52), mover (0.92, 0.39), regresos 0
+[   42,9s] Al partidor: recorrido en (612.23, 112.63, 348.22), saltos por atasco 0, regresos 0
+[   51,5s] ok: el desagüe del segundo partidor cae por el acantilado
+[   51,8s] ok: el canal directo al árbol se vacía al cambiar el partidor
+[   51,8s]     rápido: 159,6 m/s en (610.95, 112.54, 347.43), mover (-0.87, -0.49), regresos 0
+[   58,6s]     rápido: 20,3 m/s en (569.18, 106.74, 323.94), mover (-0.87, -0.49), regresos 0
+[   59,3s] Al partidor: recorrido en (564.98, 106.04, 321.58), saltos por atasco 0, regresos 0
+[   69,7s] ok: el agua directa al acueducto olvida el árbol
+[   69,7s] ok: el agua corre por el acueducto y cae por el tramo caído
+[   69,7s] ok: el árbol sigue seco
+[   70,4s]     rápido: 135,5 m/s en (562.29, 106.05, 321.14), mover (-1.00, -0.08), regresos 0
+[   74,6s] Al partidor: recorrido en (533.09, 106.03, 318.91), saltos por atasco 0, regresos 0
+[   86,0s] ok: el desagüe del cuarto partidor cae por el acantilado
+[   86,0s] ok: la poza se llena, pero el agua se pierde y el árbol no revive
+[   86,0s] ok: el acueducto se vacía
+[   86,2s]     rápido: 83,6 m/s en (531.20, 106.02, 319.22), mover (-0.97, 0.25), regresos 0
+[   91,0s] Al cuarto partidor: recorrido en (498.91, 106.05, 327.61), saltos por atasco 0, regresos 0
+[   91,0s] Al partidor: recorrido en (498.91, 106.05, 327.61), saltos por atasco 0, regresos 0
+[  101,1s]   brotes por foto: 0,07→5 ramilletes, 0,21→14 ramilletes, 0,36→24 ramilletes, 0,50→33 ramilletes, 0,64→42 ramilletes, 0,78→51 ramilletes
+[  101,1s] ok: el agua llega por el camino largo
+[  101,1s] ok: las hojas aparecen poco a poco, rama a rama
+[  101,1s] ok: el árbol termina con todas sus hojas
+[  106,9s] Rendimiento: media 43,9 FPS, 1 % peor 5,4 FPS, resolución 640x480
+[  106,9s]   inicio: 5,9 FPS
+[  106,9s]   Personajes: 32,8 FPS
+[  106,9s]   Agua de los Jardines: 54,4 FPS
+[  106,9s] RESULTADO: todo correcto

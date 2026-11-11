@@ -1,0 +1,138 @@
+[    3,3s] escena lista en (0.00, 1.35, 1.00); hud True, interactor True, regreso True
+[    3,3s]     rápido: 57,0 m/s en (0.00, 1.35, 1.00), mover (0.00, 0.00), regresos 0
+[    3,7s] --- Personajes
+[    4,0s]   bien: Alma_Alba_alba en (636.00, 118.00, 340.00): suelo «Loseta_050» a +0,00 m de los pies
+[    5,8s]   bien: Alma_Alba_alba_final en (703.00, 258.00, -52.00): suelo «Zona_Cabo» a +0,00 m de los pies
+[    6,3s]   bien: Alma_Bruma_bruma en (664.00, -55.90, 196.00): suelo «Zona_Galerias» a +0,10 m de los pies
+[    6,6s]   bien: Alma_Bruma_Pie_ en (664.00, -55.90, 196.00): suelo «Zona_Galerias» a +0,10 m de los pies
+[    6,9s]   bien: Alma_Bruma_Pie_bruma_final en (710.00, 258.00, -40.00): suelo «Zona_Cabo» a +0,00 m de los pies
+[    7,3s]   bien: Alma_Eloy_eloy en (312.00, 88.00, 282.00): suelo «Loseta_019» a +0,00 m de los pies
+[    7,7s]   bien: Alma_Eloy_eloy_final en (706.00, 258.00, -45.00): suelo «Zona_Cabo» a +0,00 m de los pies
+[    8,1s] ok: Alma_Guardian_guardian_inicio en (-7.00, 2.00, 14.00): suelo «Bahia_Cerca» a -0,06 m de los pies
+[    8,4s]   bien: Alma_Guardian_guardian_umbral en (738.00, 258.00, -44.00): suelo «Zona_Cabo» a +0,00 m de los pies
+[    8,7s]   bien: Alma_Musgo_musgo en (22.00, 22.05, 226.00): suelo «Prop_Roca_Errante» a +0,05 m de los pies
+[    9,0s]   bien: Alma_Noa_noa en (449.00, 96.00, 233.00): suelo «Zona_Campanario» a +0,00 m de los pies
+[    9,3s]   bien: Alma_Sereno_sereno en (296.71, 88.00, 249.33): suelo «Bahia_Lejos» a -0,02 m de los pies
+[    9,7s] ok: Alma_Tadeo_tadeo en (70.60, 55.50, 275.60): suelo «Loseta_004» a +0,05 m de los pies
+[   11,9s] Andando hasta el Guardián: recorrido en (-4.72, 1.96, 10.96), saltos por atasco 0, regresos 0
+[   14,7s] ok: se habla con el Guardián en la playa
+[   14,7s]     rápido: 15570,0 m/s en (52.00, 44.30, 262.00), mover (0.00, 0.00), regresos 0
+[   18,6s] Andando hasta Tadeo: recorrido en (70.73, 55.00, 273.59), saltos por atasco 0, regresos 0
+[   20,0s] ok: se habla con Tadeo
+[   20,0s] --- Agua de los Jardines
+[   20,0s]     rápido: 39916,2 m/s en (588.00, 108.30, 338.00), mover (0.00, 0.00), regresos 0
+[   21,5s] ok: el árbol empieza seco, sin hojas
+[   21,5s] ok: el estanque tiene poca agua antes de abrir la compuerta (0,25)
+[   21,5s] ok: Manantial → Estanque: hueco 0,00 m, el agua baja 0,45 m
+[   21,5s] ok: Estanque → Estanque_P1: hueco 0,00 m, el agua baja 0,12 m
+[   21,5s] ok: Estanque_P1 → P1_T1: hueco 0,00 m, el agua sube 0,05 m
+[   21,5s] ok: Estanque_P1 → P1_Arbol: hueco 0,00 m, el agua sube 0,05 m
+[   21,5s] ok: P1_T1 → P2_T2: hueco 0,00 m, el agua sube 0,01 m
+[   21,5s] ok: P1_T1 → P2_Desague: hueco 0,00 m, el agua sube 0,01 m
+[   21,5s] ok: P2_Desague → Cascada_P2: hueco 0,00 m, el agua baja 0,00 m
+[   21,5s] ok: P2_T2 → P3_Arbol: hueco 0,00 m, el agua baja 0,00 m
+[   21,5s] ok: P2_T2 → P3_Acueducto: hueco 0,00 m, el agua baja 0,00 m
+[   21,5s] ok: P1_Arbol → Poza_Arbol: hueco 0,00 m, el agua baja 0,01 m
+[   21,5s] ok: P3_Arbol → Poza_Arbol: hueco 0,00 m, el agua sube 0,02 m
+[   21,5s] ok: Poza_Arbol → Arbol_P4: hueco 0,00 m, el agua sube 0,02 m
+[   21,5s] ok: Arbol_P4 → P4_Acueducto: hueco 0,00 m, el agua sube 0,06 m
+[   21,5s] ok: Arbol_P4 → P4_Desague: hueco 0,00 m, el agua sube 0,06 m
+[   21,5s] ok: P4_Desague → Cascada_P4: hueco 0,00 m, el agua baja 0,00 m
+[   21,5s] ok: P3_Acueducto → Cano_Acueducto: hueco 0,00 m, el agua sube 0,15 m
+[   21,5s] ok: P4_Acueducto → Cano_Acueducto: hueco 0,00 m, el agua sube 0,11 m
+[   21,5s] ok: Cano_Acueducto → Acueducto: hueco 0,56 m, el agua baja 0,28 m
+[   21,5s] ok: Acueducto → Cascada_Acueducto: hueco 0,00 m, el agua baja 0,00 m
+[   35,2s] ok: el agua directa al árbol solo lo moja
+[   35,2s] ok: el estanque se ha llenado
+[   35,2s] ok: la poza apenas recibe agua (0,35)
+[   35,2s] ok: con un hilo de agua el árbol sigue seco
+[   35,7s]     rápido: 72,0 m/s en (589.10, 108.18, 338.46), mover (0.92, 0.39), regresos 0
+[   39,2s] Al partidor: recorrido en (612.20, 112.63, 348.21), saltos por atasco 0, regresos 0
+[   47,8s] ok: el desagüe del segundo partidor cae por el acantilado
+[   48,0s] ok: el canal directo al árbol se vacía al cambiar el partidor
+[   48,0s]     rápido: 63,6 m/s en (611.81, 112.62, 347.92), mover (-0.87, -0.49), regresos 0
+[   55,7s] Al partidor: recorrido en (564.96, 106.04, 321.56), saltos por atasco 0, regresos 0
+[   66,1s] ok: el agua directa al acueducto olvida el árbol
+[   66,1s] ok: el agua corre por el acueducto y cae por el tramo caído
+[   66,1s] ok: el árbol sigue seco
+[   66,5s]     rápido: 76,5 m/s en (563.23, 106.04, 321.20), mover (-1.00, -0.08), regresos 0
+[   70,8s] Al partidor: recorrido en (533.11, 106.03, 318.91), saltos por atasco 0, regresos 0
+[   82,2s] ok: el desagüe del cuarto partidor cae por el acantilado
+[   82,2s] ok: la poza se llena, pero el agua se pierde y el árbol no revive
+[   82,2s] ok: el acueducto se vacía
+[   82,5s]     rápido: 107,0 m/s en (530.87, 106.02, 319.31), mover (-0.97, 0.25), regresos 0
+[   87,2s] Al cuarto partidor: recorrido en (498.92, 106.05, 327.61), saltos por atasco 0, regresos 0
+[   87,2s] Al partidor: recorrido en (498.92, 106.05, 327.61), saltos por atasco 0, regresos 0
+[   97,4s]   brotes por foto: 0,07→5 ramilletes, 0,21→14 ramilletes, 0,35→23 ramilletes, 0,50→33 ramilletes, 0,64→42 ramilletes, 0,78→51 ramilletes
+[   97,4s] ok: el agua llega por el camino largo
+[   97,4s] ok: las hojas aparecen poco a poco, rama a rama
+[   97,4s] ok: el árbol termina con todas sus hojas
+[  103,2s] --- Bancos
+[  103,2s]     rápido: 1676,3 m/s en (770.00, 112.90, 60.00), mover (0.00, 0.00), regresos 0
+[  107,9s] ok: Banco_banco.cabo: sentada True, cámara a 7,9 m, la ve
+[  107,9s]   Banco_banco.cabo: banco girado 32° respecto a su vista; vista despejada
+[  110,9s] ok: Banco_banco.cabo: se levanta y vuelve a andar
+[  110,9s]     rápido: 18679,7 m/s en (588.00, 106.30, 313.30), mover (0.00, 0.00), regresos 0
+[  115,8s] ok: Banco_banco.jardines: sentada True, cámara a 7,9 m, la ve
+[  115,8s]   Banco_banco.jardines: banco girado 10° respecto a su vista; vista despejada
+[  118,8s] ok: Banco_banco.jardines: se levanta y vuelve a andar
+[  118,8s]     rápido: 40252,9 m/s en (8.00, 3.10, -30.00), mover (0.00, 0.00), regresos 0
+[  123,7s] ok: Banco_banco.orilla: sentada True, cámara a 7,9 m, la ve
+[  123,7s]   Banco_banco.orilla: banco girado 2° respecto a su vista; vista despejada
+[  126,6s] ok: Banco_banco.orilla: se levanta y vuelve a andar
+[  126,6s]     rápido: 15168,9 m/s en (6.00, 25.52, 223.30), mover (0.00, 0.00), regresos 0
+[  131,5s] ok: Banco_banco.paso: sentada True, cámara a 8,0 m, la ve
+[  131,5s]   Banco_banco.paso: banco girado 13° respecto a su vista; vista tapada por Zona_Paso a 3,7 m
+[  134,5s] ok: Banco_banco.paso: se levanta y vuelve a andar
+[  134,5s]     rápido: 22769,9 m/s en (386.65, 4.42, 201.13), mover (0.00, 0.00), regresos 0
+[  139,4s] ok: Banco_banco.puerto: sentada True, cámara a 7,9 m, la ve
+[  139,4s]   Banco_banco.puerto: banco girado 13° respecto a su vista; vista despejada
+[  142,4s] ok: Banco_banco.puerto: se levanta y vuelve a andar
+[  142,4s]     rápido: 5707,6 m/s en (300.00, 88.34, 241.30), mover (0.00, 0.00), regresos 0
+[  143,6s]     rápido: 14,6 m/s en (300.00, 88.09, 241.15), mover (0.00, 0.00), regresos 0
+[  147,3s] ok: Banco_banco.villa: sentada True, cámara a 7,9 m, la ve
+[  147,3s]   Banco_banco.villa: banco girado 12° respecto a su vista; vista tapada por Loseta_018 a 6,0 m
+[  150,3s] ok: Banco_banco.villa: se levanta y vuelve a andar
+[  150,3s] --- Cuerdas de las campanas
+[  150,3s] ok: objetivo antes de soltar: «Campanario: sube a los peñascos y suelta las campanas (0/4) (1/2)»
+[  150,3s] ok: el medallón señala la primera campana
+[  150,3s] ok: cuatro hilos, ninguno ha llegado
+[  150,3s]     rápido: 5109,1 m/s en (487.60, 102.50, 263.20), mover (0.00, 0.00), regresos 0
+[  152,7s] ok: el hilo de luz va de camino (33 puntos) y la cuerda aún no está
+[  154,6s] ok: la cuerda llega al puesto de Noa y queda unida a su campana
+[  154,6s] ok: objetivo tras la primera: «Campanario: sube a los peñascos y suelta las campanas (1/4) (1/2)»
+[  160,4s] ok: las cuatro cuerdas están en el puesto
+[  160,4s] ok: la regla de las cuatro campanas se cumple
+[  160,4s] ok: objetivo con las cuerdas de vuelta: «Campanario: toca la canción de Noa con las cuerdas de su puesto (1/2)»
+[  160,4s] ok: el medallón señala las cuerdas, no a Noa
+[  160,4s] ok: Noa explica qué hacer: «Las cuatro cuerdas han vuelto: están ahí, junto a mi puesto. No sé si me atrevo. Tócala tú: tira de ellas en el orden de la canción.»
+[  160,9s] --- Descenso al puerto
+[  160,9s]     rápido: 597,4 m/s en (339.80, 88.30, 243.25), mover (0.00, 0.00), regresos 0
+[  163,4s] ok: al empezar a bajar, el viento la lleva
+[  163,4s]     rápido: 24,6 m/s en (335.07, 87.26, 239.19), mover (0.00, 0.00), regresos 0
+[  164,6s] ok: suena la música del descenso (descenso) y se agacha para deslizarse
+[  165,4s]   deslizándose: 2,0 s, en (323.75, 77.28, 231.20), cámara a 3,1 m
+[  165,7s]     rápido: 45,5 m/s en (323.05, 76.59, 230.61), mover (0.90, 0.00), regresos 0
+[  166,2s]     rápido: 16,7 m/s en (316.55, 71.75, 227.75), mover (0.57, 0.00), regresos 0
+[  166,7s]     rápido: 15,0 m/s en (311.88, 68.68, 226.38), mover (0.21, 0.00), regresos 0
+[  167,1s]     rápido: 14,6 m/s en (306.99, 65.37, 224.77), mover (-0.21, 0.00), regresos 0
+[  168,4s]   deslizándose: 5,0 s, en (304.27, 62.48, 213.12), cámara a 8,0 m
+[  168,6s]     rápido: 42,3 m/s en (304.67, 62.30, 212.42), mover (-1.00, 0.00), regresos 0
+[  171,4s]   deslizándose: 8,0 s, en (325.03, 46.67, 199.86), cámara a 3,8 m
+[  171,7s]     rápido: 63,0 m/s en (325.91, 46.10, 199.05), mover (0.91, 0.00), regresos 0
+[  174,4s]   deslizándose: 11,0 s, en (355.18, 28.82, 207.52), cámara a 4,8 m
+[  174,6s]     rápido: 55,3 m/s en (356.26, 28.23, 207.63), mover (-0.63, 0.00), regresos 0
+[  177,2s]     rápido: 26,7 m/s en (384.74, 10.66, 213.61), mover (-0.16, 0.00), regresos 0
+[  179,9s] ok: llega al puerto de pie en 15,4 s; está en (395.64, 4.36, 208.46), a 0,6 m del final
+[  179,9s] ok: velocidad máxima 13,0 m/s
+[  179,9s] ok: la marea no la devuelve durante el descenso
+[  209,3s] Subida a pie desde el puerto: recorrido en (334.31, 86.60, 238.65), saltos por atasco 0, regresos 0
+[  209,3s] ok: subir andando no dispara el descenso
+[  209,3s] Rendimiento: media 51,5 FPS, 1 % peor 36,9 FPS, resolución 640x480
+[  209,3s]   inicio: 6,3 FPS
+[  209,3s]   Personajes: 38,4 FPS
+[  209,3s]   Agua de los Jardines: 55,1 FPS
+[  209,3s]   Bancos: 58,1 FPS
+[  209,3s]   Cuerdas de las campanas: 56,5 FPS
+[  209,3s]   Descenso al puerto: 58,5 FPS
+[  209,3s] RESULTADO: todo correcto

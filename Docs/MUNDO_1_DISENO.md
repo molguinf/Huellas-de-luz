@@ -109,10 +109,20 @@ La semilla del mundo se guarda en la partida. Cada configuración depende de `se
 
 ## 6. Dirección artística
 
-- **Identidad propia:** arquitectura de piedra clara con arcos apuntados, óculos circulares y relieves de huellas. Sin referencias directas a otros juegos.
-- **Estado apagado:** gris azulado, niebla densa, pocas luces.
-- **Estado restaurado:** el color vuelve con una onda esférica desde el punto de la acción. Crecen flores y la hierba, y la luz se calienta.
-- **Paleta por sector:** Despertar azul pizarra; Archivo piedra y ámbar; Viento celeste y blanco; Bosque ceniza y verde musgo; Faro oro; Umbral blanco y dorado.
+Este lugar no es la Tierra: es el reino al que llegan las almas. El protagonista ha muerto y todo lo que encuentra son espíritus. El ambiente se inspira en la emoción de aventuras como *Sky: Children of the Light*, sin copiar sus personajes, escenarios ni interfaz.
+
+- **Regla principal:** la materia guarda luz. Nada tiene color de tierra, no hay sillares ni flora terrestre, y lo que se rompió no cayó: sigue flotando.
+- **Contención:** la belleza viene de oscuros profundos, luz suave y pocos acentos que brillan. La saturación alta queda chillona.
+- **Identidad propia:** arquitectura de nácar liso con líneas de luz, arcos apuntados, óculos circulares y relieves de huellas. Las columnas no llevan capitel de piedra: un cristal levita sobre ellas. Los suelos son teselas hexagonales sobre un lecho de luz.
+- **Cielo:** aurora, nebulosa tenue, estrellas que titilan y una luna espectral con halo, cuyo cuerpo deja ver el cielo.
+- **Islas:** de sus bordes caen velos de luz como agua, y a su alrededor levitan rocas y cristales. Bajo ellas hay un mar de nubes con crestas luminosas.
+- **Hitos:** los aros astrales orbitan el faro, la torre y el Umbral.
+- **Flora:** árboles dormidos de nácar con semillas de luz, flores farol y coral de aire. Al restaurar crecen árboles parasol con cortinas de hilos luminosos.
+- **El protagonista** deja pisadas de luz que se apagan poco a poco.
+- **Estado apagado:** noche de ensueño, fría y azul turquesa. Sigue siendo el estado sin vida del GDD, pero no es gris.
+- **Estado restaurado:** el color vuelve con una onda esférica desde el punto de la acción. Crecen flores y hierba, y el cielo pasa a rosa y oro.
+- **Paleta por sector:** Despertar turquesa; Archivo azul lila; Viento celeste; Bosque esmeralda; Faro orquídea; Umbral oro pálido.
+- **Personajes:** el protagonista y las almas conservan por ahora sus modelos. Se rediseñarán aparte como espíritus.
 - **Guardián:** figura alta sin rostro con una jaula-farol por cabeza, manto de cintas y un anillo de piedras flotantes.
 
 ## 7. Decisiones técnicas

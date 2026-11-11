@@ -20,6 +20,8 @@ namespace HuellasDeLuz.World
         [SerializeField] Light beamLight = null;
         [Tooltip("Inclinación del haz (el cuarto espejo apunta al cielo).")]
         [SerializeField] float pitch = 0f;
+        [Tooltip("Si tiene puntos, cada paso apunta a ese lugar exacto y no a los ocho rumbos.")]
+        [SerializeField] Vector3[] destinos = null;
 
         static readonly int AlphaId = Shader.PropertyToID("_Alpha");
         MaterialPropertyBlock block;
@@ -42,7 +44,7 @@ namespace HuellasDeLuz.World
 
         public override void Interact(PlayerInteractor interactor)
         {
-            step = (step + 1) % 8;
+            step = (step + 1) % Pasos;
             AudioDirector.Sfx("espejo");
             StartCoroutine(Turn());
             interactor.Hud?.ShowToast($"El {displayName} mira hacia {(pitch > 0f ? ritual.DescribeSky(step) : ritual.DescribeStep(step))}.", 3f);
@@ -63,7 +65,14 @@ namespace HuellasDeLuz.World
             rotating = false;
         }
 
-        Quaternion RotationFor(int s) => Quaternion.Euler(-pitch, s * 45f, 0f);
+        int Pasos => destinos != null && destinos.Length > 0 ? destinos.Length : 8;
+
+        Quaternion RotationFor(int s)
+        {
+            if (destinos != null && destinos.Length > 0)
+                return Quaternion.LookRotation(destinos[s] - head.position);
+            return Quaternion.Euler(-pitch, s * 45f, 0f);
+        }
 
         void ApplyRotation(int s) => head.rotation = RotationFor(s);
 

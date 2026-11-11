@@ -13,6 +13,10 @@ Shader "Huellas/Mundo"
         _Smoothness ("Suavidad", Range(0,1)) = 0.12
         _Rim ("Luz de contorno", Range(0,1)) = 0.22
         _IgnoreRestore ("Siempre restaurado", Range(0,1)) = 0
+        _Nacre ("Nacar iridiscente", Range(0,2)) = 0
+        _Sparkle ("Destellos", Range(0,4)) = 0
+        _Veins ("Vetas de luz del suelo", Range(0,4)) = 0
+        _Under ("Resplandor inferior", Range(0,2)) = 0
         [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
     }
     SubShader
@@ -32,6 +36,10 @@ Shader "Huellas/Mundo"
             half _Smoothness;
             half _Rim;
             half _IgnoreRestore;
+            half _Nacre;
+            half _Sparkle;
+            half _Veins;
+            half _Under;
         CBUFFER_END
         ENDHLSL
 
@@ -102,9 +110,14 @@ Shader "Huellas/Mundo"
 
                 half big = TriNoise(p, w, 0.11).r;
                 half fine = TriNoise(p, w, 0.9).g;
-                half3 albedo = i.color.rgb * _Tint.rgb * (0.70 + 0.6 * big) * (0.82 + 0.36 * fine);
+                half3 albedo = i.color.rgb * _Tint.rgb * (0.84 + 0.32 * big) * (0.92 + 0.16 * fine);
 
-                // Estado apagado: casi gris y frío. El borde de la restauración lleva ruido para que avance de forma orgánica.
+                float3 view = GetWorldSpaceNormalizeViewDir(p);
+                half nv = saturate(dot(n, view));
+                half3 iris = HL_Iris(nv * 0.7 + big * 0.18 + p.y * 0.006 + _Time.y * 0.008);
+
+                // Estado apagado: frío y sin vida, pero de noche de ensueño, no gris.
+                // El borde de la restauración lleva ruido para que avance de forma orgánica.
                 float restore = max(HL_Restore(p + (big - 0.5) * 7.0), _IgnoreRestore);
                 half luma = dot(albedo, half3(0.3, 0.59, 0.11));
                 half3 dead = lerp(luma.xxx, albedo, _Saturation) * _DeadTint.rgb;
@@ -114,11 +127,28 @@ Shader "Huellas/Mundo"
                 half front = saturate(1.0 - abs(restore - 0.5) * 2.0);
                 emission += half3(1.0, 0.72, 0.38) * front * front * 0.45 * (1.0 - _IgnoreRestore);
 
+                // Lo que hace que este lugar no sea la Tierra: la materia guarda luz.
+                half life = lerp(0.6, 1.0, restore);
+                emission += iris * pow(1.0 - nv, 3.5) * _Nacre * life * 0.6;
+                emission += lerp(half3(0.36, 0.2, 0.75), half3(1.0, 0.5, 0.55), restore) * pow(saturate(0.15 - n.y * 0.85), 1.5) * _Under;
+
+                float t = _Time.y;
+                half up = smoothstep(0.55, 0.92, n.y);
+                half field = SAMPLE_TEXTURE2D(_Noise, sampler_Noise, p.xz * 0.019 + t * 0.0016).r;
+                half vein = saturate(1.0 - abs(field - 0.5) * 70.0);
+                half flow = 0.45 + 0.55 * sin(field * 70.0 - t * 1.3 + p.x * 0.06);
+                emission += lerp(half3(0.3, 0.8, 1.0), half3(1.0, 0.76, 0.42), restore) * vein * vein * flow * up * _Veins;
+
+                // Destellos solo en el suelo: brillan al moverse la cámara, como polvo de luz.
+                half glint = SAMPLE_TEXTURE2D(_Noise, sampler_Noise, p.xz * 1.3 + view.xz * 0.12).g;
+                half nearCam = saturate(1.0 - distance(p, _WorldSpaceCameraPos) / 34.0);
+                emission += lerp(half3(0.7, 0.85, 1.0), half3(1, 0.9, 0.7), restore) * smoothstep(0.87, 0.89, glint) * nearCam * up * _Sparkle;
+
                 InputData input = (InputData)0;
                 input.positionWS = p;
                 input.positionCS = i.positionCS;
                 input.normalWS = n;
-                input.viewDirectionWS = GetWorldSpaceNormalizeViewDir(p);
+                input.viewDirectionWS = view;
                 input.shadowCoord = TransformWorldToShadowCoord(p);
                 input.fogCoord = i.fogCoord;
                 input.bakedGI = SampleSH(n);

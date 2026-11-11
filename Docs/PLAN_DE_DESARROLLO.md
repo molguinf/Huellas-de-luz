@@ -1395,3 +1395,50 @@ Plantilla para cada sesión:
 3. **Pendiente:** T-0.3 sigue abierta (T-0.3.4–T-0.3.6 pendientes). Resto de la etapa 0: T-0.2.2–T-0.2.4, T-0.4, T-0.5, T-0.6.3, T-0.6.5, T-0.6.6.
 4. **Errores o bloqueos:** ninguno nuevo. Siguen abiertos H-04 y H-06. La eliminación de `Assets/Scenes.meta` debe incluirse en el próximo commit.
 5. **Siguiente tarea recomendada:** T-0.4 y T-0.5; en paralelo, T-0.2.4 y decidir D-03 a D-06.
+
+### Sesión 2026-11-09 — Bahía: personajes y agua de los Jardines (en la copia de trabajo)
+1. **Implementado** (solo en la copia de trabajo; nada integrado en el proyecto principal ni en Git):
+   - El Guardián del inicio sale de la piedra donde estaba metido y espera en la arena, mirando hacia donde despierta la protagonista. Tadeo baja al suelo, separado del pretil. El resto de personajes no se movió.
+   - Recorrido del agua completo: manantial entre rocas → estanque que se llena y sale por su compuerta → canales continuos sobre el suelo, con una cascada en la bajada al primer partidor → poza al pie del árbol → caño elevado que vierte en el acueducto → tramo caído en cascada. Los dos desagües caen por el acantilado. Los muros de terraza tienen hueco donde pasa el agua y los bancales ya no pisan los canales. La explanada del árbol se bajó a la altura de los Jardines para que el agua no suba.
+   - Shader del agua nuevo, con relieve, corriente, reflejo del cielo, destellos y espuma en orillas, saltos y frente de llenado. El llenado progresivo se conserva.
+   - Árbol de Rocío: el mismo tronco seco y 54 ramilletes de hojas que brotan rama a rama cuando la poza desborda hacia el acueducto (`ArbolQueRevive`).
+   - Prueba automática: modo `-prueba revision` en una partida real. La etapa de los Jardines espera a cada resultado en lugar de usar tiempos fijos.
+2. **Probado realmente** (Play Mode en lote, copia de trabajo; informe en `Docs/Revisiones/Bahia/Etapa2_Correcciones`): «RESULTADO: todo correcto».
+   - El Guardián (−0,06 m) y Tadeo (+0,05 m) apoyan en el suelo y se llega a pie hasta ellos para hablarles.
+   - Las 19 uniones entre tramos de agua no tienen huecos de más de 1 m y en ninguna el agua sube más de 0,25 m.
+   - Los cinco recorridos del acertijo dan el resultado esperado, girando los partidores de verdad.
+   - El árbol empieza seco, sigue seco en los recorridos incorrectos y brota en seis pasos medidos (5 → 51 ramilletes) hasta tener todas sus hojas.
+3. **Pendiente:** revisión visual de la usuaria; acertijo de las campanas (análisis presentado, sin cambios); tarareo (prueba de audio generada, sin integrar); ayuda Q; pistas y diálogos; música y efectos (el sonido «hojas» aún no existe); faro final; partida completa continua; integración en el proyecto principal.
+   - La partida automática desde los Jardines (`-desde 3 -rapido`) pasó Jardines (con Alba, los partidores y la flor), Campanario, Reloj y el Puerto hasta amarrar la barca. Se detuvo a mano antes de llegar al faro.
+4. **Errores o bloqueos:** ninguno abierto en esta parte.
+5. **Siguiente tarea recomendada:** decisión sobre las campanas y el tarareo; después, la ayuda Q y las pistas.
+
+### Sesión 2026-11-10 — Bahía: banco, cuerdas, objetivo de Noa y descenso al puerto (copia de trabajo)
+Responde a lo que la usuaria encontró jugando.
+1. **Implementado** (solo en la copia de trabajo; nada integrado ni en Git):
+   - **Sentarse a mirar:**
+     - La protagonista se sienta de verdad, con una pose por código, y la cámara del juego se queda a su espalda mirando lo mismo que ella. Busca el ángulo libre más cercano y se puede mirar alrededor con el ratón. Antes había una cámara fija 9 m detrás que se metía en la montaña.
+     - Se levanta al moverse y vuelve al sitio desde el que llegó: el banco del Cabo mira al vacío y antes se caía.
+     - Bancos corregidos: cinco estaban girados entre 47° y 82° respecto a su vista. El del Paso estaba enterrado bajo el empedrado y el del puerto, dentro de la ladera; ahora está en la explanada. Se quitaron los bancos duplicados de la Villa y de los Jardines, que estaban cruzados con los de la zona.
+   - **Cuerdas de las campanas:**
+     - Al soltar una campana, esta se mece y un hilo de luz baja por el aire hasta el puesto de Noa. Allí aparece la cuerda, desenrollándose, y el hilo queda tenue uniendo campana y cuerda.
+     - La primera vez, la cámara acompaña el recorrido.
+     - Cuando vuelve la cuarta cuerda sale un aviso.
+   - **Objetivo de Noa:**
+     - El objetivo dice el paso concreto: «suelta las campanas (n/4)» y luego «toca la canción de Noa con las cuerdas de su puesto». Lo mismo con los pasos de Alba.
+     - Noa explica qué hacer en cada momento.
+     - El medallón (Q) señala la siguiente campana o las cuerdas, no a Noa.
+   - **Descenso al puerto:** al empezar a bajar, la protagonista se agacha y se desliza por el camino.
+     - Se puede inclinar sin salirse del camino.
+     - Acelera en las cuestas y frena en las curvas.
+     - Lleva estelas de luz en los pies y la acompañan ráfagas de viento, el sonido del aire según la velocidad y una cámara más abierta.
+     - Suena música propia (`Mus_Descenso`, síntesis original sin letra) y al final se pone de pie.
+   - **Audio nuevo:** `Mus_Descenso`, `Sfx_Rafaga` y `Sfx_Hojas` (`Tools/Audio/musica_descenso.py`).
+2. **Probado realmente** (Play Mode en lote, `-prueba revision`): partes de personajes, agua, bancos, cuerdas y descenso.
+   - Seis bancos: se sienta, la cámara la ve a unos 8 m sin nada delante y se levanta.
+   - Cuerdas: el hilo va de camino, llega, la cuerda aparece y el objetivo y el medallón cambian.
+   - Descenso: 15 s, velocidad máxima de 13 m/s; llega de pie al puerto sin que la marea la devuelva, y al subir andando no vuelve a arrancar.
+   - La revisión completa de todas las partes (personajes, agua, bancos, cuerdas y descenso), con todos los ajustes, da «todo correcto». Fotos en `Docs/Revisiones/Bahia/Etapa3_Momentos`.
+3. **Pendiente:** decisión sobre las campanas (tres o cuatro) y el tarareo; la respuesta a una nota equivocada en la canción sigue sin cambiar; la usuaria debe valorar las poses y la música jugando.
+4. **Errores o bloqueos:** ninguno abierto.
+5. **Siguiente tarea recomendada:** que la usuaria pruebe el banco, las cuerdas y el descenso en la copia.

@@ -119,7 +119,7 @@ namespace HuellasDeLuz.UI
             string current = categories[category];
             categoryTitle.text = current;
             var text = new StringBuilder();
-            foreach (JournalEntry entry in Mundo1Guion.Journal)
+            foreach (JournalEntry entry in Guion.Journal)
                 if (entry.Category == current && GameState.Has(entry.Flag))
                     text.Append("<color=#FFD180>").Append(entry.Title).Append("</color>\n").Append(entry.Text).Append("\n\n");
             journalText.text = text.Length > 0 ? text.ToString() : "Todavía no hay nada anotado aquí.";

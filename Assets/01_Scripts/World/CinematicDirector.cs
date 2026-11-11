@@ -97,7 +97,7 @@ namespace HuellasDeLuz.World
 
         public IEnumerator Talk(string speakerKey)
         {
-            Quests.Speaker speaker = Quests.Mundo1Guion.Speakers[speakerKey];
+            Quests.Speaker speaker = Quests.Guion.Speakers[speakerKey];
             Quests.Branch branch = speaker.Pick();
             if (branch == null)
                 yield break;

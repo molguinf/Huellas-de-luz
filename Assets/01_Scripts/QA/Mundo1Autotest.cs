@@ -25,8 +25,13 @@ namespace HuellasDeLuz.QA
         static string reportPath;
         static int seed = GameState.DefaultSeed;
         static bool perf;
+        // "guardar": juega hasta Tizón y cierra sin borrar. "continuar": abre con esa partida y usa el menú.
+        static string phase = "";
 
         readonly List<string> failures = new List<string>();
+        readonly List<float> frames = new List<float>();
+        string stageName = "";
+        readonly Dictionary<string, (double sum, int count, float worst)> perStage = new Dictionary<string, (double, int, float)>();
         readonly StringBuilder log = new StringBuilder();
         PlayerController player;
         PlayerInteractor interactor;
@@ -44,18 +49,47 @@ namespace HuellasDeLuz.QA
             {
                 if (args[i] == "-seed") seed = int.Parse(args[i + 1]);
                 if (args[i] == "-report") reportPath = args[i + 1];
+                if (args[i] == "-phase") phase = args[i + 1];
             }
             SaveSystem.FileName = $"autotest_{seed}.json";
-            SaveSystem.Delete();
-            GameState.NewGame(seed);
+            if (phase != "continuar")
+            {
+                SaveSystem.Delete();
+                GameState.NewGame(seed);
+            }
             Mundo1Sequences.SkipPresentation = true;
             var go = new GameObject("Autotest");
             DontDestroyOnLoad(go);
             go.AddComponent<Mundo1Autotest>();
         }
 
+        void Update()
+        {
+            float dt = Time.unscaledDeltaTime;
+            frames.Add(dt);
+            perStage.TryGetValue(stageName, out (double sum, int count, float worst) s);
+            perStage[stageName] = (s.sum + dt, s.count + 1, Mathf.Max(s.worst, dt));
+        }
+
+        void ReportFrames()
+        {
+            if (frames.Count < 10)
+                return;
+            var sorted = new List<float>(frames);
+            sorted.Sort();
+            double total = 0;
+            foreach (float f in frames)
+                total += f;
+            Say($"Rendimiento: media {frames.Count / total:0.0} FPS, percentil 1 % {1f / sorted[(int)(sorted.Count * 0.99f)]:0.0} FPS, {frames.Count} fotogramas, resolución {Screen.width}x{Screen.height}");
+            foreach (KeyValuePair<string, (double sum, int count, float worst)> pair in perStage)
+                if (pair.Value.count > 30)
+                    Say($"  {pair.Key}: {pair.Value.count / pair.Value.sum:0.0} FPS (peor fotograma {pair.Value.worst * 1000f:0} ms)");
+        }
+
         void Say(string text)
         {
+            if (text.StartsWith("--- "))
+                stageName = text.Substring(4);
             string line = $"[{Time.realtimeSinceStartup - started,6:0.0}s] {text}";
             log.AppendLine(line);
             Debug.Log("AUTOTEST " + line);
@@ -88,6 +122,19 @@ namespace HuellasDeLuz.QA
         IEnumerator Start()
         {
             started = Time.realtimeSinceStartup;
+            if (phase == "continuar")
+            {
+                yield return Run(ContinueFromMenu());
+                Finish();
+                yield break;
+            }
+            if (SceneManager.GetActiveScene().name != GameState.DefaultScene)
+            {
+                // En una build se arranca desde el menú: comprueba que exista y carga el mundo como lo haría Nueva partida.
+                yield return new WaitForSeconds(2f);
+                Check(FindAnyObjectByType<UI.MainMenu>() != null, "el menú principal abre");
+                SceneManager.LoadScene(GameState.DefaultScene);
+            }
             while (FindAnyObjectByType<PlayerController>() == null || SceneManager.GetActiveScene().name != GameState.DefaultScene)
                 yield return null;
             yield return new WaitForSeconds(1f);
@@ -96,6 +143,12 @@ namespace HuellasDeLuz.QA
 
             yield return Run(Despertar());
             yield return Run(Tizon());
+            if (phase == "guardar")
+            {
+                Check(GameState.Save(), "se guarda antes de cerrar");
+                Finish();
+                yield break;
+            }
             yield return Run(Pistas());
             yield return Run(Noa());
             yield return Run(SaveAndLoad());
@@ -134,12 +187,14 @@ namespace HuellasDeLuz.QA
         void Finish()
         {
             Say($"Caídas: {respawn.Falls}. Tiempo total: {Time.realtimeSinceStartup - started:0} s. Tiempo de juego registrado: {GameState.Data.playSeconds:0} s.");
+            ReportFrames();
             Say(failures.Count == 0 ? "RESULTADO: TODO CORRECTO" : $"RESULTADO: {failures.Count} FALLOS");
             foreach (string f in failures)
                 Say(" - " + f);
             if (!string.IsNullOrEmpty(reportPath))
                 File.WriteAllText(reportPath, log.ToString());
-            SaveSystem.Delete();
+            if (phase != "guardar")
+                SaveSystem.Delete();
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.Exit(failures.Count == 0 ? 0 : 3);
 #else
@@ -359,6 +414,12 @@ namespace HuellasDeLuz.QA
             Check(FlatDistance(cat.transform.position, new Vector3(32f, 0f, 90f)) <= 0.5f, "Tizón llega hasta el jugador aunque este se adelante");
             yield return Use(cat, "Tizón en la azotea");
             Check(GameState.Has(Ids.TizonDone), "Tizón completa su recuerdo");
+            // El primer tramo debe verse sobre el vacío, no sobre la isla del Archivo.
+            FlagBridge tramo = Named<FlagBridge>("Tramo_Puente_0");
+            float bridgeWait = Time.time + 15f;
+            while (!tramo.Complete && Time.time < bridgeWait)
+                yield return null;
+            Check(tramo.Complete && tramo.LastSlab.z > 190f, $"Tizón reconstruye un tramo visible del puente (llega a z={tramo.LastSlab.z:0})");
             yield return new WaitForSeconds(8f);
             Check(RestorationField.Sample(new Vector3(-20f, 8f, 90f)) > 0.5f, "la onda restaura el Archivo");
             yield return Path(new Vector3(24f, 0f, 92f), new Vector3(14f, 0f, 94f));
@@ -494,6 +555,45 @@ namespace HuellasDeLuz.QA
             yield return Use(Named<WindCurrent>("Corriente_de_Viento"), "corriente de viento");
             yield return new WaitForSeconds(2.2f);
             Check(player.transform.position.x > -70f, "la corriente devuelve al Archivo");
+        }
+
+        /// <summary>Segunda ejecución: el menú ofrece Continuar, restaura la partida y resiste archivos dañados.</summary>
+        IEnumerator ContinueFromMenu()
+        {
+            Say("--- Continuar desde el menú");
+            yield return new WaitForSeconds(2f);
+            Check(FindAnyObjectByType<UI.MainMenu>() != null, "el menú principal abre");
+            UnityEngine.UI.Button button = null;
+            foreach (UnityEngine.UI.Button candidate in FindObjectsByType<UnityEngine.UI.Button>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                if (candidate.GetComponentInChildren<UnityEngine.UI.Text>()?.text == "Continuar")
+                    button = candidate;
+            Check(button != null && button.interactable, "Continuar está disponible con una partida válida");
+            if (button == null)
+                yield break;
+            button.onClick.Invoke();
+            while (FindAnyObjectByType<PlayerController>() == null)
+                yield return null;
+            yield return new WaitForSeconds(1.5f);
+            Bind();
+            Check(GameState.Has(Ids.TizonDone), "la misión de Tizón sigue completada");
+            Checkpoint checkpoint = Checkpoint.Find(GameState.Data.checkpointId);
+            Check(checkpoint != null && Vector3.Distance(player.transform.position, checkpoint.SpawnPosition) < 2.5f,
+                $"reaparece en el último checkpoint ({GameState.Data.checkpointId}), en {player.transform.position}");
+
+            string main = SaveSystem.FilePath, backup = main + ".bak";
+            string valid = File.ReadAllText(main);
+            Check(File.Exists(backup), "existe copia de seguridad");
+            File.WriteAllText(main, "{ roto");
+            Check(SaveSystem.TryRead(out SaveData recovered) && recovered.flags.Count > 0, "un archivo dañado se recupera de la copia");
+            File.WriteAllText(main, "");
+            Check(SaveSystem.TryRead(out _), "un archivo vacío se recupera de la copia");
+            File.Delete(backup);
+            File.WriteAllText(main, valid.Substring(0, valid.Length / 2));
+            Check(!SaveSystem.HasValidSave(), "un archivo truncado sin copia se rechaza sin error");
+            File.WriteAllText(main, valid.Replace($"\"version\": {SaveSystem.FormatVersion}", "\"version\": 99"));
+            Check(!SaveSystem.HasValidSave(), "una versión futura se rechaza");
+            File.Delete(main);
+            Check(!SaveSystem.HasValidSave(), "sin archivo no hay partida válida");
         }
 
         IEnumerator SaveAndLoad()
@@ -650,7 +750,8 @@ namespace HuellasDeLuz.QA
             yield return Use(Soul("musgo"), "Musgo");
             Check(GameState.Has(Ids.MusgoDone) && GameState.Has("pagina.6"), "Musgo entrega su página");
             yield return Hop(drift, 7f, stub, 3.6f, "regreso de la Isla Errante");
-            yield return Path(new Vector3(26f, 0f, 250f), new Vector3(8f, 0f, 248f));
+            // La rampa sube hacia el este: se entra por su pie, no por el costado, que ya es un muro.
+            yield return Path(new Vector3(24f, 0f, 244f), new Vector3(10f, 0f, 243f), new Vector3(-1f, 0f, 245f), new Vector3(-2f, 0f, 249.6f));
 
             for (float t = 0.02f; t <= 1.001f; t += 0.03f)
                 yield return GoTo(Ramp(t, 30f), true, 1.3f, $"rampa {t:0.00}");

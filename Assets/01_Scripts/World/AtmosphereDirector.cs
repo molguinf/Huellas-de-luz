@@ -32,10 +32,10 @@ namespace HuellasDeLuz.World
 
         [SerializeField] Zone[] zones = null;
         [SerializeField] Light moon = null;
-        [SerializeField] Color moonDead = new Color(0.74f, 0.79f, 0.92f);
+        [SerializeField] Color moonDead = new Color(0.8f, 0.86f, 1f);
         [SerializeField] Color moonLive = new Color(1f, 0.85f, 0.66f);
         [SerializeField] float moonIntensityDead = 1.05f;
-        [SerializeField] float moonIntensityLive = 1.7f;
+        [SerializeField] float moonIntensityLive = 1.25f;
         [SerializeField] Material skyMaterial = null;
         [SerializeField] Vector3 heightFog = new Vector3(-22f, -70f, 0.92f);
         [SerializeField] float blendSpeed = 0.6f;

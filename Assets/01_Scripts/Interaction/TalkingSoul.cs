@@ -12,7 +12,7 @@ namespace HuellasDeLuz.Interaction
 
         Speaker speaker;
 
-        Speaker Data => speaker ??= Mundo1Guion.Speakers[speakerKey];
+        Speaker Data => speaker ??= Guion.Speakers[speakerKey];
 
         public override string Prompt => Data.Prompt;
 

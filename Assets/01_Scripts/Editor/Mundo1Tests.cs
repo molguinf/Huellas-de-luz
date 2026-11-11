@@ -48,6 +48,21 @@ namespace HuellasDeLuz.EditorTools
             Debug.Log($"VALIDACION rutas {okRoute}/{tested}, muros {okMaze}/{tested}\n{detail}\nSemilla 7:\n{report}");
         }
 
+        /// <summary>Genera la build de Windows en Builds/Mundo1.</summary>
+        public static void BatchBuildPlayer()
+        {
+            var options = new BuildPlayerOptions
+            {
+                scenes = new[] { Mundo1Builder.MenuScenePath, Mundo1Builder.WorldScenePath },
+                locationPathName = "Builds/Mundo1/HuellasDeLuz.exe",
+                target = BuildTarget.StandaloneWindows64,
+                options = BuildOptions.None,
+            };
+            var report = BuildPipeline.BuildPlayer(options);
+            Debug.Log($"BUILD {report.summary.result}, errores {report.summary.totalErrors}, tamaño {report.summary.totalSize / (1024 * 1024)} MB, {report.summary.totalTime}");
+            EditorApplication.Exit(report.summary.result == UnityEditor.Build.Reporting.BuildResult.Succeeded ? 0 : 2);
+        }
+
         public static void BatchValidateSeeds()
         {
             ValidateSeeds();

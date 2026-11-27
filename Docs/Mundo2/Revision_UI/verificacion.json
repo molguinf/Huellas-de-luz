@@ -1,0 +1,215 @@
+{
+  "cuaderno-escritorio": [
+    {
+      "ok": true,
+      "message": "Diálogo visible"
+    },
+    {
+      "ok": true,
+      "message": "Interacción oculta durante diálogo"
+    },
+    {
+      "ok": true,
+      "message": "Continuar devuelve a exploración"
+    },
+    {
+      "ok": true,
+      "message": "Cuaderno visible"
+    },
+    {
+      "ok": true,
+      "message": "Estado vacío de Páginas"
+    },
+    {
+      "ok": true,
+      "message": "Selección de entrada cambia lectura"
+    },
+    {
+      "ok": true,
+      "message": "Cerrar devuelve a exploración"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-book"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-book-header"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-categories"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-reading"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-book-footer"
+    },
+    {
+      "ok": true,
+      "message": "Sin desbordamiento horizontal"
+    }
+  ],
+  "dialogo-escritorio": [
+    {
+      "ok": true,
+      "message": "Diálogo visible"
+    },
+    {
+      "ok": true,
+      "message": "Interacción oculta durante diálogo"
+    },
+    {
+      "ok": true,
+      "message": "Continuar devuelve a exploración"
+    },
+    {
+      "ok": true,
+      "message": "Cuaderno visible"
+    },
+    {
+      "ok": true,
+      "message": "Estado vacío de Páginas"
+    },
+    {
+      "ok": true,
+      "message": "Selección de entrada cambia lectura"
+    },
+    {
+      "ok": true,
+      "message": "Cerrar devuelve a exploración"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-dialogue"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-speaker"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-dialogue p"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-continue"
+    },
+    {
+      "ok": true,
+      "message": "Sin desbordamiento horizontal"
+    }
+  ],
+  "cuaderno-estrecho": [
+    {
+      "ok": true,
+      "message": "Diálogo visible"
+    },
+    {
+      "ok": true,
+      "message": "Interacción oculta durante diálogo"
+    },
+    {
+      "ok": true,
+      "message": "Continuar devuelve a exploración"
+    },
+    {
+      "ok": true,
+      "message": "Cuaderno visible"
+    },
+    {
+      "ok": true,
+      "message": "Estado vacío de Páginas"
+    },
+    {
+      "ok": true,
+      "message": "Selección de entrada cambia lectura"
+    },
+    {
+      "ok": true,
+      "message": "Cerrar devuelve a exploración"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-book"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-book-header"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-categories"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-reading"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-book-footer"
+    },
+    {
+      "ok": true,
+      "message": "Sin desbordamiento horizontal"
+    }
+  ],
+  "cuaderno-contenedor-320": [
+    {
+      "ok": true,
+      "message": "Diálogo visible"
+    },
+    {
+      "ok": true,
+      "message": "Interacción oculta durante diálogo"
+    },
+    {
+      "ok": true,
+      "message": "Continuar devuelve a exploración"
+    },
+    {
+      "ok": true,
+      "message": "Cuaderno visible"
+    },
+    {
+      "ok": true,
+      "message": "Estado vacío de Páginas"
+    },
+    {
+      "ok": true,
+      "message": "Selección de entrada cambia lectura"
+    },
+    {
+      "ok": true,
+      "message": "Cerrar devuelve a exploración"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-book"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-book-header"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-categories"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-reading"
+    },
+    {
+      "ok": true,
+      "message": "Dentro de pantalla: .rescoldo-book-footer"
+    },
+    {
+      "ok": true,
+      "message": "Sin desbordamiento horizontal"
+    }
+  ],
+  "cuaderno-estrecho-nota": "Chrome aplicó ancho de viewport mínimo mayor que la imagen de 400 px. Se repitió con contenedor de 320 px y ventana de 520 px para verificar el ancho real del contenido."
+}

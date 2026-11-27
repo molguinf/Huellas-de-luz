@@ -1,7 +1,8 @@
 # Mundo 2 — Propuesta de diseño: El Rescoldo
 
-**Estado:** propuesta para revisión. No se ha construido nada, no se ha modificado la Bahía y no hay commits.
-**Planos:** [plano desde arriba](Mundo2/plano_rescoldo.png) y [corte sur-norte](Mundo2/corte_rescoldo.png), generados por `Tools/Diseno/plano_rescoldo.py`. Las coordenadas de este documento son las del plano.
+**Estado:** diseño aprobado el 2026-11-11, con las decisiones de la sección 14 (D-25 a D-31 del plan). Las correcciones de compatibilidad están aplicadas (versión 2, sección 15.3) y validadas por simulación. Construido hasta ahora: la vista de llegada de El Ojo y, desde el 2026-11-18, su interfaz funcional y base de estado local (sección 16). A0–A6 siguen pendientes. La Bahía no se ha tocado.
+**Planos (versión 2):** [plano desde arriba](Mundo2/plano_rescoldo.png), [alzado de la pared norte](Mundo2/alzado_pared_norte.png) y [perfil del Vado](Mundo2/perfil_vado.png), generados por `Tools/Diseno/plano_rescoldo.py`.
+**Fuente única de medidas:** `Tools/Blender/Rescoldo/rescoldo_mapa.py`. Las coordenadas de este documento salen de ahí, y `Tools/Diseno/validar_rescoldo.py` las comprueba contra el controlador real ([último resultado](Mundo2/validacion_rescoldo.txt)).
 **Convención:** igual que la Bahía. +X es el este, +Y el norte y Z la altura, en metros. El centro de la caldera es (0, 0).
 
 ---
@@ -50,11 +51,9 @@
 - En `PLAN_DE_DESARROLLO.md`: la Etapa 6 («Encargos y progreso de las almas animales»), T-6.5 y D-08.
 - En dos de tus Skills: *Level Designer* («misiones de almas animales») y *Art Director* («al ayudar a las almas animales»).
 
-Propongo corregirlo todo junto cuando apruebes el texto.
+**Aplicado el 2026-11-11 (D-31):** el GDD (v2.1), el plan de desarrollo y las dos Skills ya están corregidos con este texto. La regla del universo quedó en el GDD §4.2.
 
-**Otra contradicción, ya conocida y que no toco sin permiso:** el GDD sigue diciendo que el protagonista es un hombre, y el juego ya tiene una protagonista. Si quieres, lo corrijo en la misma pasada.
-
-**No modifico el GDD todavía.** Solo propongo el texto.
+**Protagonista (D-30):** el GDD decía que era un hombre. Se corrigió en todo el documento: es una mujer, y su compañera es una perrita.
 
 ---
 
@@ -68,7 +67,7 @@ El primer mundo era **el primer escalón**: la Bahía, fría y quieta, donde las
 
 Es una caldera inmensa: un cráter apagado de unos 620 m de ancho, con paredes de 250 a 330 m. Por dentro, la pared norte es la más alta, y en su borde se ve la única luz pálida del cielo. Esa luz es la salida.
 
-En el centro, sobre una columna de basalto rodeada por una grieta de brasas, se alza **la Fragua Mayor**, con una chimenea de 120 m. En la pared norte sube **la Gran Escala**, una escalera de hierro forjado que zigzaguea hasta el borde y está rota a media altura. Ambas se ven desde el primer segundo.
+En el centro, sobre una columna de basalto rodeada por una grieta de brasas, se alza **la Fragua Mayor**, con una chimenea de 120 m. Por la pared norte cruza en diagonal **la Gran Escala**, una escalera de hierro forjado que sube desde un rellano al noreste hasta la Puerta, en el centro del borde, y está rota a media altura. Ambas se ven desde el primer segundo.
 
 Un *rescoldo* es la brasa que sigue viva bajo la ceniza, y esa es la metáfora del mundo: **aquí las almas no castigan a nadie, se castigan solas. Lo que las retiene es la culpa, y la culpa es amor que no sabe adónde ir.**
 
@@ -101,7 +100,10 @@ Al salir de la luz, la protagonista también trae algo en la mano: **la correa v
 
 > *Guardián:* «No te pido que la sueltes a ella. Te pido que sueltes lo que te repites cada noche.»
 
-**Este es el punto más delicado de la propuesta y necesita tu aprobación** (sección 13).
+**Aprobado (D-26), con una condición:** tiene que quedar claro que **no renuncia a su perrita, sino que deja de castigarse por su pérdida**. Reglas para escribirlo:
+- Ningún diálogo, rótulo ni cuaderno le pide olvidarla, soltarla a ella o dejarla atrás. Lo que se suelta es el castigo: lo que se repite a sí misma.
+- La correa no desaparece: se convierte en el escalón que sube hacia la perrita y lleva grabada su huella. El vínculo sigue ahí, hecho camino.
+- **Aprobado:** el rótulo de A6 es **«Forjar la correa»**, porque «Dejar la correa» podía leerse como renunciar.
 
 ### La lección de cada mundo
 
@@ -118,7 +120,17 @@ Es coherente con la Bahía: él no resuelve nada, solo recibe y despide.
 - **Durante el mundo:** no aparece. Su presencia está en un secreto: en la boca de la chimenea hay un yunque antiguo con su marca, un farol grabado.
 - **Salida (El Borde):** el verdadero encuentro. Revela una parte de «lo suyo»: él fue el primero en llegar a esta caldera con una cadena. **No la forjó en escalón: la forjó en farol, el que lleva por cabeza**, para alumbrar a los que suben. Por eso no puede subir él. Revela solo esa parte y deja el resto para los mundos altos.
 
-Esta revelación también requiere tu aprobación, porque amplía la historia del Guardián.
+**Aprobado (D-27): es un secreto.** El jugador lo va intuyendo por pistas, y solo se revela del todo en el Borde. Ninguna pista lo dice abiertamente, y se puede llegar al final sin haberlo deducido. Pistas propuestas, de la más sutil a la más clara:
+
+| Dónde | Pista | ¿Obligatoria? |
+|---|---|---|
+| El Ojo | Aquí abajo la luz de su farol es ámbar, del color de las brasas, no azul como en la Bahía. Mira la correa y no dice nada. | Sí |
+| Llano | Amparo, de pasada: *«Hubo uno que llegó antes que todos. No subió. Dijo que alguien tenía que alumbrar.»* | Sí |
+| Gran Escala | El primer escalón es el único sin inscripción. Solo lleva grabado un farol pequeño. | No |
+| Registro de la Fragua (S4) | Bastián anota que el primer escalón no salió de ninguna cadena: *«El primero no me trajo su cadena. Se la llevó encendida.»* | No |
+| Boca de la Chimenea (S2) | El yunque viejo con la marca del farol. | No |
+| A6 | El yunque pequeño de la repisa tiene la misma marca. Así, todo jugador ve al menos una vez el farol junto a una forja. | Sí |
+| El Borde | La revelación completa. | — |
 
 ### Identidad visual en una frase
 
@@ -130,7 +142,9 @@ Si la Bahía es **hora azul sobre nubes**, el Rescoldo es **crepúsculo de brasa
 
 ![Plano desde arriba](Mundo2/plano_rescoldo.png)
 
-![Corte sur-norte](Mundo2/corte_rescoldo.png)
+![Alzado de la pared norte](Mundo2/alzado_pared_norte.png)
+
+![Perfil del Vado](Mundo2/perfil_vado.png)
 
 ### Forma
 
@@ -158,8 +172,9 @@ Es **un cuenco**, no un archipiélago:
 | Celdas | 4 niveles de 6 a 80 m | — |
 | Obsidiana | 90–150 m | — |
 | Fuelles | ~145 m | — |
-| Vado de Pómez | De 90 a 200 m de altura en ~200 m de recorrido | — |
-| Gran Escala | De 200 a 320 m, 5 tramos de ~45 m | — |
+| Vado de Pómez | De 130 a 197,5 m en 265 m de recorrido: 33 piezas, 2 columnas de corriente de 27 m | — |
+| Gran Escala | De 200 a 317,5 m en diagonal por la pared norte: 5 tramos de 40,7 m (94 peldaños de 0,25 × 0,433 m, 30°), 4,8 m de ancho, 244 m por su eje | — |
+| Hueco de A6 | 11,3 m de largo; el Borde, a 320 m, queda 2,5 m por encima | — |
 
 La huella es parecida a la de la Bahía (850 × 650 m), pero el mundo es más vertical.
 
@@ -173,14 +188,14 @@ Cada zona tiene una sola función y un hito propio.
 |---|---|---|---|---|---|
 | 1 | **El Ojo** | (40, −235) | 0 m | Llegada, Guardián, primera vista | Llano |
 | 2 | **Llano de los Sentados** | (−30, −170) | 0–6 m | Peligro enseñado; Amparo; los Sentados | Ojo, Celdas, Pie de la Escala*, Brecha* |
-| 3 | **Las Celdas** | (−275, −40) | 6–80 m | Lía y el acertijo 1; aldea vertical | Llano, Puente de Escoria, Cornisa del Viento, Senda de la Brecha* |
+| 3 | **Las Celdas** | Terraza al pie de la pared oeste (−271, −28); celda de Lía (−300, 23) | 6–80 m | Lía y el acertijo 1; aldea vertical | Llano, Puente de Escoria, Cornisa del Viento, Senda de la Brecha* |
 | 4 | **La Fragua Mayor** | (0, 0) | 90 m (chimenea 210) | Centro del mundo y de la historia; Bastián | Celdas (oeste), Obsidiana (este), Vado (norte, tras encenderla) |
 | 5 | **Cantera de Obsidiana** | (270, 30) | 90–150 m | Vera y el acertijo 2; el fuego | Fragua por el Puente de la Veta; Jardín de Vidrio* |
-| 6 | **Los Fuelles** | (−190, 215) | ~145 m | Damián y el acertijo 3; el aire | Celdas por la Cornisa del Viento |
-| 7 | **El Pie de la Escala** | (150, 240) | 0 m | Restos del escalón; acertijo 4 | Llano, por el borde de la Herida |
-| 8 | **Vado de Pómez** | (0, 45 → 240) | 90 → 200 m | Reto de plataformas en la corriente; acertijo 5 | Fragua y Rellano de la Escala |
-| 9 | **Gran Escala** | (−70…60, 250–312) | 200 → 320 m | Ascenso final; acertijo 6 | Vado y Borde |
-| 10 | **El Borde – Puerta del Alba** | (0, 318) | 320 m | Guardián y salida | Siguiente mundo |
+| 6 | **Los Fuelles** | Terraza tallada en la pared noroeste (−197, 211) | 145 m | Damián y el acertijo 3; el aire | Celdas por la Cornisa del Viento; Pie por el tobogán (tras A3) |
+| 7 | **El Pie de la Escala** | (141, 239), justo debajo del escalón roto (146, 248, 245) | 0 m | Restos del escalón; acertijo 4 | Llano por el Borde de la Herida; toboganes de la Cantera y los Fuelles; ascenso al Vado (tras encender la Fragua) |
+| 8 | **Vado de Pómez** | Arranque (30, 70) → Rellano (216, 187), en curva | 130 → 197,5 m | Reto de plataformas en la corriente; acertijo 5 | Pie y Fragua (por la corriente); Rellano |
+| 9 | **Gran Escala** | Pared norte, de 43° a 90°: Rellano (222, 191) → Puerta (0, 319) | 200 → 317,5 m | Ascenso final; acertijo 6 | Vado y Borde |
+| 10 | **El Borde – Puerta del Alba** | (0, 319) | 320 m | Guardián y salida | Siguiente mundo |
 
 \* Zona opcional o camino opcional.
 
@@ -188,21 +203,30 @@ Cada zona tiene una sola función y un hito propio.
 
 | Camino | Recorrido | Ancho | Notas |
 |---|---|---|---|
-| **Senda de Amparo** | Ojo → Llano → pie de las Celdas | 3 m | Ceniza barrida. Fuera de ella, costra que cede. |
+| **Senda de Amparo** | Ojo → Llano → pie de las Celdas, 384 m | 4,8 m | Ceniza barrida. Fuera de ella, costra que cede. |
 | **Ascensores y escaleras de las Celdas** | 6 → 40 → 60 → 80 m | — | Acertijo 1 |
-| **Puente de Escoria** | Celdas (z 60) → Fragua (z 90), ~210 m | 4 m | Pendiente suave; arco de escoria negra sobre la Herida |
-| **Puente de la Veta** | Fragua (z 90) → Obsidiana (z 100), ~210 m | 4 m | Lleva tallado un surco por el que correrá la veta de brasas |
-| **Cornisa del Viento** | Celda de Lía (z 80) → Fuelles (z 145), ~260 m | 2,5–3 m | Repisa por la pared oeste y norte, con tramos de escalones tallados. Los ductos de los Fuelles bajan junto a ella. |
-| **Borde de la Herida** | Llano → Pie de la Escala, ~350 m | — | Rodea la grieta por el este. Camino largo y seguro. |
-| **Vado de Pómez** | Fragua → Rellano de la Escala | — | Solo existe tras encender la Fragua |
-| **Gran Escala** | Rellano (z 200) → Borde (z 320) | 3 m | Zigzag de 5 tramos |
+| **Puente de Escoria** | Celdas (z 60) → Fragua (z 90), 254 m, 10° como máximo | 6 m, con pretil | Pendiente suave; arco de escoria negra sobre la Herida |
+| **Puente de la Veta** | Fragua (z 90) → Obsidiana (z 100), 200 m, 4° como máximo | 6 m, con pretil | Lleva tallado un surco por el que correrá la veta de brasas |
+| **Cornisa del Viento** | Celda de Lía (z 80) → Fuelles (z 145), 225 m, 17° como máximo | 4,8 m, con pretil | Repisa a 4 m de la pared oeste y noroeste. Donde sube más, escalones tallados de 0,25 m. Los ductos de los Fuelles bajan junto a ella. |
+| **Borde de la Herida** | Llano → Pie de la Escala, 494 m | 4,8 m | Rodea la grieta por el este. Camino largo y seguro: 71 s corriendo. |
+| **Senda de la Brecha*** | Celdas (z 80) → Brecha (z 120), 364 m, 7° como máximo | 4,8 m | Repisa por la pared sur. Entre 244° y 248° se corta: tres saltos sencillos de 2,4 m. |
+| **Tobogán de la Cantera** | Obsidiana (z 90) → Borde de la Herida (z 0), 207 m | — | Bajada guiada. Se abre con A2. |
+| **Tobogán de los Fuelles** | Fuelles (z 145) → Pie de la Escala (z 0), 401 m | — | Bajada guiada por el pie de la pared norte. Se abre con A3. |
+| **Ascenso del Pie** | Pie (z 0) → arranque del Vado (z 130), 262 m | — | Subida guiada en la corriente, sobre la Herida. Se abre al encender la Fragua; funciona en los dos sentidos. |
+| **Ascenso de la Fragua** | Techo de la Fragua (z 90) → arranque del Vado (z 130), 59 m | — | Segunda entrada al Vado, para quien vuelve del Llano o de las Celdas. En los dos sentidos. |
+| **Vado de Pómez** | Arranque (z 130) → Rellano (z 200) | — | Solo existe tras encender la Fragua. Perfil en la lámina del Vado. |
+| **Gran Escala** | Rellano (z 200) → Borde (z 320) | 4,8 m, con pretil | Una diagonal de 5 tramos con 4 descansos de 4,8 m, encajada en una roza de la pared |
 
 ### Rutas alternativas y atajos
 
 - **Llano → Pie de la Escala:** siempre se puede ir andando. Desde el principio dejo que el jugador se acerque a la Escala y vea el escalón roto, inalcanzable, a 245 m de altura.
-- **Atajo de vuelta:** tras el acertijo 3, un tobogán de ceniza baja de los Fuelles al Llano (unos 40 s), reutilizando el deslizamiento del puerto.
+- **Hacia A4, desde cualquier rama:**
+  - el tobogán de la Cantera (tras A2) deja en el Borde de la Herida, a 271 m del Pie: menos de 1 min en total, frente a los ~1,2 km a pie de antes;
+  - el tobogán de los Fuelles (tras A3) deja en el mismo Pie, en unos 31 s.
+- **Tras A4:** el ascenso sale del propio Pie y lleva al Vado. Ya no hace falta volver andando a la Fragua (~1 km).
+- **Vuelta abajo:** las dos corrientes funcionan en los dos sentidos. Así, todo lo opcional sigue al alcance después de encender la Fragua.
 - **Atajo de subida:** tras el acertijo 1, los ascensores de las Celdas quedan funcionando para siempre.
-- **Orden libre:** las ramas de la Obsidiana y los Fuelles se pueden hacer en cualquier orden.
+- **Orden libre:** las ramas de la Obsidiana y los Fuelles se pueden hacer en cualquier orden. `validar_rescoldo.py` comprueba, en cada estado de la partida, que el siguiente objetivo se alcanza, que el Vado y el Borde no se abren antes de tiempo y que desde cualquier lugar se puede volver.
 
 ---
 
@@ -225,11 +249,13 @@ La Fragua Mayor ─ Bastián se niega: «no me fío de mis manos»; cuenta su ve
                                          (cuenta su versión)
   │   (en cualquier orden; con fuego y aire, Bastián sigue sin encender)
   │
+  │   (toboganes de la Cantera y de los Fuelles hasta el Pie)
+  │
 El Pie de la Escala ─ los tres juntos ─ [A4 La noche de la caída] ─ la verdad
   │
 LA FRAGUA SE ENCIENDE ── cambio de todo el mundo (sección 7)
   │
-Ascenso en la corriente (momento guiado, como el descenso del puerto, pero hacia arriba)
+Ascenso en la corriente desde el Pie, sobre la Herida (momento guiado, el reflejo del descenso al puerto)
   │
 Vado de Pómez ─ [A5 Vado en la corriente]
   │
@@ -258,12 +284,12 @@ Todos son almas humanas, con el mismo lenguaje visual que en la Bahía: rostro o
 
 | Alma | Ubicación | Papel | Lo que no sabe soltar | Silueta |
 |---|---|---|---|---|
-| **El Guardián** | El Ojo (52, −228, 0) mirando al agujero de luz. El Borde (14, 322, 320), junto a la Puerta. | Recibe y despide | Su farol, que fue su cadena | La que ya existe |
+| **El Guardián** | El Ojo (52, −228, 0) mirando al agujero de luz. El Borde (6, 317, 320), junto a la Puerta. | Recibe y despide | Su farol, que fue su cadena | La que ya existe |
 | **Amparo** | Senda del Llano (10, −195, 1); después recorre el Llano barriendo | Guía y orientación, como Sereno y Tadeo. Ya soltó su cadena y se queda por elección para barrer el camino de quien llega. | Nada | Anciana con escoba de ramas de ceniza; sin cadena |
-| **Lía** | Celda alta (−282, 22, 80); después, Pie de la Escala | La que cayó | La cadena de su madre: no supo cuidarla al final | Joven, con la cadena enrollada a los brazos como un abrazo |
+| **Lía** | Celda alta (−300, 23, 80); después, Pie de la Escala | La que cayó | La cadena de su madre: no supo cuidarla al final | Joven, con la cadena enrollada a los brazos como un abrazo |
 | **Bastián** | Fragua Mayor (−8, −8, 90) | El herrero | Haber «forjado mal» | Ancho, delantal de cuero, martillo que nunca suelta |
-| **Damián** | Los Fuelles (−205, 222, 145) | El de los fuelles | Haberle gritado a Lía; lo tapa culpando a Bastián | Grandes guantes, hombros cargados, voz alta |
-| **Vera** | Cantera de Obsidiana (285, 45, 115) | La que no se mira | Decidió por su padre cuando él ya no podía decidir | Velo de ceniza sobre la cara; cadena fina como un collar |
+| **Damián** | Los Fuelles (−206, 217, 145) | El de los fuelles | Haberle gritado a Lía; lo tapa culpando a Bastián | Grandes guantes, hombros cargados, voz alta |
+| **Vera** | Cantera de Obsidiana (285, 45, 115) | La que no se mira | Una decisión que tomó por su padre cuando él ya no podía tomarla. El juego nunca dice cuál. | Velo de ceniza sobre la cara; cadena fina como un collar |
 | **Ciro*** | Jardín de Vidrio (300, 85, 105) | Soplador de vidrio; contraste tranquilo | Nada: hace flores de vidrio para nadie | Caña de soplar, bolsa de vidrios |
 | **Fermín*** | Llano (−90, −150, 2), entre los Sentados | El Sentado que habla si te sientas con él | Cree que no merece levantarse | Sentado, cubierto de ceniza hasta los hombros |
 | **Los Sentados** | Llano, unas 40 figuras | Fondo vivo: se levantan cuando se enciende la Fragua | — | Figuras sentadas con la cadena en el regazo |
@@ -271,6 +297,12 @@ Todos son almas humanas, con el mismo lenguaje visual que en la Bahía: rostro o
 \* Opcional.
 
 **Vera y la protagonista:** la historia de Vera es la más cercana a la de la protagonista sin nombrar a la perrita. Una decisión tomada por amor por alguien que ya no podía decidir.
+
+**Aprobado (D-28), con delicadeza.** Reglas para todo lo que diga o muestre Vera:
+- **Nunca se dice qué decisión tomó.** Ni ella, ni el eco del padre, ni el Registro, ni ninguna otra alma.
+- **El juego no la juzga.** Nadie afirma que fuera culpable ni que fuera inocente. La frase de Bastián en A4 («No fue el hierro. Ni tu grito. Ni tú.») habla solo de la caída de Lía, nunca de Vera.
+- **A2 no la absuelve:** lo que cambia es que Vera **se deja mirar**. Las tres imágenes muestran lo que su padre veía de ella, que es amor, no un veredicto.
+- La lección del mundo («lo que te pesa no es la prueba de que hiciste algo mal») tampoco dice lo contrario: el peso no prueba nada, ni en un sentido ni en el otro.
 
 **Bahía:** ningún personaje de la Bahía se modifica. Opcionalmente, Noa o Eloy podrían verse ya subiendo por la Escala, de espaldas. Lo dejo como posibilidad, no como propuesta.
 
@@ -334,7 +366,8 @@ Cada uno sigue la misma ficha de ocho puntos que la Bahía.
 7. **Mecánica:**
    - Hay tres «miradas».
    - Para cada una se quita la ceniza de varios paneles (E) y se busca el punto desde el que las esquirlas forman una imagen: un dibujo grabado y partido en piezas que solo encajan vistas desde un sitio.
-   - Se detecta por posición, en una esfera de 1,5 m, y por la dirección de la cámara (menos de 12°).
+   - Se detecta por posición, en una esfera de 1,5 m, y por la dirección de la mirada (menos de 12°).
+   - **Mirada temporal a la altura de los ojos:** al entrar en la esfera, una cámara propia del acertijo se coloca a 1,55 m, donde están los ojos de la protagonista. La imagen se compone en esa vista y se mira con el ratón. Al salir de la esfera vuelve la cámara de siempre, que no se modifica. La cámara de juego va 6 m detrás y la `Deoccluder` la mueve, así que con ella la imagen no encajaría.
    - Las tres imágenes son lo que el padre veía desde su silla:
      1. Vera de niña.
      2. Vera cuidándolo.
@@ -344,6 +377,7 @@ Cada uno sigue la misma ficha de ocho puntos que la Bahía.
    - Vera se quita el velo, desentierra la veta ella misma y da su cadena.
    - **La veta de brasas** corre por el surco del Puente de la Veta hasta la Fragua: una línea viva que cruza media caldera y se ve desde todas partes, como las cascadas de la Bahía.
    - Se abre el Jardín de Vidrio.
+   - Se abre el **tobogán de la Cantera**, hacia el Borde de la Herida y el Pie.
 
 ### A3 — Los Fuelles · *Ritmo*
 1. **Qué ocurrió:** la caldera **respira**. Por las fumarolas de la pared norte sale aire caliente cada pocos segundos, y los Fuelles lo recogían en el momento justo y lo empujaban hacia la Fragua por los ductos. Damián marcaba el ritmo.
@@ -367,7 +401,7 @@ Cada uno sigue la misma ficha de ocho puntos que la Bahía.
 8. **Qué cambia:**
    - Los ductos zumban y suben las telas rasgadas de la pared.
    - El viento barre la ceniza de la Cornisa.
-   - Se abre el tobogán de vuelta al Llano.
+   - Se abre el **tobogán de los Fuelles**, que baja al Pie de la Escala.
    - Damián cuenta su versión de la noche y baja al Pie de la Escala.
 
 ### A4 — La noche de la caída (Pie de la Escala) · *Deducir y colocar*
@@ -392,6 +426,7 @@ Cada uno sigue la misma ficha de ocho puntos que la Bahía.
 8. **Qué cambia:**
    - Llega la verdad, dicha por Bastián: *«No fue el hierro. Ni tu grito. Ni tú. La escalera no sostiene lo que no se suelta. Nunca lo ha hecho.»*
    - Bastián sube a la Fragua y **la enciende**.
+   - La corriente recoge a la protagonista en el mismo Pie y la sube hasta el Vado (ascenso guiado).
 
 ### El cambio central: la Fragua encendida
 
@@ -411,17 +446,24 @@ No es un acertijo: es la transformación de todo el mundo.
 4. **Qué debe comprender:** que la corriente sube y baja con la respiración de la caldera, y que las chispas muestran dónde levanta.
 5. **Recorrido:**
 
-   | Tramo | Cómo se recorre | Gana |
+   Las columnas hacen la mayor parte de la subida (54 m) y los saltos son el obstáculo (13,5 m en 28 saltos). Huecos medidos de borde a borde.
+
+   | Tramo | Cómo se recorre | Altura |
    |---|---|---|
-   | **Ascenso guiado** | Desde el tejado de la Fragua, una columna de chispas eleva a la protagonista. Es el momento bello del mundo, el reflejo del descenso al puerto, y reutiliza ese sistema. | De 90 a 120 m |
-   | 1 | Piedras quietas, saltos de 2 a 3 m, subidas de hasta 0,8 m. Tutorial. | — |
-   | 2 | Piedras que suben y bajan 1 m con la respiración de la caldera. Su cima es siempre estable y la respiración avisa con un brillo. | — |
-   | 3 | Dos columnas de corriente que elevan unos 25 m. Se entra a pie, y basta con mantenerse en las chispas. | — |
-   | 4 | Piedras pequeñas, saltos de hasta 3,5 m (la distancia máxima corriendo es unos 4 m), y llegada al Rellano. | Hasta 200 m |
+   | **Ascenso guiado** | Desde el Pie, la corriente la lleva en arco sobre la Herida, 262 m. Es el momento bello del mundo, el reflejo del descenso al puerto. El sistema es propio de El Rescoldo. | 0 → 130 m |
+   | Arranque | Isla de 6 m de radio. Punto de control. | 130 m |
+   | 1 | 8 piedras quietas de 2,6–3,6 m de radio, huecos de 2,0–3,0 m y subidas de 0,4–0,6 m. Tutorial. | 130 → 133,9 m |
+   | 2 | 8 piedras que suben y bajan ±0,4 m con la respiración de la caldera, cada una en fase opuesta a la anterior. En el peor momento hay que subir 0,9 m; la respiración avisa con un brillo, y basta esperar la buena. Huecos de 2,4–2,7 m. | → 134,7 m |
+   | 3 | Columna 1 (+27 m), Isla de la Corriente (punto de control), 2 saltos cortos y columna 2 (+27 m). Se entra a pie y basta con mantenerse en las chispas: arriba la corriente se debilita y la deja sobre la isla, que toca la columna. | → 189,5 m |
+   | 4 | Isla Alta (punto de control) y 10 piedras pequeñas de 2,0–2,2 m de radio, huecos de 2,4–2,9 m y +0,8 m por salto. | → 197,5 m |
+   | Llegada | 10 peldaños tallados en el frente del Rellano. | → 200 m |
+
+   El salto más justo, el 15 del tramo 2 en su peor fase, deja 1,03 m de margen sobre el alcance simulado.
 
 6. **Caídas:**
    - Se cae sobre piedras más bajas o en la columna de corriente, que te sube de nuevo.
-   - Si se cae a la Herida, se reaparece en el último checkpoint: el del tejado de la Fragua o el de mitad del Vado.
+   - Si la caída pasa de 16 m o llega a la Herida, `RegresoDeCeniza` la devuelve a la última piedra firme pisada, no al principio (sección 15.4).
+   - Puntos de control en el Arranque (130 m), en la Isla de la Corriente (161,7 m) y en la Isla Alta (189,5 m).
 7. **Qué cambia:** llegar al Rellano dispara la escena de la forja (A6, primera parte).
 8. **Conexión:** desde arriba se ve por primera vez todo lo que se ha encendido.
 
@@ -438,15 +480,22 @@ No es un acertijo: es la transformación de todo el mundo.
 3. **Alma:** la propia protagonista.
 4. **Qué debe comprender:** lo mismo que entendió viendo a Lía, ahora aplicado a ella.
 5. **Mecánica:**
-   - Si intenta saltar el hueco, aparece un escalón provisional de luz. Al pisarlo con la correa en la mano, cruje y se deshace.
-   - Cae a una repisa segura, 4 m más abajo, junto a un **yunque pequeño**. Es el del Guardián, traído hasta aquí: sin castigo y sin perder el camino.
-   - En el yunque se ofrece una única acción: **«Dejar la correa»**.
+   - **Medidas:**
+     - el último descanso está a 317,5 m;
+     - el hueco mide 11,3 m de largo;
+     - el Borde, con la Puerta, queda 2,5 m más alto, a 320 m;
+     - la repisa del yunque está 4 m más abajo, a 313,5 m, y ocupa todo el hueco, con pretil.
+   - **Por qué no se puede saltar:** el mejor salto posible, incluso bajando y con el margen del borde, llega a 7,5 m, y la Puerta queda 2,5 m por encima, cuando el salto alcanza 1,4 m y el escalón 0,4 m.
+   - Si intenta saltar el hueco o pisa fuera del descanso, aparece un escalón provisional de luz. Al pisarlo con la correa en la mano, cruje y se deshace.
+   - Cae a la repisa, 4 m más abajo, junto a un **yunque pequeño**. Es el del Guardián, traído hasta aquí. Caer 4 m no hace daño y no activa la recuperación: sin castigo y sin perder el camino.
+   - En el yunque se ofrece una única acción: **«Forjar la correa»**.
+   - **Acceso tras forjarla:** desde la misma repisa sube un tramo forjado de 26 peldaños de 0,25 m, 11,3 m que ocupan justo el hueco, hasta el Borde. Se sube andando, como el resto de la Escala.
 6. **Pistas:**
    - Es la misma escena que el eco de A4.
    - La frase de Bastián: *«La escalera no sostiene lo que no se suelta.»*
    - El yunque tiene su marca, un farol.
 7. **Qué cambia:**
-   - La correa se funde en un escalón que lleva grabada **la constelación de la huella**.
+   - La correa se funde en el tramo forjado. Su último peldaño, el de la Puerta, lleva grabada **la constelación de la huella**.
    - La Puerta del Alba se abre y una luz pálida y cálida baja por la caldera.
    - En el Llano florecen **flores de brasa** de color ámbar.
 8. **Conexión:** el Guardián espera en el Borde.
@@ -459,11 +508,11 @@ No es un acertijo: es la transformación de todo el mundo.
 
 | # | Secreto | Dónde | Cómo se llega | Recompensa |
 |---|---|---|---|---|
-| S1 | **La Brecha** | Muesca de la pared sur (−60, −300, ~120) | Tras A1, una repisa desde lo alto de las Celdas (Senda de la Brecha, con saltos sencillos). Se ve la entrada desde el Llano, pero no el camino. | Por la muesca se ve, muy abajo entre nubes, **la Bahía con el faro encendido**. Hay un banco. Es lo que ha conseguido el jugador visto desde arriba. |
-| S2 | **Boca de la Chimenea** | Cima de la chimenea (25, 18, 210) | Tras encender la Fragua, una columna de corriente secundaria en el tramo 3 del Vado sube hasta la chimenea | El **yunque viejo con la marca del farol** y una hoja del Registro. Anticipa la revelación del Guardián. |
+| S1 | **La Brecha** | Muesca de la pared sur (−60, −300, 120) | Tras A1, la Senda de la Brecha sale de lo alto de las Celdas y tiene tres saltos sencillos. Se ve la entrada desde el Llano, pero no el camino. | Por la muesca se ve, muy abajo entre nubes, **la Bahía con el faro encendido**. Hay un banco. Es lo que ha conseguido el jugador visto desde arriba. |
+| S2 | **Boca de la Chimenea** | Borde de la boca de la chimenea (0, 8,5, 210) | Tras encender la Fragua, un viaje guiado de ida y vuelta sale de la Isla de la Corriente (tramo 3 del Vado) | El **yunque viejo con la marca del farol** y una hoja del Registro. Anticipa la revelación del Guardián. |
 | S3 | **Jardín de Vidrio** | Fondo de la Obsidiana (305, 95, 105) | Tras A2 | Ciro. Si le llevas un **trozo del escalón roto** (S5), hace una flor de vidrio para Lía y cambia su despedida, como la carta de Eloy. |
 | S4 | **Registro de la Fragua** | Seis hojas: Celdas, Fragua, Obsidiana, Fuelles, Chimenea, Pie de la Escala | Exploración | El cuaderno de Bastián. Cada hoja anota un escalón y lo que su alma dejó en él. Las hojas son la voz del mundo, como las páginas de Ilen. |
-| S5 | **Trozo del Escalón Roto** | Borde de la Herida, en un saliente, al noreste de la Fragua (60, 60, ~20) | Bajada con saltos desde el Puente de la Veta | Para Ciro (S3) |
+| S5 | **Trozo del Escalón Roto** | Saliente de la pared norte, 6 m sobre el Pie (174, 229, 6), en la misma pared desde la que cayó Lía | Siete repisas desde el suelo del Pie: huecos de 1,9 m y +0,87 m por salto | Para Ciro (S3) |
 | — | **Fermín** | Llano, entre los Sentados | Sentarse a su lado en un banco de piedra; habla en tres visitas, una por cada estado del mundo | Su historia. Se levanta antes que los demás y su cadena se convierte en un escalón propio. |
 | — | **Inscripciones de la Escala** | Escalones del primer tramo | Leer con E | Frases breves de quienes subieron antes: «Aquí dejé la vergüenza», etc. Contexto sin texto obligatorio. |
 | — | **Bancos** | Ojo, Celdas, Fragua, Obsidiana, Rellano y Brecha | — | Contemplación. Se reutiliza el banco ya corregido. |
@@ -596,7 +645,11 @@ Cada uno existe por un acertijo o por el cambio central:
 | `MiradaAnamorfica` | A2 | — |
 | `FuelleRitmo` | A3 | — |
 | `TestigoDeLaCaida` | A4 | `EcoRecuerdo` |
-| `PiedraPomez`, `ColumnaDeCorriente` | A5 | `DescensoDelViento`, para el ascenso guiado |
+| `PiedraPomez`, `ColumnaDeCorriente` | A5 | Patrón de `PlataformaMarea` para llevarla encima. Es código nuevo: la Bahía no se toca. |
+| `CorrienteGuiada` | Ascensos del Pie y de la Fragua, en los dos sentidos | Patrón del viaje guiado de la Bahía, reescrito en `HuellasDeLuz.Rescoldo` |
+| `ToboganDeCeniza` | Toboganes de la Cantera y de los Fuelles | Ídem |
+| `RegresoDeCeniza` | Recuperación tras caídas (sección 15.4) | Propio. No usa ni modifica `RegresoDeMarea`. |
+| `MiradaTemporal` | Cámara a la altura de los ojos para A2 | Una `CinemachineCamera` propia con prioridad temporal. La cámara de juego no cambia. |
 | `EscalonQueCede`, `ForjaDeEscalones`, `CadenaProtagonista` | A6 | — |
 | `Sentados` | Procesión al encender la Fragua | — |
 | `CalderaGuion`, `CalderaIds`, destinos de la Llamada | Guion, banderas y orientación | — |
@@ -616,7 +669,7 @@ Cada uno existe por un acertijo o por el cambio central:
 
 **Escena nueva:** `Assets/00_Scenes/Mundo2_Rescoldo.unity`. La construye `CalderaBuilder` (Editor, en partes como `BahiaBuilder`) a partir del mapa generado. La Bahía y sus escenas no se tocan.
 
-**Fuente de verdad del mapa:** `Tools/Blender/Rescoldo/rescoldo_mapa.py`, con sitios, caminos, plazas, piedras y escalones. Genera `RescoldoMapa.g.cs`, igual que `bahia_mapa.py`. Las coordenadas de este documento son el primer borrador de ese archivo.
+**Fuente de verdad del mapa:** `Tools/Blender/Rescoldo/rescoldo_mapa.py`, con sitios, caminos, piedras, escalones y puntos de control. Ya existe. Genera `RescoldoMapa.g.cs`, igual que `bahia_mapa.py`.
 
 ### Jerarquía
 
@@ -636,15 +689,17 @@ Mundo2_Rescoldo
 │   │   ├── Z5_Obsidiana    (Miradas, Veta, Jardin_Vidrio)
 │   │   ├── Z6_Fuelles      (Fuelles, Ductos, Tobogan)
 │   │   ├── Z7_Pie_Escala   (Restos, Marcas_Testigo)
-│   │   ├── Z8_Vado         (Piedras, Columnas)
+│   │   ├── Z8_Vado         (Arranque, Piedras, Columnas, Isla_Corriente, Isla_Alta, Llegada)
 │   │   ├── Z9_Escala       (Tramos, Escalones_Forjables, Hueco_Final)
 │   │   └── Z10_Borde       (Puerta_Alba)
 │   ├── Puentes             (Escoria, Veta, Cornisa)
+│   ├── Corrientes          (Ascenso_Pie, Ascenso_Fragua, Tobogan_Cantera, Tobogan_Fuelles)
 │   └── Secretos            (Brecha, Boca_Chimenea, Hojas_Registro, Trozo_Escalon)
 ├── Almas                   (Guardian_Llegada, Guardian_Borde, Amparo, Lia, Bastian, Damian, Vera, Ciro, Fermin)
 ├── Acertijos               (A1 … A6, cada uno con sus piezas y su bandera)
 ├── Transformaciones        (una por fila de la tabla de la sección 9)
-├── Checkpoints             (CP_Ojo, CP_Celdas, CP_Fragua, CP_Obsidiana, CP_Fuelles, CP_Vado_Techo, CP_Vado_Medio, CP_Rellano, CP_Escala)
+├── Checkpoints             (CP_Ojo, CP_Celdas, CP_Fragua, CP_Obsidiana, CP_Fuelles, CP_Pie, CP_Vado_Arranque, CP_Vado_Isla, CP_Vado_Alto,
+│                            CP_Rellano, CP_Escala_Medio, CP_Descanso_Hueco)
 └── Luces                   (resplandor de la Herida, franja del borde, sondas de reflejo)
 ```
 
@@ -703,13 +758,191 @@ Son **objetivos de diseño, no mediciones**, igual que en la Bahía.
 
 ---
 
-## 14. Decisiones que necesito de ti
+## 14. Decisiones tomadas (2026-11-11)
 
-1. **Tema y nombre:** ¿te convence la culpa como tema de este mundo y «El Rescoldo» como nombre?
-2. **La correa:** que la carga de la protagonista sea la correa vacía y que la forje en el último escalón. Es el punto más emotivo y el más delicado.
-3. **El Guardián:** ¿apruebas revelar aquí que su farol fue su cadena y que por eso no sube?
-4. **Vera:** su historia roza de cerca una decisión de final de vida. ¿La quieres así, o más suave?
-5. **La Brecha:** ¿quieres que desde aquí se vea la Bahía con el faro encendido?
-6. **GDD:** ¿aplico las correcciones de la sección 1, incluida la de la protagonista?
+| # | Decisión | Plan |
+|---|---|---|
+| 1 | Se aprueban el tema de la culpa y el nombre *El Rescoldo*. | D-25 |
+| 2 | La correa vacía es la carga de la protagonista y se convierte en el último escalón. Debe quedar claro que no renuncia a su perrita: deja de castigarse por su pérdida (reglas en la sección 2). | D-26 |
+| 3 | Se aprueba la revelación del Guardián. Es un secreto que se intuye por pistas y que solo se revela del todo en la salida (pistas en la sección 2). | D-27 |
+| 4 | Se aprueba la historia de Vera, con delicadeza. Nunca se dice qué decisión tomó, y el juego no la juzga ni afirma que fuera culpable o inocente (reglas en la sección 6). | D-28 |
+| 5 | Se aprueba la Brecha desde donde se ve la Bahía con su faro encendido. | D-29 |
+| 6 | La protagonista es una mujer. El GDD quedó corregido en todo el documento. | D-30 |
+| 7 | En el inframundo solo hay almas humanas; los animales pertenecen a los reinos superiores. Corregido en el GDD, el plan y las Skills. | D-31 |
 
-Cuando apruebes, el primer paso sería el mismo que en la Bahía: **una sola vista antes que todo**. El Ojo al llegar, con la caldera, la chimenea y la Escala, para juzgar si da ganas de quedarse mirando antes de construir el resto.
+**Orden de trabajo acordado:**
+1. Revisión de compatibilidad (sección 15). Hecha.
+2. Correcciones de la sección 15 aprobadas y aplicadas (versión 2, sección 15.3), con planos regenerados y validación sin fallos.
+3. Construir **solo El Ojo**, la vista de llegada, para juzgar composición, escala, iluminación y atmósfera antes de seguir.
+
+---
+
+## 15. Revisión de compatibilidad con la protagonista y con la Bahía (2026-11-11)
+
+**Qué se comprobó:** cada altura, distancia, salto, pendiente y recorrido del diseño se comparó con el controlador real. Los valores se leyeron del prefab `Assets/Personaje/Prefabs/Protagonista.prefab` y de `PlayerController.cs`, y el salto se simuló fotograma a fotograma con su misma física: subida con gravedad 20 y caída con gravedad 32.
+
+**Qué no se comprobó:** todavía no hay escena, así que nada de esto se ha probado en partida. Los números de esta sección son cálculos, y cada salto obligatorio se medirá en `RescoldoAutotest` cuando exista, como se hizo en la Bahía.
+
+### 15.1 Lo que puede hacer la protagonista
+
+| Medida | Valor real |
+|---|---|
+| Altura del modelo / cápsula | 1,7 m / 1,8 m, radio 0,35 m |
+| Velocidad | 4 m/s andando, 7 m/s corriendo |
+| Salto | 1,4 m de altura; impulso de 7,48 m/s; 0,67 s de vuelo en llano |
+| Margen tras dejar un borde | 0,12 s (unos 0,8 m corriendo) |
+| Escalón que sube sin saltar | 0,4 m |
+| Pendiente máxima | 50°; si es mayor, resbala a 9 m/s |
+| Caída | Sin daño; velocidad máxima de 30 m/s |
+
+**Alcance del salto, de centro a centro, sin contar el margen del borde:**
+
+| Desnivel | Corriendo | Andando |
+|---|---|---|
+| −2 m (bajando) | 5,8 m | 3,3 m |
+| 0 m | 4,7 m | 2,7 m |
+| +0,4 m | 4,4 m | 2,5 m |
+| +0,8 m | 4,0 m | 2,3 m |
+| +1,2 m | 3,4 m | 1,9 m |
+| más de +1,4 m | imposible | imposible |
+
+**Referencia que ya se recorrió en partida:** los peñascos del Campanario están a 3,1–3,5 m de centro a centro y suben 0,9 m por salto.
+
+**Escala de la Bahía:**
+- Los caminos miden de 4,8 a 6,8 m de ancho.
+- La cámara orbita a 6 m y la `CinemachineDeoccluder` la acerca cuando choca con algo.
+- El plano lejano está a 6000 m.
+
+**Reglas de salto para El Rescoldo,** con al menos 1 m de margen sobre el alcance:
+
+| Desnivel | Hueco máximo de borde a borde |
+|---|---|
+| A nivel o bajando | 3,5 m |
+| Subiendo hasta 0,9 m | 3,0 m |
+
+Ningún salto obligatorio sube más de 0,9 m.
+
+### 15.2 Lo que está bien
+
+| Elemento | Resultado |
+|---|---|
+| Tamaño general | 620 m de diámetro: se cruza corriendo en unos 90 s. Comparable a la Bahía, que mide 850 × 650 m. |
+| Altura total | De −35 a 330 m. La Bahía llega a 258 m en el faro y a 430 m en el Umbral. Es coherente con que este mundo sea más vertical. |
+| Puente de Escoria | 211 m para subir de 60 a 90 m: 8°. |
+| Puente de la Veta | 212 m para subir de 90 a 100 m: 3°. |
+| Cornisa del Viento | 229 m para subir de 80 a 145 m: 16° de media. Es posible, siempre que los escalones tallados no pasen de 0,3 m (el límite es 0,4). |
+| Senda de la Brecha | 305 m para subir de 80 a 120 m: 7,5°. |
+| Ascensores (A1), columnas de corriente y ascenso guiado | No dependen del salto. Mueven a la protagonista con `Guiar` o `Empujar`, como la barca y el descenso de la Bahía. |
+| Piedras que suben y bajan 1 m (Vado, tramo 2) | Mismo mecanismo que `PlataformaMarea`, que ya la lleva encima. |
+| Toboganes | Fuelles → Pie: 401 m y 30° como máximo; Cantera → Borde: 207 m y 31° como máximo. A unos 13 m/s, como el deslizamiento de la Bahía, tardan 31 s y 16 s. |
+| Costra del Llano | Un hueco de 1 m del que se sale saltando (el salto llega a 1,4 m). No atrapa. |
+| Repisa de A6, 4 m más abajo | Caer 4 m no hace daño. |
+| Vado, tramo 1 | Huecos de 2 a 3 m con subidas de hasta 0,8 m. Dentro del alcance. |
+
+### 15.3 Correcciones aplicadas (versión 2, 2026-11-11)
+
+Aprobadas por ti. Todas las medidas salen de `rescoldo_mapa.py` y las comprueba `validar_rescoldo.py`: **0 fallos** en el [último resultado](Mundo2/validacion_rescoldo.txt). Es una simulación con la física del controlador, **no una prueba en partida**.
+
+| # | Problema de la versión 1 | Corrección | Medidas nuevas |
+|---|---|---|---|
+| 1 | El Vado no podía subir 80 m a saltos | Las columnas hacen la subida y los saltos son el obstáculo | De 130 a 197,5 m en 265 m. Columnas: 2 × 27 m. Saltos: 28, que suman 13,5 m. Margen mínimo: 1,03 m. |
+| 2 | La Escala y el Rellano flotaban a 48 y 82 m de la pared | Se apoyan en la pared, calculados a partir de su forma | Eje a 3,4 m de la cara de la pared, encajado en una roza. Rellano de 24 × 14 m pegado a ella. |
+| 2b | Con tramos en zigzag apilados, Lía habría caído sobre el tramo de abajo y no al suelo | La Escala pasa a ser **una sola diagonal** de 43° a 90° por la pared norte | 5 tramos de 40,7 m (94 peldaños de 0,25 × 0,433 m, 30°) y 4 descansos de 4,8 m. 244 m por su eje. Desde El Ojo se lee como una línea que sube de la derecha a la Puerta. |
+| 3 | El hueco del último escalón se saltaba | Hueco largo y Borde más alto | Hueco de 11,3 m (el mejor salto llega a 7,5 m). Borde a +2,5 m (salto y escalón suman 1,8 m). Repisa a −4 m. Tras forjar, 26 peldaños desde la repisa hasta el Borde. |
+| 4 | Sin recuperación de caídas | `RegresoDeCeniza`, propio de El Rescoldo (15.4) | Límite de caída a −20 m. Rescate al caer más de 16 m. Vuelta a la última piedra o al último peldaño firme. |
+| 5 | El Pie no estaba bajo el escalón roto | El Pie se coloca donde cayó Lía | Escalón roto en (146, 248, 245); Pie en (141, 239, 0) y restos a 1,6 m en planta. Nada debajo entre ambos. |
+| 6 | Vueltas de más de 1 km | Toboganes y ascenso desde el Pie | Obsidiana → Pie en menos de 1 min (antes 2,9 min corriendo). Fuelles → Pie en 31 s. Pie → Vado guiado. |
+| 7 | Cifra del Borde de la Herida | Corregida | 494 m, 71 s corriendo. |
+| 8 | Caminos estrechos | 4,8 m de referencia; puentes, 6 m | Ninguna excepción por ahora. |
+| 9 | Las miradas de A2 dependían de la cámara | Cámara temporal a la altura de los ojos (1,55 m) | La cámara habitual no se toca. |
+| 10 | Lugares apartados de la pared | Calculados con `en_pared()` | Celda de Lía a 6 m. Cornisa y Senda de la Brecha a 4 m en todo su recorrido. Celdas y Fuelles, sobre terrazas talladas de 24 y 18 m. |
+| 11 | «Saltos de hasta 3,5 m» | Reglas de borde a borde | Ningún salto obligatorio pasa de 2,9 m subiendo. |
+| — | El Trozo del Escalón estaba en (60, 60), dentro de la Herida, cuando Lía cayó en la pared norte | Se traslada a esa pared | Saliente a 6 m sobre el Pie. 7 repisas con huecos de 1,9 m. |
+| — | Las repisas de la Brecha estaban a otra altura que su senda | Colocadas a la altura de la senda | Tres saltos de 2,4 m con +0,84 m. Margen de 1,37 m. |
+
+**Integración visual de la Gran Escala:**
+- Va encajada en **una roza continua** tallada en la pared, con ménsulas de hierro cada pocos metros. Donde faltan escalones sigue viéndose la roza, así que el recorrido completo hasta la Puerta se lee desde cualquier punto, incluso con la Escala rota.
+- **Pretil** de hierro del lado del vacío.
+- Los descansos llevan una ménsula más grande, que marca el ritmo de la subida.
+- **Escalón roto, a 245 m, cerca del final del tramo 2:** emite un rojo tenue. Por encima solo quedan las ménsulas y algún peldaño suelto hasta que se forjen las cadenas.
+
+**Conexiones nuevas, comprobadas entre sí** (grafo de `validar_rescoldo.py`):
+- En los siete estados de la partida el siguiente objetivo es alcanzable.
+- Antes de encender la Fragua no se llega ni al Vado ni al Rellano.
+- El Borde no se abre hasta forjar la correa.
+- Desde cualquier lugar alcanzado se puede volver al Ojo: los toboganes solo bajan, pero las dos corrientes suben y bajan.
+- Lo opcional (Brecha, Jardín, Chimenea, Trozo, Fermín) sigue al alcance en todos los estados posteriores a cuando se abre.
+
+### 15.4 Recuperación tras caídas: `RegresoDeCeniza`
+
+Es un sistema nuevo en `HuellasDeLuz.Rescoldo`. **No usa, no hereda y no modifica `RegresoDeMarea`**, que es de la Bahía y depende de su marea de nubes. Solo toma la idea de recordar huellas.
+
+**Huellas seguras:**
+- Cada 1,2 s, si la protagonista está en el suelo, sin resbalar, sobre suelo llano (normal > 0,8) y fuera de una costra, guarda su posición en un anillo de 8 huellas.
+- **Sobre una pieza que se mueve** (piedras que respiran), la huella guarda la pieza y la posición relativa a ella, no la posición del mundo. Al volver aparece encima de la piedra, esté donde esté en su respiración.
+- No se guardan huellas en el aire, en columnas de corriente ni durante viajes guiados.
+
+**Qué la devuelve:**
+
+| Situación | Destino |
+|---|---|
+| Caída libre de más de 16 m (desde la Escala, el Vado, un puente o una cornisa) | Se la recoge en el aire, antes de tocar el fondo, y vuelve a la última huella. Así, caer del Vado nunca obliga a repetirlo entero. |
+| Herida: por debajo de −20 m | Última huella |
+| Resbalar más de 1,8 s por una ladera sin salida | Última huella |
+| Romper una costra del Llano | Tras 0,6 s, última huella sobre la senda barrida. Como el hueco mide 1 m, también puede salir saltando, si quiere. |
+
+**Si no hay huellas válidas:** usa el último punto de control. En el Vado hay tres (130, 161,7 y 189,5 m) y en la Escala dos (247 y 317,5 m).
+
+**Cómo se ve:**
+- Un fundido corto a color ceniza y brasa.
+- La protagonista aparece mirando hacia donde iba.
+
+**Lo que no cuenta como caída:** bajar a la repisa de A6 (4 m), los descensos dentro de un tobogán y las columnas. Ninguno llega a 16 m de caída libre.
+
+**Pruebas previstas en `RescoldoAutotest`:**
+- caer de cada tramo del Vado;
+- caer de la Escala por encima y por debajo del escalón roto;
+- caer a la Herida desde los dos puentes;
+- romper una costra;
+- caer de una piedra que respira en sus dos fases.
+
+En cada caso se comprobará que vuelve a la piedra o al peldaño anterior y no al principio.
+
+### 15.5 Nota para El Ojo
+
+**Ángulos desde El Ojo (40, −235), con los ojos a 1,55 m:**
+
+| Elemento | Distancia | Ángulo sobre el horizonte |
+|---|---|---|
+| Boca de la chimenea | 247 m | 40,2° |
+| Puerta del Alba | 555 m | 29,8° |
+| Borde norte | 558 m | 30,5° |
+| Escalón roto | 495 m | 26,2° |
+| Rellano | 463 m | 23,2° |
+
+**Encuadre:** la cámara de juego llega a unos 38°, así que la boca de la chimenea queda justo fuera. La vista de llegada se compone con una cámara de llegada propia, en contrapicado, y la cámara de juego no se toca.
+
+### 15.6 Pendiente
+
+1. **Probar en partida.** Ningún salto, caída ni recorrido se ha medido todavía en el juego. Cuando exista cada zona, `RescoldoAutotest` medirá sus saltos con el controlador real, igual que en la Bahía.
+2. **Cámara en la Cornisa y la Escala:** la `Deoccluder` contra la pared, con 4,8 m de ancho. Se verificará en partida al construir esas zonas.
+3. **Detalle interior de la Cantera** (de 100 a 150 m) y de las Celdas (ascensores de A1). Se diseñará al construir esas zonas, con las mismas reglas.
+4. **Rendimiento en la gráfica integrada:** ceniza en partículas y obsidiana reflectante, medidos ya en El Ojo y después en cada zona.
+
+
+## 16. Estado de construcción — interfaz y arquitectura local (2026-11-18)
+
+La usuaria aprobó la propuesta visual del 2026-11-16 y autorizó implementar primero la interfaz y los sistemas locales, sin acertijos. Se incorporaron HUD discreto, objetivos temporales, interacción contextual, conversación del Guardián, Cuaderno de descubrimientos y pausa propios de Rescoldo. Se prepararon banderas y valores intermedios persistentes, restauración de transformaciones y `RegresoDeCeniza` independiente.
+
+La escena existente se conservó, con el radio provisional de 70 m. No se modificaron Bahía, sistemas compartidos, prefabs de origen, modelos, materiales ni cámaras. No se ejecutó el constructor completo. La dependencia heredada del prefab respecto de `AnimacionProtagonista` se deja intacta.
+
+Implementación, archivos, controles, formato de estado y pruebas reales: [Interfaz y arquitectura, 2026-11-18](Mundo2/INTERFAZ_Y_ARQUITECTURA_2026-11-18.md). La validación final se ejecutó en Play Mode, también en un proceso nuevo para comprobar la continuidad. No equivale a una build completa ni al recorrido del mundo diseñado.
+
+**Sigue pendiente:** A0–A6, la Llamada, los actores móviles, la transformación global de la Fragua, las rutas y recuperación específicas de cada acertijo y la transición entre mundos. Las tablas de compatibilidad de §15 se mantienen como diseño/simulación; los casos físicos comprobados en esta etapa se detallan en el informe, sin dar por verificado el Vado o la Escala.
+
+
+### 16.1 Orientación actualizada (2026-11-23)
+
+Por indicación de la usuaria, el objetivo pendiente queda visible durante la exploración. Se añade Q propia de Rescoldo, con estela por suelo transitable y destino según el progreso, y M para abrir un mapa que distingue El Ojo disponible de las zonas lejanas aún inaccesibles. La señal lleva primero al Guardián y después a un punto de observación cercano; no dirige al jugador hacia rutas o acertijos todavía sin implementar.
+
+El reconocimiento de la vista se registra como descubrimiento local. No modifica la historia, las mecánicas A0–A6 ni las medidas del mapa. Implementación y prueba real en [el informe mantenido de interfaz](Mundo2/INTERFAZ_Y_ARQUITECTURA_2026-11-18.md#orientación-y-lectura-del-mapa--2026-11-23).

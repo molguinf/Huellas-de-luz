@@ -1,0 +1,108 @@
+Controlador (leído del prefab): walk 4, run 7, air 0.5, jump 1.4, g 20, fall 1.6, coyote 0.12, maxFall 30, alto 1.8, radio 0.35, pendiente 50, escalon 0.4
+Alcance corriendo, peor caso entre 30 y 60 fps, de centro a centro:
+  desnivel -4.0 m → 6.65 m
+  desnivel -2.0 m → 5.83 m
+  desnivel +0.0 m → 4.67 m
+  desnivel +0.4 m → 4.32 m
+  desnivel +0.8 m → 3.97 m
+  desnivel +0.9 m → 3.73 m
+  desnivel +1.2 m → 3.27 m
+
+Vado de Pómez (todas las piedras; tramo 2 en su peor fase)
+  [OK   ] 32 pasos; el más justo es el 15: hueco 2.70 m, subida +0.90 m, alcance 3.73 m, margen 1.03 m
+  Altura: arranque 130.0 m → última piedra 197.5 m; las columnas suben 54 m y los saltos 13.5 m. Llegada: 10 peldaños hasta el Rellano (200.0 m).
+  [OK   ] la llegada al Rellano se hace con peldaños exactos
+  [OK   ] 28 saltos obligatorios en el Vado (el Campanario de la Bahía tiene 31 en total)
+  [OK   ] las columnas hacen la mayor parte de la subida
+
+Senda de la Brecha (opcional)
+  [OK   ] 3 pasos; el más justo es el 2: hueco 2.37 m, subida +0.84 m, alcance 3.73 m, margen 1.37 m
+
+Subida al Trozo del Escalón (opcional; la primera repisa sube 0,8 m desde el suelo)
+  [OK   ] 6 pasos; el más justo es el 1: hueco 1.87 m, subida +0.87 m, alcance 3.73 m, margen 1.87 m
+  [OK   ] a la primera repisa se sube desde el suelo del Pie con un salto corto
+
+Gran Escala
+  [OK   ] peldaño de 0.25 m: se sube andando (el controlador sube 0.4 m sin saltar)
+  [OK   ] inclinación 30.0° (límite 50°)
+  [OK   ] ancho 4.8 m
+    Tramo_1         s    0.0 →   40.7 m   z  200.0 →  223.5 m   largo  40.7 m
+    Descanso_1      s   40.7 →   45.5 m   z  223.5 →  223.5 m   largo   4.8 m
+    Tramo_2         s   45.5 →   86.2 m   z  223.5 →  247.0 m   largo  40.7 m
+    Descanso_2      s   86.2 →   91.0 m   z  247.0 →  247.0 m   largo   4.8 m
+    Tramo_3         s   91.0 →  131.7 m   z  247.0 →  270.5 m   largo  40.7 m
+    Descanso_3      s  131.7 →  136.5 m   z  270.5 →  270.5 m   largo   4.8 m
+    Tramo_4         s  136.5 →  177.2 m   z  270.5 →  294.0 m   largo  40.7 m
+    Descanso_4      s  177.2 →  182.0 m   z  294.0 →  294.0 m   largo   4.8 m
+    Tramo_5         s  182.0 →  222.7 m   z  294.0 →  317.5 m   largo  40.7 m
+    Descanso_Hueco  s  222.7 →  228.7 m   z  317.5 →  317.5 m   largo   6.0 m
+    Hueco           s  228.7 →  240.0 m   z  317.5 →  320.0 m   largo  11.3 m
+    Borde           s  240.0 →  248.0 m   z  320.0 →  320.0 m   largo   8.0 m
+  Recorre la pared norte de 43.1° a 90°: 244 m por su eje, 470 peldaños.
+  [OK   ] toda la Escala va a 3.4 m de la pared (cara interior a 1.0 m, encajada en una roza)
+  [OK   ] Rellano apoyado en la pared: su centro está a 8.0 m de ella y mide 24.0 × 14.0 m
+
+A6: el hueco del último escalón
+  [OK   ] hueco de 11.3 m: el mejor salto, incluso bajando y con el margen del borde, llega a 7.5 m
+  [OK   ] el Borde está 2.5 m más alto: el salto llega a 1.4 m y el escalón a 0.4 m (1.8 m)
+  [OK   ] caer a la repisa son 4.0 m: no salta la recuperación (16 m) y no hace daño
+  [OK   ] el tramo forjado sube de la repisa al Borde con 26 peldaños (11.3 m, cabe en el hueco)
+
+La caída de Lía
+  [OK   ] el Pie está a 10.6 m en planta del escalón roto (z 245.0 m); los restos a 1.6 m
+  [OK   ] bajo el escalón roto no hay nada hasta el suelo: Lía cae al Pie
+
+Apoyo en la pared (distancia de la cara interior)
+  [OK   ] Celda de Lía: 6.0 m
+  [OK   ] Celdas, nivel 60: 9.0 m
+  [OK   ] Brecha: 2.0 m
+  [OK   ] Fuelles (terraza tallada): 18.0 m
+  [OK   ] Celdas, pie (terraza): 24.0 m
+  [OK   ] Cornisa_Viento: nunca a más de 4.0 m de la pared
+  [OK   ] Senda_Brecha: nunca a más de 4.0 m de la pared
+
+Caminos (ancho de referencia 4,8 m; pendiente cómoda ≤ 20°)
+  [OK   ] Senda_Amparo       384 m, 4.8 m de ancho, pendiente máxima  1.4°, corriendo   55 s
+  [OK   ] Puente_Escoria     254 m, 6.0 m de ancho, pendiente máxima 10.2°, corriendo   36 s
+  [OK   ] Puente_Veta        200 m, 6.0 m de ancho, pendiente máxima  4.3°, corriendo   29 s
+  [OK   ] Cornisa_Viento     225 m, 4.8 m de ancho, pendiente máxima 17.1°, corriendo   32 s
+  [OK   ] Senda_Brecha       364 m, 4.8 m de ancho, pendiente máxima  7.1°, corriendo   52 s
+  [OK   ] Borde_Herida       494 m, 4.8 m de ancho, pendiente máxima  0.2°, corriendo   71 s
+  [OK   ] Tobogan_Cantera    207 m, pendiente máxima 31.0°, a 13 m/s unos  16 s (guiado)
+  [OK   ] Tobogan_Fuelles    401 m, pendiente máxima 29.9°, a 13 m/s unos  31 s (guiado)
+  [GUIADO] Ascenso_Pie        262 m, de 0 a 130 m
+  [GUIADO] Ascenso_Fragua      59 m, de 90 a 130 m
+
+Conexiones
+  [OK   ] Inicio                       alcanza  5 lugares; el siguiente objetivo (A1, en Celdas_Pie) se alcanza
+  [OK   ] Inicio                       el Vado sigue cerrado: no se puede adelantar la historia
+  [OK   ] Inicio                       el Borde sigue cerrado hasta forjar la correa
+  [OK   ] Tras A1                      alcanza 11 lugares; el siguiente objetivo (A2, en Obsidiana) se alcanza
+  [OK   ] Tras A1                      el Vado sigue cerrado: no se puede adelantar la historia
+  [OK   ] Tras A1                      el Borde sigue cerrado hasta forjar la correa
+  [OK   ] Tras A1 y A2                 alcanza 12 lugares; el siguiente objetivo (A3, en Fuelles) se alcanza
+  [OK   ] Tras A1 y A2                 el Vado sigue cerrado: no se puede adelantar la historia
+  [OK   ] Tras A1 y A2                 el Borde sigue cerrado hasta forjar la correa
+  [OK   ] Tras A1 y A3                 alcanza 11 lugares; el siguiente objetivo (A2, en Obsidiana) se alcanza
+  [OK   ] Tras A1 y A3                 el Vado sigue cerrado: no se puede adelantar la historia
+  [OK   ] Tras A1 y A3                 el Borde sigue cerrado hasta forjar la correa
+  [OK   ] Fragua encendida (tras A4)   alcanza 15 lugares; el siguiente objetivo (A5, en Vado) se alcanza
+  [OK   ] Fragua encendida (tras A4)   el Borde sigue cerrado hasta forjar la correa
+  [OK   ] Escalones forjados           alcanza 16 lugares; el siguiente objetivo (A6, en Descanso_Hueco) se alcanza
+  [OK   ] Escalones forjados           el Borde sigue cerrado hasta forjar la correa
+  [OK   ] Tras A6                      alcanza 17 lugares; el siguiente objetivo (Salida, en Borde) se alcanza
+
+Recorridos clave, corriendo (sin acertijos)
+  Obsidiana → Pie: antes ~1230 m a pie (2.9 min); ahora tobogán 207 m + 271 m a pie (~55 s)
+  Fuelles → Pie: tobogán 401 m (~31 s)
+  Pie → Vado: ascenso guiado 262 m (antes, ~1 km de vuelta a pie hasta la Fragua)
+
+El Ojo: ángulos sobre el horizonte (ojos a 1,55 m)
+  Boca de la chimenea  a   247 m, 40.2°
+  Escalón roto         a   495 m, 26.2°
+  Puerta del Alba      a   555 m, 29.8°
+  Borde norte          a   558 m, 30.5°
+  Rellano              a   463 m, 23.2°
+  La cámara de juego (52° de campo vertical, contrapicado máximo ~12°) llega a ~38°.
+
+Resultado: 0 fallos, 0 avisos. Recuerda: esto es una simulación, no una prueba en partida.

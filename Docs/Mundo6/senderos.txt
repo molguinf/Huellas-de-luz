@@ -1,0 +1,35 @@
+Pendientes de los senderos (máximo que la protagonista sube: 50°; cómodo: ≤ 30°)
+Puente         pendiente máx   0,0°   desvío máx respecto a la cota del sendero  0,00 m     en (0,0, 0,0) · desvío en (0,0, 0,0)
+BalconLuz1     pendiente máx   0,0°   desvío máx respecto a la cota del sendero  0,00 m     en (0,0, 0,0) · desvío en (0,0, 0,0)
+BalconLuz2     pendiente máx   0,0°   desvío máx respecto a la cota del sendero  0,00 m     en (0,0, 0,0) · desvío en (0,0, 0,0)
+BalconLuz3     pendiente máx   0,0°   desvío máx respecto a la cota del sendero  0,00 m     en (0,0, 0,0) · desvío en (0,0, 0,0)
+Praderas       pendiente máx  57,4°   desvío máx respecto a la cota del sendero  0,05 m   << REVISAR  en (0,1, 473,0) · desvío en (-0,6, 465,6)
+ColinaOeste    pendiente máx  14,2°   desvío máx respecto a la cota del sendero  0,01 m     en (-31,8, 326,8) · desvío en (-30,9, 326,4)
+ColinaEste     pendiente máx  12,6°   desvío máx respecto a la cota del sendero  0,01 m     en (34,7, 394,9) · desvío en (32,8, 395,2)
+Valle          pendiente máx  49,1°   desvío máx respecto a la cota del sendero  0,05 m   << REVISAR  en (1,6, 495,7) · desvío en (1,8, 500,7)
+Templete       pendiente máx   0,3°   desvío máx respecto a la cota del sendero  0,00 m     en (3,5, 574,6) · desvío en (1,4, 575,8)
+Terraza        pendiente máx  29,9°   desvío máx respecto a la cota del sendero  0,05 m     en (-27,7, 562,7) · desvío en (-3,5, 552,0)
+Orilla         pendiente máx  12,7°   desvío máx respecto a la cota del sendero  0,01 m     en (-7,5, 603,0) · desvío en (-5,9, 602,1)
+PuenteEstrellas pendiente máx   3,2°   desvío máx respecto a la cota del sendero  0,00 m     en (0,0, 650,4) · desvío en (0,0, 0,0)
+Jardin         pendiente máx   1,8°   desvío máx respecto a la cota del sendero  0,00 m     en (0,0, 713,1) · desvío en (0,0, 714,0)
+Anillo         pendiente máx   1,9°   desvío máx respecto a la cota del sendero  0,01 m     en (-2,4, 760,5) · desvío en (-22,4, 739,2)
+Flor1          pendiente máx   0,8°   desvío máx respecto a la cota del sendero  0,00 m     en (-18,3, 729,4) · desvío en (-19,1, 730,0)
+Flor2          pendiente máx   2,1°   desvío máx respecto a la cota del sendero  0,00 m     en (18,3, 729,4) · desvío en (19,1, 730,0)
+Flor3          pendiente máx   0,4°   desvío máx respecto a la cota del sendero  0,00 m     en (0,0, 758,2) · desvío en (0,0, 759,6)
+Lago           pendiente máx   3,6°   desvío máx respecto a la cota del sendero  0,01 m     en (-24,9, 737,8) · desvío en (-24,3, 739,1)
+Istmo          pendiente máx   3,7°   desvío máx respecto a la cota del sendero  0,00 m     en (0,0, 804,9) · desvío en (0,0, 811,2)
+
+Llegada        y = 41,85
+Luz1           y = -90,00
+Luz2           y = -90,00
+Luz3           y = -90,00
+Portal         y = 41,81
+Templete       y = 33,91
+MiradorOeste   y = 46,00
+OrillaOeste    y = 33,87
+Flor1          y = 36,41
+Flor2          y = 36,69
+Flor3          y = 36,78
+ArcoGlicinas   y = 36,73
+Reencuentro    y = 38,51
+AparicionPerrita y = 39,14

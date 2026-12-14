@@ -1,0 +1,38 @@
+OK llegada real mantiene control e interaccion bloqueados
+OK no hay HUD ni selector de objetivos del mundo anterior instanciados
+OK E oculta fuera del rango de interaccion
+OK objetivo inicial temporal visible
+OK render de UI viva: 01_exploracion_720 a 1280x720; Canvas Overlay restaurado
+OK objetivo oculto durante exploracion tras el plazo
+OK se llega caminando al Guardian y aparece E contextual
+OK no se interactua a traves de una pared
+OK render de UI viva: 02_interaccion_720 a 1280x720; Canvas Overlay restaurado
+OK E abre dialogo y bloquea movimiento e indicacion
+OK subtitulos sin desbordamiento a 1280x720
+OK render de UI viva: 03_dialogo_720 a 1280x720; Canvas Overlay restaurado
+OK dialogo terminado registra el encuentro una vez
+OK dialogo largo paginado sin recortar la intervencion
+OK subtitulos sin desbordamiento a 1280x720
+OK render de UI viva: 03b_texto_largo_720 a 1280x720; Canvas Overlay restaurado
+OK Tab abre diario y pausa controles y mundo
+OK el diario muestra el descubrimiento real de Rescoldo
+OK render de UI viva: 04_cuaderno_720 a 1280x720; Canvas Overlay restaurado
+OK paginas sin descubrir no muestran contenido ajeno
+OK render de UI viva: 05_cuaderno_1080 a 1920x1080; Canvas Overlay restaurado
+OK cerrar diario recupera el control
+OK Esc abre la pausa propia
+OK Esc reanuda sin dejar el tiempo detenido
+OK guardado aislado de bandera y estado intermedio
+OK evento desplaza una pieza fisica una sola vez
+OK carga repetida conserva estados intermedios y banderas
+OK cargar restaura geometria sin repetir el evento
+OK activar de nuevo es idempotente
+OK archivo dañado recupera copia valida
+OK caida mayor de 16 m vuelve a la huella cercana sin reiniciar al Ojo
+OK render de UI viva: 06_retorno_1080 a 1920x1080; Canvas Overlay restaurado
+OK la caida conserva descubrimientos
+OK bajar 4 m no activa un rescate: compatible con la repisa futura de A6
+OK huella registrada sobre soporte fisico de prueba
+OK huella relativa devuelve a la posicion actual de un soporte desplazado
+OK revision de textos de interfaz sin contenido del mundo anterior
+RESULTADO: todo correcto

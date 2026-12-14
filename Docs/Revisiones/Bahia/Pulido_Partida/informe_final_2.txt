@@ -1,0 +1,272 @@
+[    3,1s] escena lista en (0.00, 1.35, 1.00); hud True, interactor True, regreso True
+[    3,2s]     rápido: 60,0 m/s en (0.00, 1.35, 1.00), desde (0.00, 0.00, 0.00), dt 16,7 ms, fotograma 85, suelo True, guiada False, vel cc (0.00, 0.00, 0.00), mover (0.00, 0.00), regresos 0
+[    3,6s] --- Orilla
+[    3,6s] ok: se despierta sobre la playa
+[    5,3s] Al Guardián: recorrido en (-4.82, 1.97, 11.07), saltos por atasco 0, regresos 0
+[    8,1s] ok: habla con el Guardián
+[   12,5s] ok: la Llamada traza una estela de 30 m
+[   20,2s] A la Piedra: recorrido en (-14.50, 3.76, 57.49), saltos por atasco 0, regresos 0
+[   20,2s] ok: la Piedra de la Orilla despierta
+[   58,6s] Paso de los Caminantes: recorrido en (76.23, 60.00, 279.72), saltos por atasco 0, regresos 0
+[   59,6s] A Tadeo: recorrido en (73.01, 57.44, 277.44), saltos por atasco 0, regresos 0
+[   61,1s] ok: habla con Tadeo
+[   61,1s] --- Marisma
+[   62,9s] Al rellano: recorrido en (78.73, 60.25, 282.04), saltos por atasco 0, regresos 0
+[   62,9s] ok: hay 23 piedras firmes y 61 falsas
+[   64,0s] Primera firme: 1 saltos, reintentos 0
+[   65,7s]     rápido: 548,7 m/s en (83.98, 60.25, 286.28), desde (86.93, 52.01, 294.92), dt 16,6 ms, fotograma 3779, suelo True, guiada False, vel cc (0.00, 0.00, 0.00), mover (0.00, 0.00), regresos 1
+[   69,7s] ok: la piedra falsa cede y la niebla devuelve a salvo
+[   69,7s] tras caer está en (83.98, 60.05, 286.28)
+[   93,5s] Piedras firmes: 23 saltos, reintentos 0
+[   94,6s] Salida: 1 saltos, reintentos 0
+[   94,6s] Al rellano de salida: recorrido en (156.13, 60.25, 315.06), saltos por atasco 0, regresos 1
+[   94,6s] ok: cruza la marisma
+[   94,6s] --- Villa
+[  116,2s]     resbala False, suelo True, entrada True, mover (0.89, -0.46), vel (0.00, 0.00, 0.00), regresos 1
+[  116,2s]   atasco en (291.22, 87.57, 290.45) hacia (296.00, 88.00, 288.00): nada
+[  116,9s] Subida a la Villa: recorrido en (294.14, 87.86, 288.95), saltos por atasco 1, regresos 1
+[  116,9s] ok: pasa el Gran Arco
+[  119,3s] A Eloy: recorrido en (309.01, 88.05, 281.13), saltos por atasco 0, regresos 1
+[  121,3s] ok: habla con Eloy
+[  126,4s] Al carillón: recorrido en (281.27, 88.00, 260.90), saltos por atasco 0, regresos 1
+[  129,7s] ok: escucha el carillón
+[  134,8s]     resbala False, suelo True, entrada True, mover (0.19, 0.98), vel (0.00, 0.00, 0.00), regresos 1
+[  134,8s]   atasco en (285.71, 87.66, 286.33) hacia (288.00, 88.00, 298.40): nada
+[  136,7s] A la mesa: recorrido en (287.89, 87.21, 297.84), saltos por atasco 1, regresos 1
+[  138,5s] ok: encuentra la mesa puesta y la página
+[  138,5s] --- Jardines
+[  149,9s] Hacia la ronda: recorrido en (342.49, 87.85, 241.57), saltos por atasco 0, regresos 1
+[  163,1s] Ronda sur: recorrido en (422.46, 88.05, 250.56), saltos por atasco 0, regresos 1
+[  185,8s] Subida a los Jardines: recorrido en (509.86, 106.05, 342.33), saltos por atasco 0, regresos 1
+[  204,4s] Paseo de los Jardines: recorrido en (633.90, 118.05, 340.49), saltos por atasco 0, regresos 1
+[  204,4s] A Alba: recorrido en (633.90, 118.05, 340.49), saltos por atasco 0, regresos 1
+[  205,3s] ok: habla con Alba
+[  210,1s] Con Alba 1: recorrido en (601.52, 109.84, 341.93), saltos por atasco 0, regresos 1
+[  220,1s] Con Alba 2: recorrido en (531.55, 106.08, 343.96), saltos por atasco 0, regresos 1
+[  223,5s] Al árbol: recorrido en (509.49, 106.00, 352.42), saltos por atasco 0, regresos 1
+[  256,3s] ok: camina con Alba hasta el árbol
+[  256,4s] Junto a Alba: recorrido en (509.02, 106.00, 352.65), saltos por atasco 0, regresos 1
+[  257,8s] ok: Alba cuenta lo de Rocío
+[  269,9s] ok: el agua directa al árbol no resuelve nada
+[  269,9s] ok: con un hilo de agua el árbol sigue seco
+[  284,8s] Al partidor: recorrido en (612.05, 112.64, 348.86), saltos por atasco 0, regresos 1
+[  293,4s] ok: el agua se pierde por el desagüe del segundo partidor
+[  301,3s] Al partidor: recorrido en (564.99, 106.04, 321.59), saltos por atasco 0, regresos 1
+[  311,7s] ok: el agua directa al acueducto olvida el árbol
+[  311,7s] ok: el acertijo sigue sin resolver
+[  321,2s] Al cuarto partidor: recorrido en (498.90, 106.05, 327.85), saltos por atasco 0, regresos 1
+[  321,2s] Al partidor: recorrido en (498.78, 106.05, 327.85), saltos por atasco 0, regresos 1
+[  327,5s] Al partidor: recorrido en (530.06, 106.01, 319.22), saltos por atasco 0, regresos 1
+[  338,0s] ok: el agua llega por el camino largo
+[  342,7s] ok: el árbol de Rocío termina de brotar
+[  348,9s] Junto a Alba: recorrido en (511.25, 106.00, 352.11), saltos por atasco 0, regresos 1
+[  350,3s] ok: Alba da la flor
+[  350,3s] --- Campanario
+[  374,3s] Vuelta a la ronda: recorrido en (424.23, 88.13, 254.11), saltos por atasco 0, regresos 1
+[  378,5s] Escala de Noa: recorrido en (440.93, 96.05, 239.99), saltos por atasco 0, regresos 1
+[  380,1s] A Noa: recorrido en (449.39, 96.05, 232.83), saltos por atasco 0, regresos 1
+[  382,1s] ok: habla con Noa
+[  384,7s] Hacia el peñasco uno: recorrido en (461.70, 96.05, 244.40), saltos por atasco 0, regresos 1
+[  386,1s]     rápido: 502,5 m/s en (457.86, 96.25, 240.49), desde (464.15, 66.48, 246.06), dt 16,7 ms, fotograma 22681, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.74, 0.68), regresos 2
+[  394,5s] Peñascos de la campana 1: 6 saltos, reintentos 2
+[  396,5s] Campana 1: 1 saltos, reintentos 1
+[  404,6s] Vuelta de la campana 1: 6 saltos, reintentos 1
+[  405,7s] De vuelta en la isla: 1 saltos, reintentos 0
+[  409,2s] Hacia el peñasco dos: recorrido en (457.39, 96.05, 225.02), saltos por atasco 0, regresos 2
+[  415,6s] Peñascos de la campana 2: 7 saltos, reintentos 0
+[  417,5s] Campana 2: 1 saltos, reintentos 1
+[  418,9s] Al borde 2: recorrido en (480.29, 102.91, 199.30), saltos por atasco 0, regresos 2
+[  420,3s]     rápido: 133,4 m/s en (479.25, 103.25, 199.14), desde (481.44, 73.02, 199.48), dt 16,6 ms, fotograma 24710, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.00, 0.00), regresos 3
+[  427,5s] Peñascos de la campana 3: 8 saltos, reintentos 0
+[  429,5s] Campana 3: 1 saltos, reintentos 1
+[  431,3s] Al borde 3: recorrido en (520.13, 110.96, 208.82), saltos por atasco 0, regresos 3
+[  432,7s]     rápido: 313,5 m/s en (518.39, 111.25, 207.11), desde (521.59, 81.58, 211.24), dt 16,7 ms, fotograma 25421, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.63, 0.78), regresos 4
+[  444,6s] Peñascos de la campana 4: 10 saltos, reintentos 2
+[  446,6s] Campana 4: 1 saltos, reintentos 1
+[  447,4s] A la página: recorrido en (546.64, 121.05, 241.62), saltos por atasco 0, regresos 4
+[  448,3s] ok: suelta las cuatro campanas y encuentra la página
+[  460,5s] Vuelta de la campana 4: 10 saltos, reintentos 1
+[  462,7s] De nuevo en la campana 3: 1 saltos, reintentos 1
+[  472,6s] Vuelta de la campana 3: 8 saltos, reintentos 1
+[  474,8s] De nuevo en la campana 2: 1 saltos, reintentos 1
+[  483,6s] Vuelta de la campana 2: 7 saltos, reintentos 1
+[  484,7s] De vuelta en la isla: 1 saltos, reintentos 0
+[  484,7s] ok: objetivo con las cuerdas de vuelta: «Campanario: toca la canción entera con las cuerdas de Noa (1/2)»
+[  487,3s] Al puesto de Noa: recorrido en (449.97, 96.05, 241.79), saltos por atasco 0, regresos 4
+[  487,3s] ok: las cuatro cuerdas han vuelto
+[  488,4s] A la cuerda: recorrido en (454.20, 96.05, 246.11), saltos por atasco 0, regresos 4
+[  489,5s] A la cuerda: recorrido en (453.29, 96.05, 246.00), saltos por atasco 0, regresos 4
+[  490,3s] ok: una melodía equivocada no resuelve
+[  490,9s] A la cuerda: recorrido en (449.97, 96.05, 245.21), saltos por atasco 0, regresos 4
+[  491,9s] A la cuerda: recorrido en (450.73, 96.05, 245.39), saltos por atasco 0, regresos 4
+[  493,0s] A la cuerda: recorrido en (452.52, 96.05, 245.81), saltos por atasco 0, regresos 4
+[  494,0s] A la cuerda: recorrido en (454.14, 96.05, 246.19), saltos por atasco 0, regresos 4
+[  495,6s] A la cuerda: recorrido en (449.97, 96.05, 245.21), saltos por atasco 0, regresos 4
+[  496,7s] A la cuerda: recorrido en (450.73, 96.05, 245.39), saltos por atasco 0, regresos 4
+[  499,5s] ok: la canción completa devuelve el viento
+[  501,0s]     resbala False, suelo True, entrada True, mover (-0.02, -1.00), vel (-0.18, 0.00, 0.00), regresos 4
+[  501,0s]   atasco en (450.87, 96.05, 244.04) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  502,2s]     resbala False, suelo True, entrada True, mover (-0.01, -1.00), vel (-0.08, 0.00, 0.00), regresos 4
+[  502,2s]   atasco en (450.71, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  503,5s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (-0.03, 0.00, 0.00), regresos 4
+[  503,5s]   atasco en (450.65, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  504,6s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (-0.01, 0.00, 0.00), regresos 4
+[  504,7s]   atasco en (450.62, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  505,9s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (-0.01, 0.00, 0.00), regresos 4
+[  505,9s]   atasco en (450.61, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  507,1s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (0.00, 0.00, 0.00), regresos 4
+[  507,1s]   atasco en (450.60, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  508,3s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (0.00, 0.00, 0.00), regresos 4
+[  508,3s]   atasco en (450.60, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  509,5s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (0.00, 0.00, 0.00), regresos 4
+[  509,5s]   atasco en (450.60, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  511,3s] A Noa: recorrido en (450.60, 96.05, 233.37), saltos por atasco 8, regresos 4
+[  513,0s] ok: Noa se despide
+[  532,0s] ok: Noa ha subido
+[  532,1s] --- Reloj
+[  532,1s] ok: tras ayudar a las dos, el objetivo lleva a Eloy: «Vuelve con Eloy, a los pies del reloj»
+[  536,3s] Bajada de la escala de Noa: recorrido en (428.57, 89.39, 251.56), saltos por atasco 0, regresos 4
+[  549,9s] Ronda sur hacia la plaza: recorrido en (345.89, 88.04, 239.00), saltos por atasco 0, regresos 4
+[  557,5s] A Eloy: recorrido en (311.39, 88.03, 279.24), saltos por atasco 0, regresos 4
+[  559,4s] ok: Eloy cede la llave
+[  561,1s] A la cerradura: recorrido en (319.59, 88.00, 286.79), saltos por atasco 0, regresos 4
+[  562,4s] ok: el reloj vuelve a andar
+[  562,4s] ok: la marea está en marcha
+[  562,4s] --- Guardado
+[  562,4s] ok: el guardado automático tiene el progreso (38 de 38 banderas)
+[  562,4s] ok: el guardado tiene checkpoint: «villa»
+[  562,4s] ok: se carga la partida guardada
+[  566,2s] ok: tras cargar siguen las banderas (38)
+[  566,2s] ok: tras cargar la marea sigue en marcha
+[  566,2s] ok: tras cargar aparece en su checkpoint «villa» (está en (294.36, 88.00, 285.58))
+[  566,2s] ok: tras cargar el objetivo es el mismo: «Baja al puerto por la Puerta del Viento, al sur de la plaza»
+[  566,2s] ok: tras dar cuerda al reloj se retoma en la Piedra de la Villa
+[  566,2s] ok: la Llamada indica el camino a la Puerta del Viento (5 puntos)
+[  572,6s]     resbala True, suelo True, entrada True, mover (-0.29, -0.96), vel (0.70, 0.00, 1.54), regresos 0
+[  572,6s]   atasco en (307.12, 88.05, 265.62) hacia (306.00, 88.00, 262.00): Zona_Villa a 0,6 m, normal (0.34, 0.00, 0.94)
+[  574,9s]     resbala False, suelo True, entrada True, mover (0.81, -0.59), vel (3.12, 0.00, -2.58), regresos 0
+[  574,9s]   atasco en (307.79, 88.15, 260.37) hacia (336.00, 88.00, 240.00): Zona_Villa a 0,5 m, normal (-0.59, 0.40, 0.70)
+[  580,1s]     resbala False, suelo True, entrada True, mover (0.81, -0.59), vel (0.00, 0.00, 0.00), regresos 0
+[  580,1s]   atasco en (329.29, 87.64, 244.86) hacia (336.00, 88.00, 240.00): nada
+[  581,9s]     resbala False, suelo True, entrada True, mover (0.81, -0.59), vel (0.00, 0.00, 0.00), regresos 0
+[  581,9s]   atasco en (331.52, 87.17, 243.25) hacia (336.00, 88.00, 240.00): nada
+[  582,8s] Siguiendo la Llamada a la Puerta: recorrido en (334.13, 87.53, 241.15), saltos por atasco 4, regresos 0
+[  582,8s] --- Puerto
+[  582,8s] ok: con el reloj en marcha, el objetivo lleva a la Puerta del Viento: «Baja al puerto por la Puerta del Viento, al sur de la plaza»
+[  583,2s] A la Puerta del Viento: recorrido en (336.51, 88.04, 241.44), saltos por atasco 0, regresos 0
+[  584,2s] ok: al cruzar la Puerta del Viento el descenso empieza solo (en (334.94, 87.26, 239.37))
+[  584,2s]     rápido: 32,7 m/s en (334.94, 87.26, 239.37), desde (335.31, 87.67, 239.77), dt 16,7 ms, fotograma 34254, suelo True, guiada True, vel cc (-3.00, -2.53, -2.65), mover (0.00, 0.00), regresos 0
+[  596,3s]     rápido: 15,1 m/s en (349.28, 32.23, 209.44), desde (349.04, 32.38, 209.47), dt 16,5 ms, fotograma 34973, suelo True, guiada True, vel cc (-3.00, -2.53, -2.65), mover (0.00, 0.00), regresos 0
+[  602,8s] ok: el descenso lleva al puerto en 17,7 s y devuelve el control
+[  602,8s] ok: llega al puerto
+[  607,6s]     resbala False, suelo True, entrada True, mover (-1.00, 0.08), vel (5.22, -2.54, 0.00), regresos 0
+[  607,6s]   atasco en (375.16, 4.21, 201.25) hacia (372.00, 4.50, 201.50): Loseta_023 a 1,8 m, normal (0.53, 0.46, -0.71)
+[  608,8s]     resbala False, suelo True, entrada True, mover (-1.00, 0.06), vel (9.15, -0.86, 0.02), regresos 0
+[  608,8s]   atasco en (376.09, 4.09, 201.26) hacia (372.00, 4.50, 201.50): Loseta_023 a 1,9 m, normal (0.34, 0.88, -0.34)
+[  610,0s]     resbala False, suelo True, entrada True, mover (-1.00, 0.02), vel (-7.00, -0.05, 0.17), regresos 0
+[  610,0s]   atasco en (375.56, 4.09, 201.41) hacia (372.00, 4.50, 201.50): Loseta_023 a 1,3 m, normal (0.34, 0.88, -0.34)
+[  610,4s] Al mural: recorrido en (373.13, 5.44, 201.46), saltos por atasco 3, regresos 0
+[  610,6s]     rápido: 15,8 m/s en (374.21, 4.54, 201.26), desde (373.95, 4.60, 201.26), dt 16,5 ms, fotograma 35800, suelo True, guiada False, vel cc (15.76, -3.59, -0.10), mover (0.00, 0.00), regresos 0
+[  615,8s] Al eco de los estibadores: recorrido en (406.45, 4.05, 201.03), saltos por atasco 0, regresos 0
+[  617,0s] ok: lee el mural y escucha el eco
+[  767,1s] ok: Bajamar: la marea llega a la hora 0, nivel -20,0
+[  778,5s] Muelle hundido: recorrido en (398.00, -15.17, 126.39), saltos por atasco 0, regresos 0
+[  779,7s] ok: encuentra la carta en el muelle hundido
+[  793,3s] Vuelta del muelle: recorrido en (411.63, 4.05, 198.33), saltos por atasco 0, regresos 0
+[  971,1s] ok: Marea alta: la marea llega a la hora 2, nivel 0,8
+[  971,6s] Al borde del muelle: recorrido en (414.13, 4.05, 199.82), saltos por atasco 0, regresos 0
+[  974,8s] A la barca: 3 saltos, reintentos 0
+[  975,2s] ok: amarra la barca a la argolla
+[  979,7s] Vuelta al muelle: 3 saltos, reintentos 2
+[ 1073,2s] ok: Marea baja: la marea llega a la hora 0, nivel -20,0
+[ 1074,2s] ok: al bajar la marea, la cadena levanta la reja
+[ 1074,2s] --- Galerías
+[ 1076,4s] Rodeando la dársena: recorrido en (407.77, 4.08, 210.84), saltos por atasco 0, regresos 0
+[ 1116,0s] Bajamar: recorrido en (630.47, -13.95, 249.86), saltos por atasco 0, regresos 0
+[ 1128,1s] Entrada a las Galerías: recorrido en (688.38, -40.95, 263.33), saltos por atasco 0, regresos 0
+[ 1128,1s] ok: baja a las Galerías
+[ 1129,1s] Al nicho: recorrido en (693.47, -40.95, 258.07), saltos por atasco 0, regresos 0
+[ 1129,6s] ok: toma el ascua de Ilen
+[ 1130,9s] Al primer relieve: recorrido en (692.28, -40.95, 266.44), saltos por atasco 0, regresos 0
+[ 1137,7s] Hacia la primera corriente: recorrido en (701.91, -52.53, 228.09), saltos por atasco 0, regresos 0
+[ 1144,9s] Sin mirar el aire: recorrido en (701.99, -55.74, 207.18), saltos por atasco 0, regresos 0
+[ 1147,4s] ok: la corriente apaga el ascua a quien no lee el aire
+[ 1155,5s] Vuelta por la galería: recorrido en (690.97, -40.95, 260.07), saltos por atasco 0, regresos 0
+[ 1156,4s] Vuelta al nicho: recorrido en (693.57, -40.95, 258.08), saltos por atasco 0, regresos 0
+[ 1156,8s] ok: el ascua sigue viva en su nicho
+[ 1158,1s] Vuelta a la corriente: recorrido en (696.64, -42.64, 250.03), saltos por atasco 0, regresos 0
+[ 1173,7s] Primer tramo: recorrido en (704.57, -54.99, 215.11), saltos por atasco 0, regresos 0
+[ 1173,7s] ok: cruza el primer tramo en calma
+[ 1183,8s] Sala bajo la bahía: recorrido en (702.96, -55.95, 185.08), saltos por atasco 0, regresos 0
+[ 1189,5s] Ramal de Bruma: recorrido en (666.55, -55.95, 196.33), saltos por atasco 0, regresos 0
+[ 1192,1s] ok: Bruma decide seguir la luz
+[ 1197,5s] Vuelta del ramal: recorrido en (700.99, -55.95, 183.76), saltos por atasco 0, regresos 0
+[ 1198,0s] Al segundo relieve: recorrido en (704.52, -55.95, 183.22), saltos por atasco 0, regresos 0
+[ 1213,0s] Segundo tramo: recorrido en (705.77, -55.95, 152.06), saltos por atasco 0, regresos 0
+[ 1224,0s] Tras el segundo tramo: recorrido en (704.94, -55.95, 120.09), saltos por atasco 0, regresos 0
+[ 1224,5s] Al tercer relieve: recorrido en (707.48, -55.95, 118.44), saltos por atasco 0, regresos 0
+[ 1225,5s] ok: lee la verdad sobre Ilen
+[ 1228,8s] Tercer tramo: recorrido en (709.41, -55.95, 102.18), saltos por atasco 0, regresos 0
+[ 1242,8s] A la grieta: recorrido en (711.62, -51.95, 65.08), saltos por atasco 0, regresos 0
+[ 1242,8s] ok: llega con el ascua encendida
+[ 1243,2s] ok: el ascua enciende la grieta
+[ 1254,2s] ok: la columna de luz sube al Cabo; está en (712.00, 112.05, 44.00)
+[ 1255,2s] ok: llega al Cabo del Faro
+[ 1255,2s] --- Faro
+[ 1263,8s] Por el Cabo: recorrido en (755.35, 112.05, 3.38), saltos por atasco 0, regresos 1
+[ 1273,0s] Escalera al arranque de la rampa: recorrido en (741.19, 141.70, -28.05), saltos por atasco 0, regresos 1
+[ 1328,8s] Rampa en espiral: recorrido en (714.13, 244.26, -73.78), saltos por atasco 0, regresos 1
+[ 1328,8s] ok: sube la rampa; altura 244
+[ 1329,2s] Tramo final (716.78, 245.72, -76.58): recorrido en (715.97, 245.21, -75.72), saltos por atasco 0, regresos 1
+[ 1329,8s] Tramo final (719.00, 247.17, -79.69): recorrido en (718.31, 246.79, -78.78), saltos por atasco 0, regresos 1
+[ 1330,3s] Tramo final (721.98, 248.61, -82.50): recorrido en (721.17, 248.28, -81.69), saltos por atasco 0, regresos 1
+[ 1331,0s] Tramo final (725.67, 250.06, -84.85): recorrido en (724.78, 249.76, -84.23), saltos por atasco 0, regresos 1
+[ 1331,6s] Tramo final (730.00, 251.50, -86.60): recorrido en (729.00, 251.23, -86.15), saltos por atasco 0, regresos 1
+[ 1332,2s] Tramo final (734.34, 252.94, -86.44): recorrido en (733.18, 252.62, -86.40), saltos por atasco 0, regresos 1
+[ 1332,8s] Tramo final (738.10, 254.39, -84.49): recorrido en (737.08, 254.05, -84.91), saltos por atasco 0, regresos 1
+[ 1333,4s] Tramo final (741.56, 255.83, -82.05): recorrido en (740.61, 255.48, -82.66), saltos por atasco 0, regresos 1
+[ 1335,1s]     resbala False, suelo True, entrada True, mover (0.63, 0.77), vel (-0.06, 0.00, 0.05), regresos 1
+[ 1335,1s]   atasco en (743.54, 256.74, -80.52) hacia (744.65, 257.28, -79.17): Zona_Cabo a 1,4 m, normal (-0.24, 0.93, -0.26)
+[ 1336,3s]     resbala False, suelo True, entrada True, mover (0.63, 0.78), vel (0.00, 0.00, -0.01), regresos 1
+[ 1336,3s]   atasco en (743.53, 256.73, -80.55) hacia (744.65, 257.28, -79.17): Zona_Cabo a 1,4 m, normal (-0.24, 0.93, -0.26)
+[ 1336,8s] Tramo final (744.65, 257.28, -79.17): recorrido en (743.91, 258.05, -80.08), saltos por atasco 2, regresos 1
+[ 1337,1s] Tramo final (746.04, 258.00, -77.57): recorrido en (745.30, 258.05, -78.44), saltos por atasco 0, regresos 1
+[ 1337,7s] Tramo final (742.94, 258.00, -75.04): recorrido en (743.79, 258.05, -75.72), saltos por atasco 0, regresos 1
+[ 1338,4s] Tramo final (739.06, 258.00, -71.89): recorrido en (739.96, 258.05, -72.62), saltos por atasco 0, regresos 1
+[ 1338,4s] ok: llega a la terraza; altura 258
+[ 1345,6s] Al brasero (rodeo): recorrido en (701.41, 258.05, -60.51), saltos por atasco 0, regresos 1
+[ 1346,8s] Al brasero: recorrido en (704.91, 258.05, -52.76), saltos por atasco 0, regresos 1
+[ 1347,9s] Al brasero (rodeo): recorrido en (704.97, 258.05, -48.01), saltos por atasco 0, regresos 1
+[ 1348,8s] Al brasero: recorrido en (709.73, 258.05, -44.75), saltos por atasco 0, regresos 1
+[ 1349,9s] Al brasero (rodeo): recorrido en (712.26, 258.05, -40.76), saltos por atasco 0, regresos 1
+[ 1350,8s] Al brasero: recorrido en (717.96, 258.05, -40.37), saltos por atasco 0, regresos 1
+[ 1354,6s] ok: el rito falla con los espejos sin orientar
+[ 1356,4s] Al espejo (rodeo): recorrido en (707.93, 258.05, -43.15), saltos por atasco 0, regresos 1
+[ 1357,4s] Al espejo: recorrido en (704.54, 258.05, -49.31), saltos por atasco 0, regresos 1
+[ 1362,8s] ok: espejo de quien espera apunta a su hogar
+[ 1363,3s] Al espejo (rodeo): recorrido en (705.03, 258.05, -47.00), saltos por atasco 0, regresos 1
+[ 1364,5s] Al espejo: recorrido en (708.49, 258.05, -43.03), saltos por atasco 0, regresos 1
+[ 1368,8s] ok: espejo de quien vuelve apunta a su hogar
+[ 1369,4s] Al espejo (rodeo): recorrido en (711.87, 258.05, -40.24), saltos por atasco 0, regresos 1
+[ 1371,4s] Al espejo: recorrido en (717.79, 258.05, -38.11), saltos por atasco 0, regresos 1
+[ 1375,7s] ok: espejo de quien parte apunta a su hogar
+[ 1376,0s] Al brasero: recorrido en (718.75, 258.05, -39.09), saltos por atasco 0, regresos 1
+[ 1377,4s] Al brasero (rodeo): recorrido en (715.58, 258.05, -39.66), saltos por atasco 0, regresos 1
+[ 1378,1s] Al brasero: recorrido en (712.04, 258.05, -42.79), saltos por atasco 0, regresos 1
+[ 1380,0s] Al brasero (rodeo): recorrido en (706.41, 258.05, -42.92), saltos por atasco 0, regresos 1
+[ 1381,0s] Al brasero: recorrido en (705.68, 258.05, -49.87), saltos por atasco 0, regresos 1
+[ 3445,5s] FALLO: La prueba superó el tiempo máximo
+[ 3446,3s] Rendimiento: media 58,3 FPS, 1 % peor 46,2 FPS, resolución 640x480
+[ 3446,3s]   inicio: 6,0 FPS
+[ 3446,3s]   Orilla: 59,0 FPS
+[ 3446,5s]   Marisma: 59,1 FPS
+[ 3446,5s]   Villa: 59,2 FPS
+[ 3446,5s]   Jardines: 58,9 FPS
+[ 3446,6s]   Campanario: 58,8 FPS
+[ 3446,6s]   Reloj: 58,7 FPS
+[ 3446,6s]   Guardado: 56,3 FPS
+[ 3446,6s]   Puerto: 58,9 FPS
+[ 3446,6s]   Galerías: 59,5 FPS
+[ 3446,6s]   Faro: 58,9 FPS
+[ 3446,6s] RESULTADO: 1 fallos
+[ 3446,6s]  - La prueba superó el tiempo máximo

@@ -19,10 +19,13 @@ namespace HuellasDeLuz.Bahia
 
         public override string Prompt => "Amarrar la barca a la argolla";
 
-        public override bool CanInteract => base.CanInteract && !GameState.Has(BahiaIds.BarcaAmarrada) && barca.JugadorEncima;
+        public override bool CanInteract => base.CanInteract && !GameState.Has(BahiaIds.BarcaAmarrada) && barca.JugadorEncima
+            && MareaDeNubes.Instancia is MareaDeNubes marea && marea.HoraActual == 2 && marea.Nivel > 0f;
 
         void Start()
         {
+            // Desde cualquier punto de la cubierta, no solo desde la proa.
+            interactionRadius = Mathf.Max(interactionRadius, 11f);
             bool amarrada = GameState.Has(BahiaIds.BarcaAmarrada);
             cadena.SetActive(amarrada);
             if (GameState.Has(BahiaIds.RejaAbierta))
@@ -32,6 +35,7 @@ namespace HuellasDeLuz.Bahia
         public override void Interact(PlayerInteractor interactor)
         {
             AudioDirector.Sfx("muros", 0.6f);
+            Checkpoints.Checkpoint.Find("puerto")?.Activate();
             GameState.Set(BahiaIds.BarcaAmarrada);
             cadena.SetActive(true);
             interactor.Hud.ShowToast("La cadena corre por el muro y se pierde bajo las nubes, hacia el este.", 4.5f);
@@ -50,7 +54,7 @@ namespace HuellasDeLuz.Bahia
                 {
                     AudioDirector.Sfx("muros", 1f);
                     GameState.Set(BahiaIds.RejaAbierta);
-                    hud.ShowBanner("La cadena se tensa. Muy lejos, algo de hierro se levanta", 4.5f);
+                    hud.ShowBanner("La cadena se tensa. Sigue las losas del puerto hasta las Galerías", 4.5f);
                 }
             }
         }

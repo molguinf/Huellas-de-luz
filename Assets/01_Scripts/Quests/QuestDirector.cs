@@ -27,6 +27,8 @@ namespace HuellasDeLuz.Quests
         void Update()
         {
             GameState.AddPlayTime(Time.unscaledDeltaTime);
+            if (HuellasDeLuz.Bahia.AccesoGalerias.Instancia != null)
+                RefreshObjective();
         }
 
         void OnFlag(string flag)

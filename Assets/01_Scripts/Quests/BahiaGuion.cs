@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HuellasDeLuz.Save;
+using HuellasDeLuz.Bahia;
 
 namespace HuellasDeLuz.Quests
 {
@@ -18,6 +19,8 @@ namespace HuellasDeLuz.Quests
         public const string CartaIlen = "carta.ilen", CartaEntregada = "carta.entregada", BrumaHallada = "bruma.hallada", BrumaLuz = "bruma.luz", MusgoSentada = "musgo.sentada";
         public const string Pagina1 = "pagina.1", Pagina2 = "pagina.2", Pagina3 = "pagina.3", Pagina4 = "pagina.4", Pagina5 = "pagina.5", Pagina6 = "pagina.6", Paginas = "paginas.todas";
         public const string Barcas = "vestigio.barcas", Mesa = "vestigio.mesa", Azotea = "vestigio.capilla";
+        /// <summary>Pulido 2026-11-27: llegar al puerto tras poner en marcha el reloj (por la Puerta del Viento o andando).</summary>
+        public const string PuertoLlegada = "puerto.llegada";
     }
 
     /// <summary>
@@ -42,22 +45,44 @@ namespace HuellasDeLuz.Quests
             if (GameState.Has(Ids.Completo)) return "";
             if (GameState.Has(BahiaIds.GuardianFinal)) return "Sube por la Escalera de luz";
             if (GameState.Has(Ids.FaroEncendido)) return "Habla con quienes han venido a despedirse";
-            if (GameState.Has(Ids.RitoTres)) return "Falta una luz, y es tuya";
+            if (GameState.Has(Ids.RitoTres))
+                return IndicacionesFaro.Instancia != null && IndicacionesFaro.Instancia.Alineada
+                    ? "Enciende la lente en el pedestal iluminado de la terraza"
+                    : "Apunta el espejo de la Huella a la constelación del este";
             if (GameState.Has(BahiaIds.CaboLlegada)) return "Sube al faro y enciende lo que Ilen encendía cada noche";
-            if (GameState.Has(BahiaIds.GrietaEncendida)) return "Sal al Cabo del Faro";
-            if (GameState.Has(BahiaIds.AscuaTomada)) return "Lleva el ascua hasta el final de las Galerías, sin que se apague";
-            if (GameState.Has(BahiaIds.RejaAbierta)) return "Entra en las Galerías del Eco";
-            if (GameState.Has(BahiaIds.BarcaAmarrada)) return "La cadena del puerto espera a que pase el tiempo";
-            if (GameState.Has(BahiaIds.RelojMarcha)) return "Averigua qué deja al descubierto la marea";
-            if (GameState.Has(BahiaIds.AguaLlega) && GameState.Has(BahiaIds.Cancion)) return "Vuelve con Eloy, a los pies del reloj";
+            if (GameState.Has(BahiaIds.GrietaEncendida)) return "Entra en la columna dorada para subir al Cabo del Faro";
+            if (GameState.Has(BahiaIds.AscuaTomada))
+                return Ascua.Instancia != null && Ascua.Instancia.Encendida
+                    ? "Lleva el ascua a la grieta. Cruza cuando el polvo se calme"
+                    : "Recoge el ascua en el último nicho. Q te guía de vuelta";
+            if (GameState.Has(BahiaIds.RejaAbierta)) return AccesoGalerias.Objetivo;
+            if (GameState.Has(BahiaIds.BarcaAmarrada)) return "La barca está amarrada. Espera la bajamar junto al camino del puerto";
+            if (GameState.Has(BahiaIds.RelojMarcha))
+            {
+                if (!GameState.Has(BahiaIds.PuertoLlegada)) return "Baja al puerto por la Puerta del Viento, al sur de la plaza";
+                if (!GameState.Has(BahiaIds.MuralMarea)) return "Puerto: lee el mural de las tres mareas";
+                if (!GameState.Has(BahiaIds.EcoEstibadores)) return "Puerto: escucha el eco de los estibadores junto al muelle";
+                return "Puerto: amarra la barca a la argolla cuando la marea suba";
+            }
+            if (GameState.Has(BahiaIds.EloyCede)) return "Usa la llave en la cerradura del reloj junto a Eloy y dale cuerda con E";
+            if (GameState.Has(BahiaIds.AguaLlega) && GameState.Has(BahiaIds.Cancion))
+            {
+                if (!GameState.Has(BahiaIds.AlbaFlor)) return "Jardines: habla con Alba junto al árbol";
+                if (!GameState.Has(BahiaIds.NoaCinta)) return "Campanario: habla con Noa";
+                return "Vuelve con Eloy, a los pies del reloj";
+            }
             if (GameState.Has(BahiaIds.EloyMet))
             {
                 // Cada alma pendiente dice el paso en que está; nunca cómo resolverlo.
                 var partes = new System.Collections.Generic.List<string>();
                 if (!GameState.Has(BahiaIds.AguaLlega))
                     partes.Add(PasoAlba());
+                else if (!GameState.Has(BahiaIds.AlbaFlor))
+                    partes.Add("Jardines: habla con Alba");
                 if (!GameState.Has(BahiaIds.Cancion))
                     partes.Add(PasoNoa());
+                else if (!GameState.Has(BahiaIds.NoaCinta))
+                    partes.Add("Campanario: habla con Noa");
                 return $"{string.Join(" · ", partes)} ({AlmasAyudadas}/2)";
             }
             if (GameState.Has(BahiaIds.ArcoVisto)) return "Sube a la plaza del reloj";
@@ -73,7 +98,7 @@ namespace HuellasDeLuz.Quests
             if (!GameState.Has(BahiaIds.AlbaMet)) return "Busca a Alba en los Jardines";
             if (!GameState.Has(BahiaIds.AlbaRuta)) return "Acompaña a Alba hasta su árbol";
             if (!GameState.Has("alba.cuenta")) return "Habla con Alba junto al árbol";
-            return "Jardines: haz llegar el agua del estanque al árbol de Rocío";
+            return "Jardines: gira los partidores de piedra con E. Sigue el agua desde el estanque";
         }
 
         static string PasoNoa()
@@ -84,7 +109,8 @@ namespace HuellasDeLuz.Quests
                 int sueltas = GameState.Count(BahiaIds.Campana1, BahiaIds.Campana2, BahiaIds.Campana3, BahiaIds.Campana4);
                 return $"Campanario: sube a los peñascos y suelta las campanas ({sueltas}/4)";
             }
-            return "Campanario: toca la canción de Noa con las cuerdas de su puesto";
+            if (!GameState.Has(BahiaIds.Carillon)) return "Villa: escucha el final de la canción en el carillón de la plaza";
+            return "Campanario: toca la canción entera con las cuerdas de Noa";
         }
 
         public static readonly JournalEntry[] Journal =
@@ -92,10 +118,10 @@ namespace HuellasDeLuz.Quests
             new JournalEntry { Flag = BahiaIds.GuardianInicio, Category = "Pistas", Title = "El Guardián", Text = "«No es el infierno. Es solo el primer escalón.» Si dudo del camino, puedo apretar el medallón [Q]." },
             new JournalEntry { Flag = BahiaIds.TadeoMet, Category = "Pistas", Title = "Lo que dijo Tadeo", Text = "«Quien pasó antes ya te lo está enseñando.» Los ecos repiten un instante. Cruzó mucha gente por aquí." },
             new JournalEntry { Flag = BahiaIds.EloyMet, Category = "Recuerdos", Title = "Eloy, quien espera", Text = "Hermano de Ilen. Detuvo el reloj en la hora en que ella se fue, y la marea se quedó quieta con él." },
-            new JournalEntry { Flag = BahiaIds.Carillon, Category = "Pistas", Title = "El carillón de la plaza", Text = "Cuatro campanillas, de la más grande a la más pequeña. Guarda el final de la canción que tocaba Noa: pequeña, grande, mediana." },
+            new JournalEntry { Flag = BahiaIds.Carillon, Category = "Pistas", Title = "El carillón de la plaza", Text = "Cuatro campanillas con los tamaños de las campanas de Noa. Guarda el final de su canción: la diminuta, la grande, la mediana." },
             new JournalEntry { Flag = BahiaIds.AlbaMet, Category = "Recuerdos", Title = "Alba, quien vuelve", Text = "Lleva agua a mano a un árbol muerto, cada día, por el camino por donde iba con su hermana Rocío." },
             new JournalEntry { Flag = BahiaIds.EcoCompuertas, Category = "Pistas", Title = "Lo que hacía Rocío", Text = "«Primero las terrazas, Alba. El agua que llega cansada es la que más riega.» Los canales están tallados en el suelo: se pueden leer." },
-            new JournalEntry { Flag = BahiaIds.NoaMet, Category = "Recuerdos", Title = "Noa, quien parte", Text = "Aprendiz de Ilen. Quiere subir, pero siente que irse sería traicionarla. Recuerda el principio de la canción: grande, mediana, pequeña." },
+            new JournalEntry { Flag = BahiaIds.NoaMet, Category = "Recuerdos", Title = "Noa, quien parte", Text = "Aprendiz de Ilen. Quiere subir, pero siente que irse sería traicionarla. Recuerda el principio de la canción: la grande, la mediana, la pequeña. La grande suena grave; la diminuta, aguda. El final lo guarda el carillón de la plaza, junto al reloj." },
             new JournalEntry { Flag = BahiaIds.MuralMarea, Category = "Pistas", Title = "El mural del puerto", Text = "Tres paneles: la barca alta junto a la argolla, la cadena que se tensa cuando el agua baja, y una reja abierta muy lejos. Hay marcas de humedad a tres alturas." },
             new JournalEntry { Flag = BahiaIds.EcoEstibadores, Category = "Pistas", Title = "Los estibadores", Text = "«Amarra con el lucero y deja que la noche haga el trabajo.» La argolla está alta: solo la barca llega, y solo cuando sube la marea." },
             new JournalEntry { Flag = BahiaIds.AlbaFlor, Category = "Recuerdos", Title = "La luna alta", Text = "Alba recuerda que Ilen encendía su luz a la luna alta, «para las que riegan de noche», mirando al árbol." },
@@ -301,9 +327,10 @@ namespace HuellasDeLuz.Quests
                 {
                     "Cuidado con el borde. Este barrio se soltó de la roca la noche que Ilen se fue. Yo sigo pensando que fue culpa mía.",
                     "Ella me enseñó a tocar. Cada hora sonaba una canción para que quien llegaba a la orilla supiera hacia dónde caminar.",
-                    "Las campanas se fueron con los peñascos. Cuatro, de la más grande a la más pequeña. Sube por ellos y suelta sus cuerdas: volverán solas aquí, a mi puesto.",
+                    "Las campanas se fueron con los peñascos. Son cuatro: la grande, la mediana, la pequeña y la diminuta. Sube por ellos y suelta sus cuerdas: volverán solas aquí, a mi puesto.",
                     "Y yo ya podría subir, ¿sabes? Hace mucho que podría. Pero si me voy, ¿quién se queda con ella? Sería como irme dos veces.",
-                    "La canción empezaba así... (Tararea: grave, media, aguda.) El final no lo recuerdo. Se me fue con las campanas.",
+                    "La canción empezaba así... (Tararea despacio, de la más grave a la más aguda: la grande, la mediana, la pequeña.)",
+                    "El final no lo recuerdo. Pero el carillón de la plaza, junto al reloj, la tocaba entera cada hora. Si a alguien le queda el final, es a él.",
                 } },
                 new Branch { Require = BahiaIds.Cancion, Forbid = BahiaIds.NoaCinta, SetFlags = new[] { BahiaIds.NoaCinta, BahiaIds.NoaParte }, Lines = new[]
                 {
@@ -315,11 +342,13 @@ namespace HuellasDeLuz.Quests
                 } },
                 new Branch { Require = BahiaIds.CampanasLibres, Forbid = "noa.toca", SetFlags = new[] { "noa.toca" }, Lines = new[]
                 {
-                    "Las cuatro cuerdas han vuelto: están ahí, junto a mi puesto. No sé si me atrevo. Tócala tú: tira de ellas en el orden de la canción.",
-                    "Empezaba así: grave, media, aguda. El final tiene que estar en algún sitio de la Villa. Allí todo se queda.",
+                    "Las cuatro cuerdas han vuelto: están ahí, junto a mi puesto, cada una con su campanita. No sé si me atrevo. Tócala tú: tira de ellas en el orden de la canción.",
+                    "Son seis notas. Las tres primeras son mías: la grande, la mediana, la pequeña. Las tres últimas las guarda el carillón de la plaza, junto al reloj.",
+                    "Mira la piedra sobre las cuerdas: se ilumina con lo que ya sabemos.",
                 } },
-                new Branch { Require = BahiaIds.CampanasLibres, Forbid = BahiaIds.Cancion, Lines = new[] { "Las cuerdas están ahí, junto a mi puesto. Tira de ellas en el orden de la canción: empezaba grave, media, aguda." } },
-                new Branch { Lines = new[] { "Aún quedan campanas allá arriba, en los peñascos. Suelta sus cuerdas y volverán solas aquí. Yo te espero." } },
+                new Branch { Require = BahiaIds.CampanasLibres + "+" + BahiaIds.Carillon, Forbid = BahiaIds.Cancion, Lines = new[] { "Mi principio y el final del carillón: seis notas. La grande, la mediana, la pequeña... y lo que oíste en la plaza." } },
+                new Branch { Require = BahiaIds.CampanasLibres, Forbid = BahiaIds.Cancion, Lines = new[] { "Mi principio ya lo sabes: la grande, la mediana, la pequeña. El final lo guarda el carillón de la plaza, junto al reloj. Ve a escucharlo." } },
+                new Branch { Lines = new[] { "Aún quedan campanas allá arriba, en los peñascos: brillan un poco y se las oye con el viento. Suelta sus cuerdas y volverán solas aquí. Yo te espero." } },
             } },
             ["bruma"] = new Speaker { Name = "Bruma", Prompt = "Hablar con la niña encogida", Branches = new[]
             {

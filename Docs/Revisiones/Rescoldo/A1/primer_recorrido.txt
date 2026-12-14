@@ -1,0 +1,8 @@
+OK Q responde después de la llegada
+OK Interacción con Amparo desde el camino
+OK Diálogo avanzado con E
+OK A0 completado en el Umbral
+OK Llegada y checkpoint al pie
+FALLO Caminar a (-257.40, 6.00, -30.37) desde (-255.39, 0.25, -50.90)
+OK Diálogo avanzado con E
+FALLO Eco de las reglas desde la galería inferior

@@ -629,10 +629,13 @@ def rellano_y_pie(gr, rng):
     px, py, pz = M.PUERTA
     tng, nrm = tangente_escala(M.S_PUERTA)
     c = np.array((px, py, pz))
-    K.arco(piedra, c, tng, 7.2, 12.0, 2.4, 2.6, K.PIEDRA * 1.0, rng, apuntado=1.35, dintel=0.0)
+    # La grada forjada desemboca por el este, a 4 m del eje del portal.
+    ancho_alba = 13.0
+    K.arco(piedra, c, tng, ancho_alba, 12.0, 2.4, 2.6, K.PIEDRA, rng, apuntado=1.35, dintel=0.0)
     for lado in (-1, 1):
-        K.bloque(metal, c + tng * lado * (3.6 + 1.2) + nrm * 1.35 + Z * 6.0, tng * 1.0, nrm * 0.08, Z * 5.5, K.BRONCE * 1.2, 1.0)
-        K.prisma(piedra, c + tng * lado * (3.6 + 1.2) + Z * 12.0, 1.4, 4.0, K.PIEDRA, lados=4, estrecha=0.3, punta=2.5, giro=0.78)
+        pilar = c + tng * lado * (ancho_alba * 0.5 + 1.2)
+        K.bloque(metal, pilar + nrm * 1.35 + Z * 6.0, tng * 1.0, nrm * 0.08, Z * 5.5, K.BRONCE * 1.2, 1.0)
+        K.prisma(piedra, pilar + Z * 12.0, 1.4, 4.0, K.PIEDRA, lados=4, estrecha=0.3, punta=2.5, giro=0.78)
     s0, s1 = M.S_PUERTA - M.LARGO_BORDE / 2, M.S_PUERTA + M.LARGO_BORDE / 2
     for k in range(8):
         sa, sb = s0 + (s1 - s0) * k / 8, s0 + (s1 - s0) * (k + 1) / 8

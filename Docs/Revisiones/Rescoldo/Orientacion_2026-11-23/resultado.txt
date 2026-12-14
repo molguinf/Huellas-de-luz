@@ -1,0 +1,15 @@
+OK objetivo pendiente sigue visible despues de siete segundos
+OK Q real del Input System genera ruta y emite estrellas
+OK no se ofrece un camino hacia la Fragua inaccesible
+OK toda la senal permanece dentro de la zona transitable actual
+OK seguir la ruta con la fisica real llega a una interaccion valida
+OK completar el encuentro cambia el destino
+OK la senal se apaga y no deja estrellas permanentes
+OK la siguiente Q guia al punto cercano de observacion
+OK llegar al mirador registra el descubrimiento sin implementar un acertijo
+OK M abre el mapa integrado y pausa el mundo
+OK mapa muestra posicion real y distingue los lugares aun inaccesibles
+OK Q no lanza senales mientras se lee el mapa
+OK M cierra y devuelve controles y objetivo permanente
+OK el reconocimiento del lugar persiste al cargar
+RESULTADO: todo correcto

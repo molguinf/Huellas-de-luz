@@ -54,8 +54,8 @@ namespace HuellasDeLuz.Rescoldo
         public static readonly Vector3[] Borde_Herida = { new Vector3(10f, 0.5f, -200f), new Vector3(125f, 0f, -95f), new Vector3(150f, 0f, 40f), new Vector3(155f, 0f, 160f), new Vector3(140.53f, 0.0f, 239.15f) };
         public const float LimiteCaida = -20.0f;
         /// <summary>A0: centro de cada costra (x, 0, y del mapa) y su radio.</summary>
-        public static readonly Vector3[] Costras_A0 = { new Vector3(26.6f, 0.0f, -229.36f), new Vector3(32.68f, 0.0f, -214.93f), new Vector3(15.97f, 0.0f, -220.03f), new Vector3(23.19f, 0.0f, -204.63f), new Vector3(7.24f, 0.0f, -209.08f), new Vector3(4.29f, 0.0f, -190.48f), new Vector3(-8.58f, 0.0f, -200.2f) };
-        public static readonly float[] Costras_A0_Radio = { 1.6f, 1.9f, 2.2f, 1.6f, 1.9f, 2.2f, 1.6f };
+        public static readonly Vector3[] Costras_A0 = { new Vector3(26.6f, 0.0f, -229.36f), new Vector3(32.68f, 0.0f, -214.93f), new Vector3(15.97f, 0.0f, -220.03f), new Vector3(23.19f, 0.0f, -204.63f), new Vector3(7.24f, 0.0f, -209.08f), new Vector3(4.29f, 0.0f, -190.48f), new Vector3(-8.58f, 0.0f, -200.2f), new Vector3(-9.74f, 0.0f, -185.12f), new Vector3(-26.33f, 0.0f, -190.85f) };
+        public static readonly float[] Costras_A0_Radio = { 1.6f, 1.9f, 2.2f, 1.6f, 1.9f, 2.2f, 1.6f, 2.15f, 2.25f };
         public const float ProfundidadCostra = 1.0f;
     }
 }

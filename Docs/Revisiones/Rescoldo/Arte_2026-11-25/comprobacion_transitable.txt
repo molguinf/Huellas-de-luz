@@ -1,0 +1,35 @@
+FALLO Senda de Amparo: 258 muestras, sin suelo 155, más de 50° 2, paso cortado 0
+    sin suelo cerca de (-76.45, 1.18, -162.69)
+    sin suelo cerca de (-77.82, 1.20, -162.08)
+    sin suelo cerca de (-79.19, 1.21, -161.47)
+FALLO Borde de la Herida: 331 muestras, sin suelo 4, más de 50° 0, paso cortado 0
+    sin suelo cerca de (141.51, 0.00, 233.78)
+    sin suelo cerca de (141.24, 0.00, 235.25)
+    sin suelo cerca de (140.97, 0.00, 236.73)
+ok    Puente de Escoria: 171 muestras, sin suelo 0, más de 50° 0, paso cortado 0
+ok    Puente de la Veta: 134 muestras, sin suelo 0, más de 50° 0, paso cortado 0
+FALLO Cornisa del Viento: 160 muestras, sin suelo 0, más de 50° 0, paso cortado 1
+    algo corta el paso en (-233.76, 139.11, 197.39): Rescoldo_Suelo
+ok    Senda de la Brecha: 233 muestras, sin suelo 0, más de 50° 0, paso cortado 0
+FALLO Ojo: suelo -0,48, ocupado (previsto 0,0)
+FALLO Junto a Amparo: suelo no (previsto 1,0)
+ok    Celdas, pie: suelo 6,00 (previsto 6,0)
+ok    Celdas, nivel 60 (puente): suelo 60,00 (previsto 60,0)
+FALLO Celda de Lía: suelo no (previsto 80,0)
+ok    Celdas, nivel 80 sur: suelo 80,01 (previsto 80,0)
+FALLO Fragua, punto de control: suelo 90,00, ocupado (previsto 90,0)
+ok    Fragua, llegada oeste: suelo 90,00 (previsto 90,0)
+ok    Fragua, llegada este: suelo 89,98 (previsto 90,0)
+ok    Fragua, salida norte: suelo 90,01 (previsto 90,0)
+ok    Bastián, dentro del salón: suelo 89,98 (previsto 90,0)
+ok    Cantera, entrada: suelo 100,05 (previsto 100,0)
+FALLO Vera: suelo no (previsto 115,0)
+FALLO Cantera alta: suelo no (previsto 150,0)
+FALLO Jardín de Vidrio: suelo no (previsto 105,0)
+ok    Fuelles: suelo 145,06 (previsto 145,0)
+ok    Damián: suelo 145,13 (previsto 145,0)
+FALLO Pie de la Escala: suelo no (previsto 0,0)
+ok    Rellano: suelo 200,00 (previsto 200,0)
+ok    Puerta del Alba (Borde): suelo 320,00 (previsto 320,0)
+ok    Brecha: suelo 120,00 (previsto 120,0)
+RESULTADO: 11 problemas

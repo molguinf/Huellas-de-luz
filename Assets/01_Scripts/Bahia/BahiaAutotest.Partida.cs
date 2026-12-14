@@ -28,8 +28,18 @@ namespace HuellasDeLuz.Bahia
                 {
                     interactor.AutomationPress();
                     yield return new WaitForSeconds(0.2f);
+                    float tope = Time.time + 40f;
                     while (hud.IsDialogueOpen)
                     {
+                        if (Time.time > tope)
+                        {
+                            // Un diálogo que no se deja cerrar sería un bloqueo para quien juega: se describe y se sigue.
+                            string textos = string.Join(" | ", hud.GetComponentsInChildren<UnityEngine.UI.Text>()
+                                .Where(t => t.isActiveAndEnabled && !string.IsNullOrEmpty(t.text)).Select(t => t.text.Replace("\n", " ")));
+                            Fallo($"Un diálogo no se cierra tras pulsar «{contiene}»: {textos}; interactor {interactor.isActiveAndEnabled}, " +
+                                  $"escena {(CinematicDirector.Instance != null && CinematicDirector.Instance.IsPlaying)}, huds {FindObjectsByType<GameHUD>(FindObjectsSortMode.None).Length}");
+                            yield break;
+                        }
                         interactor.AutomationPress();
                         yield return new WaitForSeconds(0.12f);
                     }
@@ -142,13 +152,61 @@ namespace HuellasDeLuz.Bahia
                 yield return Revision();
                 yield break;
             }
+            if (prueba == "grieta" || prueba == "levitacion")
+            {
+                GameState.Set(BahiaIds.RelojMarcha);
+                Marea.Fijar(1);
+                NichoAscua nicho = GameObject.Find("Nicho_Ilen").GetComponent<NichoAscua>();
+                Ascua.Instancia.Tomar(nicho);
+                yield return Teletransporte(BahiaMapa.Grieta + new Vector3(0f, -2f, 3f));
+                yield return EncenderGrietaYSubir();
+                if (prueba == "levitacion")
+                {
+                    GameState.Set(BahiaIds.EscaleraAbierta);
+                    var escalera = FindAnyObjectByType<SubidaFinal>();
+                    yield return Teletransporte(escalera.transform.position - Vector3.forward);
+                    yield return Pulsar("Escalera");
+                    yield return ComprobarLevitacion("Escalera de luz");
+                    yield return new WaitForSeconds(16f);
+                    Comprobar(Has(Ids.Completo), "la Escalera completa Bahía");
+                    Comprobar(player.GetComponent<AnimacionProtagonista>().Actual == AnimacionProtagonista.Postura.Normal,
+                        "la postura vuelve a normal al completar la Escalera");
+                }
+                yield break;
+            }
+            if (prueba == "huella")
+            {
+                GameState.Set(Ids.RitoTres);
+                RitualMirror huella = FindObjectsByType<RitualMirror>(FindObjectsSortMode.None)
+                    .First(m => m.DisplayName == "espejo de la huella");
+                var lente = FindAnyObjectByType<RitualLens>();
+                Vector3 orientacion = (BahiaMapa.Terraza - huella.transform.position).normalized;
+                yield return Teletransporte(huella.transform.position + orientacion * 1.5f);
+                Comprobar(BahiaGuion.Objective().Contains("constelación del este"), "la Huella indica el destino antes de girar");
+                for (int giro = 0; giro < 8 && !huella.Aligned; giro++)
+                {
+                    yield return Pulsar("Girar");
+                    yield return new WaitForSeconds(0.65f);
+                }
+                Comprobar(huella.Aligned && huella.Prompt.Contains("constelación del este"), "el espejo confirma que apunta a la Huella");
+                Comprobar(BahiaGuion.Objective().Contains("pedestal iluminado"), "el objetivo lleva al pedestal al alinear la Huella");
+                Vector3 alrededor = (lente.transform.position - BahiaMapa.Terraza).normalized;
+                yield return Teletransporte(lente.transform.position + alrededor * 1.5f);
+                yield return Pulsar("lente");
+                Comprobar(Has(Ids.FaroEncendido), "se enciende el faro en el pedestal");
+                yield break;
+            }
             if (prueba == "partida")
             {
                 yield return PrepararEtapa();
                 System.Func<IEnumerator>[] etapas = { Orilla, Marisma, Villa, Jardines, Campanario, Reloj, Puerto, Galerias, Faro };
+                // Tras el Reloj (antes del Puerto) se sale y se vuelve a entrar: el guardado debe devolverlo todo.
+                int recargaTras = 5;
                 for (int i = desde; i < etapas.Length; i++)
                 {
                     yield return etapas[i]();
+                    if (i == recargaTras && desde <= recargaTras && fallos.Count == 0)
+                        yield return Recargar();
                     // Un fallo arrastra a los siguientes: se corrige primero y luego se sigue.
                     if (fallos.Count > 0)
                     {
@@ -176,7 +234,7 @@ namespace HuellasDeLuz.Bahia
                 new[] { BahiaIds.MuralMarea, BahiaIds.EcoEstibadores, BahiaIds.CartaIlen, BahiaIds.BarcaAmarrada, BahiaIds.RejaAbierta },
                 new[] { BahiaIds.AscuaTomada, BahiaIds.GrietaEncendida, BahiaIds.Verdad, BahiaIds.CaboLlegada, BahiaIds.BrumaHallada, BahiaIds.BrumaLuz },
             };
-            Vector3[] inicio = { BahiaMapa.Despertar, BahiaMapa.Marisma_Entrada, BahiaMapa.Subida_Villa[0], BahiaMapa.Eloy + new Vector3(-3f, 0f, -3f), BahiaMapa.Subida_Jardines[6], BahiaMapa.Eloy + new Vector3(-3f, 0f, -3f), BahiaMapa.Bajada_Puerto[0], BahiaMapa.Bajada_Puerto[BahiaMapa.Bajada_Puerto.Length - 1], BahiaMapa.Salida_Grieta };
+            Vector3[] inicio = { BahiaMapa.Despertar, BahiaMapa.Marisma_Entrada, BahiaMapa.Subida_Villa[0], BahiaMapa.Eloy + new Vector3(-3f, 0f, -3f), BahiaMapa.Subida_Jardines[6], BahiaMapa.Escala_Cima + new Vector3(3f, 0f, -3f), BahiaMapa.Bajada_Puerto[0], BahiaMapa.Bajada_Puerto[BahiaMapa.Bajada_Puerto.Length - 1], BahiaMapa.Salida_Grieta };
             if (desde <= 0)
                 yield break;
             for (int i = 0; i < desde && i < banderas.Length; i++)
@@ -208,7 +266,7 @@ namespace HuellasDeLuz.Bahia
             yield return Ir(BahiaMapa.Piedra_Orilla + Vector3.forward * 3f, "A la Piedra");
             Comprobar(Has("checkpoint.orilla"), "la Piedra de la Orilla despierta");
             yield return Andar(BahiaMapa.Paso, "Paso de los Caminantes");
-            yield return Ir(BahiaMapa.Tadeo + new Vector3(1.8f, 0f, 1.4f), "A Tadeo");
+            yield return Ir(BahiaMapa.Tadeo + new Vector3(1.8f, 0f, 1.4f), "A Tadeo", 0.8f);
             yield return Pulsar("caminante");
             Comprobar(Has(BahiaIds.TadeoMet), "habla con Tadeo");
         }
@@ -349,9 +407,15 @@ namespace HuellasDeLuz.Bahia
             yield return Ir(BahiaMapa.Pagina_Campanario, "A la página");
             yield return Pulsar("página");
             Comprobar(Has(BahiaIds.CampanasLibres) && Has(BahiaIds.Pagina5), "suelta las cuatro campanas y encuentra la página");
-            // Viajar devuelve al puesto de Noa sin desandar.
-            var viaje = FindObjectsByType<ViajeDeLuz>(FindObjectsSortMode.None);
-            yield return Teletransporte(BahiaMapa.Cuerdas + new Vector3(-3f, 0f, -3f));
+            // De vuelta al puesto de Noa saltando de peñasco en peñasco, sin atajos.
+            yield return Saltos(BahiaMapa.Cadena_Cuatro.Reverse().ToArray(), "Vuelta de la campana 4");
+            yield return Saltos(new[] { BahiaMapa.Campana_3 }, "De nuevo en la campana 3");
+            yield return Saltos(BahiaMapa.Cadena_Tres.Reverse().ToArray(), "Vuelta de la campana 3");
+            yield return Saltos(new[] { BahiaMapa.Campana_2 }, "De nuevo en la campana 2");
+            yield return Saltos(BahiaMapa.Cadena_Dos.Reverse().ToArray(), "Vuelta de la campana 2");
+            yield return Saltos(new[] { BahiaMapa.Isla_Noa + new Vector3(9f, 0f, -7f) }, "De vuelta en la isla");
+            Comprobar(BahiaGuion.Objective().Contains(Has(BahiaIds.Carillon) ? "canción entera" : "carillón"), $"objetivo con las cuerdas de vuelta: «{BahiaGuion.Objective()}»");
+            yield return Ir(BahiaMapa.Cuerdas + new Vector3(-3f, 0f, -3f), "Al puesto de Noa");
 
             var cuerdas = FindObjectsByType<CuerdaCampana>(FindObjectsSortMode.None).OrderBy(c => c.transform.position.x).ToArray();
             Comprobar(cuerdas.Length == 4, "las cuatro cuerdas han vuelto");
@@ -361,6 +425,8 @@ namespace HuellasDeLuz.Bahia
             yield return Tocar(cuerdas, CancionDeNoa.Melodia);
             yield return new WaitForSeconds(2f);
             Comprobar(Has(BahiaIds.Cancion), "la canción completa devuelve el viento");
+            // La piedra de la partitura (3,6 m) está entre las cuerdas y Noa: se rodea por el este.
+            yield return Andar(new[] { BahiaMapa.Cuerdas + new Vector3(3.6f, 0f, -2.6f) }, "Rodeando la partitura", false, 1.0f);
             yield return Ir(BahiaMapa.Noa + new Vector3(1.6f, 0f, -1.2f), "A Noa");
             yield return Pulsar("campanera");
             Comprobar(Has(BahiaIds.NoaCinta) && Has(BahiaIds.NoaParte), "Noa se despide");
@@ -381,7 +447,10 @@ namespace HuellasDeLuz.Bahia
         IEnumerator Reloj()
         {
             Etapa("Reloj");
-            yield return Teletransporte(BahiaMapa.Eloy + new Vector3(-1.6f, 0f, -1.6f));
+            Comprobar(BahiaGuion.Objective().Contains("Eloy"), $"tras ayudar a las dos, el objetivo lleva a Eloy: «{BahiaGuion.Objective()}»");
+            yield return Andar(new[] { BahiaMapa.Escala_Cima + new Vector3(3f, 0f, -3f), BahiaMapa.Escala_Cima, BahiaMapa.Escala_Pie }, "Bajada de la escala de Noa");
+            yield return Andar(BahiaMapa.Ronda_Sur.Reverse().ToArray(), "Ronda sur hacia la plaza");
+            yield return Ir(BahiaMapa.Eloy + new Vector3(-1.6f, 0f, -1.6f), "A Eloy");
             yield return Pulsar("relojero");
             Comprobar(Has(BahiaIds.EloyCede), "Eloy cede la llave");
             yield return Ir(BahiaMapa.Cerradura + new Vector3(-1.2f, 0f, -1.2f), "A la cerradura");
@@ -394,10 +463,32 @@ namespace HuellasDeLuz.Bahia
         IEnumerator Puerto()
         {
             Etapa("Puerto");
-            yield return Andar(BahiaMapa.Bajada_Puerto, "Bajada al puerto");
-            yield return Andar(BahiaMapa.Bajada_Puerto.Reverse().ToArray(), "Subida desde el puerto");
-            yield return Andar(BahiaMapa.Bajada_Puerto, "Otra vez abajo");
-            yield return Andar(new[] { new Vector3(392f, 4f, 204f), BahiaMapa.Mural + new Vector3(0f, 0f, 5.5f) }, "Al mural", true, 1.2f);
+            Comprobar(BahiaGuion.Objective().Contains("Puerta del Viento"), $"con el reloj en marcha, el objetivo lleva a la Puerta del Viento: «{BahiaGuion.Objective()}»");
+            // Por la Puerta del Viento: el descenso es parte de la partida.
+            var descenso = FindAnyObjectByType<DescensoDelViento>();
+            DescensoDelViento.PermitirEnPruebas = true;
+            yield return Andar(new[] { BahiaMapa.Bajada_Puerto[0] + (BahiaMapa.Bajada_Puerto[0] - BahiaMapa.Bajada_Puerto[1]).normalized * 4f }, "A la Puerta del Viento");
+            // Cruzar la puerta andando, como un jugador: el descenso debe empezar solo. Al empezar, se suelta el mando
+            // (la protagonista ya no obedece). No se exige llegar al punto: el viento la lleva antes.
+            player.AutomationActive = true;
+            player.AutomationSprint = false;
+            float limite = Time.time + 25f;
+            while (descenso.Descensos == 0 && !descenso.Deslizando && Time.time < limite)
+            {
+                Vector3 r = BahiaMapa.Bajada_Puerto[1] - player.transform.position;
+                r.y = 0f;
+                player.AutomationMove = r.magnitude > 0.8f ? new Vector2(r.normalized.x, r.normalized.z) : Vector2.zero;
+                yield return null;
+            }
+            player.AutomationMove = Vector2.zero;
+            Comprobar(descenso.Deslizando || descenso.Descensos > 0, $"al cruzar la Puerta del Viento el descenso empieza solo (en {player.transform.position})");
+            float tope = Time.time + 80f;
+            while ((descenso.Deslizando || player.Guiada) && Time.time < tope)
+                yield return null;
+            DescensoDelViento.PermitirEnPruebas = false;
+            Comprobar(descenso.Descensos == 1 && !player.Guiada && Plano(player.transform.position - descenso.Final) < 4f, $"el descenso lleva al puerto en {descenso.Duracion:0.0} s y devuelve el control");
+            Comprobar(Has(BahiaIds.PuertoLlegada), "llega al puerto");
+            yield return Andar(new[] { new Vector3(392f, 4f, 204f), AccesoGalerias.FrenteMural }, "Al mural", true, 1.2f);
             yield return Pulsar("mural");
             yield return Ir(new Vector3(408f, 4f, 201f), "Al eco de los estibadores");
             yield return Pulsar("eco");
@@ -408,7 +499,9 @@ namespace HuellasDeLuz.Bahia
             yield return Andar(new[] { BahiaMapa.Muelle_Cabeza, new Vector3(398f, -5f, 150f), BahiaMapa.Carta + new Vector3(0f, 0f, 1.6f) }, "Muelle hundido", true, 0.8f);
             yield return Pulsar("caja");
             Comprobar(Has(BahiaIds.CartaIlen), "encuentra la carta en el muelle hundido");
-            yield return Andar(new[] { BahiaMapa.Muelle_Cabeza, new Vector3(413f, 4f, 200f) }, "Vuelta del muelle");
+            // Por el muelle hasta pisar el puerto y solo entonces girar: en diagonal se sale por el costado del muelle.
+            yield return Andar(new[] { BahiaMapa.Muelle_Cabeza, BahiaMapa.Muelle_Cabeza + new Vector3(0f, 0f, 4f) }, "Vuelta del muelle", true, 0.8f);
+            yield return Andar(new[] { new Vector3(413f, 4f, 200f) }, "Al puerto");
 
             // La argolla solo se alcanza desde la barca con marea alta.
             yield return EsperarHora(2, "Marea alta");
@@ -417,7 +510,20 @@ namespace HuellasDeLuz.Bahia
             yield return Pulsar("Amarrar");
             Comprobar(Has(BahiaIds.BarcaAmarrada), "amarra la barca a la argolla");
 
-            yield return Saltos(new[] { new Vector3(421.5f, 2.6f, 200f), new Vector3(418.4f, 2.7f, 200f), new Vector3(414.5f, 4f, 200f) }, "Vuelta al muelle");
+            // Con la marea aún alta se vuelve saltando por las piedras; si ya baja, por la escala de la dársena (solo con
+            // marea baja). Así lo haría quien juega: las piedras bajan con la marea y la escala evita quedarse en la barca.
+            if (Marea.Nivel > 0.5f && !Marea.Cambiando)
+                yield return Saltos(new[] { new Vector3(421.5f, 2.6f, 200f), new Vector3(418.4f, 2.7f, 200f), new Vector3(414.5f, 4f, 200f) }, "Vuelta al muelle");
+            else
+            {
+                var escala = FindAnyObjectByType<EscalaBarca>();
+                float limiteEscala = Time.time + 300f;
+                while (!escala.CanInteract && Time.time < limiteEscala)
+                    yield return null;
+                yield return Pulsar("escala");
+                yield return new WaitForSeconds(0.5f);
+                Comprobar(player.transform.position.y > 3.5f, $"con la marea bajando se sube al muelle por la escala (está en {player.transform.position})");
+            }
             yield return EsperarHora(0, "Marea baja");
             yield return new WaitForSeconds(1f);
             Comprobar(Has(BahiaIds.RejaAbierta), "al bajar la marea, la cadena levanta la reja");
@@ -427,9 +533,32 @@ namespace HuellasDeLuz.Bahia
         {
             Etapa("Galerías");
             yield return Andar(new[] { new Vector3(406f, 4f, 205f), new Vector3(408f, 4f, 213f) }, "Rodeando la dársena");
-            yield return Andar(BahiaMapa.Bajamar, "Bajamar");
-            yield return Andar(BahiaMapa.Galeria.Take(6).ToArray(), "Entrada a las Galerías");
-            Comprobar(player.transform.position.y < -30f, "baja a las Galerías");
+            if (desde == 7 && rapido)
+            {
+                // Reproduce la recuperación percibida por la jugadora sin tener que esperar el ciclo entero.
+                yield return Andar(BahiaMapa.Bajamar.Take(4).ToArray(), "Bajamar antes de la crecida", false, 1.2f, false);
+                int vueltas = regreso.Regresos;
+                Marea.Fijar(1);
+                yield return new WaitForSeconds(1.7f);
+                Comprobar(regreso.Regresos == vueltas + 1 && player.transform.position.y > Marea.Nivel,
+                    "la marea devuelve a tierra firme");
+                Comprobar(BahiaGuion.Objective().Contains("Espera") && BahiaGrafo.Destinos().Contains(BahiaMapa.Bajamar[0]),
+                    "con el paso cubierto, objetivo y medallón indican dónde esperar");
+                // Retoma desde el punto seguro donde lo dejó la marea.
+                if (Plano(player.transform.position - BahiaMapa.Piedra_Puerto) < 8f)
+                    yield return Andar(AccesoGalerias.VueltaDarsena.Skip(1).ToArray(), "De la piedra al inicio", false, 1.2f, false);
+                Marea.Fijar(0);
+                yield return new WaitForSeconds(2.6f);
+                Comprobar(BahiaGrafo.Destinos().Contains(AccesoGalerias.PieDeReja),
+                    "al bajar otra vez, el medallón indica la reja");
+            }
+
+            int regresosAntes = regreso.Regresos;
+            yield return Andar(BahiaMapa.Bajamar, "Bajamar", false, 1.2f, false);
+            yield return Andar(BahiaMapa.Galeria.Take(6).ToArray(), "Entrada a las Galerías", false, 1.2f, false);
+            Comprobar(player.transform.position.y < -30f && regreso.Regresos == regresosAntes, "baja a las Galerías sin caídas");
+            Comprobar(BahiaGuion.Objective().Contains("ascua de Ilen") && BahiaGrafo.Destinos().Contains(BahiaMapa.Nicho_Ascua),
+                "en la galería, objetivo y medallón señalan el ascua");
             yield return Ir(BahiaMapa.Nicho_Ascua + new Vector3(-1.5f, 0f, 1f), "Al nicho");
             yield return Pulsar("ascua");
             Comprobar(Has(BahiaIds.AscuaTomada) && Ascua.Instancia.Encendida, "toma el ascua de Ilen");
@@ -445,6 +574,8 @@ namespace HuellasDeLuz.Bahia
             yield return new WaitForSeconds(2.5f);
             Comprobar(Ascua.Instancia.Apagones > apagones, "la corriente apaga el ascua a quien no lee el aire");
             NichoAscua vuelta = Ascua.Instancia.Ultimo;
+            Comprobar(BahiaGuion.Objective().Contains("último nicho") && BahiaGrafo.Destinos().Contains(vuelta.transform.position),
+                "al apagarse, el objetivo y Q llevan al nicho donde recuperar el ascua");
             yield return Andar(new[] { BahiaMapa.Galeria[7], BahiaMapa.Galeria[6], BahiaMapa.Galeria[5] }, "Vuelta por la galería");
             yield return Ir(vuelta.transform.position + new Vector3(-1.4f, 0f, 1f), "Vuelta al nicho");
             yield return Pulsar("ascua");
@@ -460,11 +591,14 @@ namespace HuellasDeLuz.Bahia
             yield return Andar(new[] { BahiaMapa.Galeria[8], BahiaMapa.Galeria[9] }, "Sala bajo la bahía");
 
             // Bruma, en su ramal.
-            yield return Andar(new[] { new Vector3(690f, -56f, 188f), BahiaMapa.Cueva_Bruma + new Vector3(1.8f, -2f, 0.6f) }, "Ramal de Bruma", true, 0.8f);
+            int antesDeBruma = regreso.Regresos;
+            yield return Andar(BahiaGrafo.RamalBruma.Take(4).Append(BahiaMapa.Cueva_Bruma + new Vector3(1.8f, -2f, 0.6f)).ToArray(),
+                "Ramal de Bruma", false, 0.8f, false);
+            Comprobar(regreso.Regresos == antesDeBruma, "llega a Bruma caminando sin caer");
             yield return Pulsar("niña");
             yield return Pulsar("niña");
             Comprobar(Has(BahiaIds.BrumaHallada) && Has(BahiaIds.BrumaLuz), "Bruma decide seguir la luz");
-            yield return Andar(new[] { new Vector3(690f, -56f, 188f), BahiaMapa.Galeria[9] }, "Vuelta del ramal");
+            yield return Andar(BahiaGrafo.RamalBruma.Reverse().Skip(1).ToArray(), "Vuelta del ramal", false, 1f, false);
             yield return Ir(new Vector3(706f, -56f, 183f), "Al segundo relieve");
             yield return Pulsar("relieve");
 
@@ -480,16 +614,43 @@ namespace HuellasDeLuz.Bahia
             yield return EsperarCalma(corrientes[2]);
             yield return Andar(new[] { BahiaMapa.Galeria[13], BahiaMapa.Galeria[14], BahiaMapa.Grieta + new Vector3(0f, -2f, 3f) }, "A la grieta");
             Comprobar(Ascua.Instancia.Encendida, "llega con el ascua encendida");
+            yield return EncenderGrietaYSubir();
+        }
+
+        IEnumerator ComprobarLevitacion(string nombre)
+        {
+            yield return new WaitForSeconds(0.75f);
+            var animacion = player.GetComponent<AnimacionProtagonista>();
+            Comprobar(animacion != null && animacion.Actual == AnimacionProtagonista.Postura.Levitar && animacion.Peso > 0.8f,
+                $"se mezcla la postura de levitación en {nombre}");
+            if (animacion == null) yield break;
+            Transform modelo = animacion.GetComponentInChildren<Animator>().transform;
+            float baja = modelo.localPosition.y, alta = baja;
+            for (float fin = Time.time + 1.1f; Time.time < fin;)
+            {
+                yield return null;
+                baja = Mathf.Min(baja, modelo.localPosition.y);
+                alta = Mathf.Max(alta, modelo.localPosition.y);
+            }
+            Comprobar(alta - baja > 0.01f, $"el cuerpo se mece en {nombre}");
+        }
+
+        IEnumerator EncenderGrietaYSubir()
+        {
+            int antesDeSubir = regreso.Regresos;
             yield return Pulsar("grieta");
             Comprobar(Has(BahiaIds.GrietaEncendida), "el ascua enciende la grieta");
+            if (prueba == "levitacion")
+                yield return ComprobarLevitacion("la columna de la Grieta");
             yield return new WaitForSeconds(11f);
             Comprobar(player.transform.position.y > 100f, $"la columna de luz sube al Cabo; está en {player.transform.position}");
             yield return new WaitForSeconds(1f);
             Comprobar(Has(BahiaIds.CaboLlegada), "llega al Cabo del Faro");
+            Comprobar(regreso.Regresos == antesDeSubir, "la columna atraviesa el nivel de las nubes sin activar el retorno");
         }
 
         /// <summary>Por la terraza se rodea la torre: no se puede ir en línea recta.</summary>
-        IEnumerator IrTerraza(Vector3 destino, string nombre, float tolerancia = 1.6f)
+        IEnumerator IrTerraza(Vector3 destino, string nombre, float tolerancia = 1.6f, bool radial = false)
         {
             Vector3 c = BahiaMapa.Terraza;
             float a0 = Mathf.Atan2(player.transform.position.z - c.z, player.transform.position.x - c.x);
@@ -497,7 +658,9 @@ namespace HuellasDeLuz.Bahia
             float d = Mathf.DeltaAngle(a0 * Mathf.Rad2Deg, a1 * Mathf.Rad2Deg) * Mathf.Deg2Rad;
             var ruta = new List<Vector3>();
             int n = Mathf.CeilToInt(Mathf.Abs(d) / 0.45f);
-            for (int i = 1; i < n; i++)
+            // Hasta el ángulo del destino por fuera (r = 21) y luego hacia dentro: los pináculos del balcón están en
+            // r = 19,5, junto a los espejos, y una diagonal directa se los llevaba por delante. Un jugador los rodea.
+            for (int i = 1; i < (radial ? n + 1 : n); i++)
                 ruta.Add(new Vector3(c.x + Mathf.Cos(a0 + d * i / n) * 21f, c.y, c.z + Mathf.Sin(a0 + d * i / n) * 21f));
             if (ruta.Count > 0)
                 yield return Andar(ruta, nombre + " (rodeo)");
@@ -518,12 +681,24 @@ namespace HuellasDeLuz.Bahia
         {
             Etapa("Faro");
             yield return Andar(BahiaMapa.Cabo, "Por el Cabo");
-            yield return Andar(new[] { BahiaMapa.Rampa_Pie, BahiaMapa.Rampa_Inicio }, "Escalera al arranque de la rampa");
+            // Rampa_Inicio (r = 30) queda dentro del muro inclinado de la torre: la escalera desemboca en el borde exterior de
+            // la rampa (bahia_zonas.zona_cabo, r = 34,4). Se sube hasta pisar la rampa, ya sobre ella (r = 33,5).
+            Vector3 eje = BahiaMapa.Terraza, arranque = BahiaMapa.Rampa_Inicio;
+            for (float k = 0f; k <= 1f; k += 0.0025f)
+            {
+                Vector3 q = Vector3.Lerp(BahiaMapa.Rampa_Pie, BahiaMapa.Rampa_Inicio, k);
+                if (new Vector2(q.x - eje.x, q.z - eje.z).magnitude <= 33.5f) { arranque = q; break; }
+            }
+            // Altura de la rampa en ese ángulo (bahia_hitos.faro: z = Z_CABO - 3 + 30 + 106 t).
+            float angulo = Mathf.Repeat(Mathf.Atan2(arranque.z - eje.z, arranque.x - eje.x), Mathf.PI * 2f);
+            arranque.y = 109f + 30f + 106f * (angulo - 0.6f) / (Mathf.PI * 2f * 2.6f);
+            yield return Andar(new[] { BahiaMapa.Rampa_Pie, arranque }, "Escalera al arranque de la rampa");
             var rampa = new List<Vector3>();
             for (float t = 0.04f; t <= 1.001f; t += 0.02f)
             {
                 float a = t * Mathf.PI * 2f * 2.6f + 0.6f;
-                float r = 31f - 16f * Mathf.Pow(t, 0.75f) + 2f;
+                // Centro de la franja transitable: al pie, la falda de la torre cubre el borde interior (r - 1 .. r + 1).
+                float r = 31f - 16f * Mathf.Pow(t, 0.75f) + 3f;
                 rampa.Add(new Vector3(722f + Mathf.Cos(a) * r, 139f + 106f * t, -58f + Mathf.Sin(a) * r));
             }
             yield return Andar(rampa, "Rampa en espiral");
@@ -578,7 +753,7 @@ namespace HuellasDeLuz.Bahia
             Comprobar(Has(Ids.RitoTres), "las tres luces arden");
 
             RitualMirror huella = espejos["espejo de la huella"];
-            yield return IrTerraza(huella.transform.position + (BahiaMapa.Terraza - huella.transform.position).normalized * 1.5f, "Al cuarto espejo");
+            yield return IrTerraza(huella.transform.position + (BahiaMapa.Terraza - huella.transform.position).normalized * 1.5f, "Al cuarto espejo", 1.6f, true);
             int giros = 0;
             while (!huella.Aligned && giros++ < 10)
             {

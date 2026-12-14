@@ -1,0 +1,11 @@
+OK Arranca la escena con el tramo final
+OK La cámara inicial recorre la caldera desde el aire y devuelve el control
+OK Se mezcla la postura de deslizamiento con la cámara del descenso
+OK Desembarca con control y deja libre el rellano
+OK La marca errónea deja corregir la brasa
+OK Se confirma la marca 1
+OK Se confirma la marca 2
+OK Se confirma la marca 3
+OK A4 enciende la Fragua
+OK Se llega a pie al círculo de la corriente desde los testigos
+OK La corriente llega al checkpoint del Vado

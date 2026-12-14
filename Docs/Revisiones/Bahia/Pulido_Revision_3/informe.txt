@@ -1,0 +1,126 @@
+[    4,4s] escena lista en (0.00, 1.35, 1.00); hud True, interactor True, regreso True
+[    4,4s]     rápido: 35,7 m/s en (0.00, 1.35, 1.00), mover (0.00, 0.00), regresos 0
+[    4,9s] --- Sin bancos
+[    4,9s] ok: no queda ningún banco en la escena
+[    4,9s] ok: nada ofrece «Sentarte a mirar» (Musgo, que invita a sentarse a su lado, es una conversación)
+[    4,9s] --- Cuerdas de las campanas
+[    4,9s] ok: objetivo antes de soltar: «Busca a Alba en los Jardines · Campanario: sube a los peñascos y suelta las campanas (0/4) (0/2)»
+[    5,0s] ok: el medallón señala la primera campana
+[    5,0s] ok: cuatro hilos, ninguno ha llegado
+[    5,0s] ok: la cuerda 0 se llama por su campana: «Tirar de la cuerda de la campana grande»
+[    5,0s] ok: la cuerda 1 se llama por su campana: «Tirar de la cuerda de la campana mediana»
+[    5,0s] ok: la cuerda 2 se llama por su campana: «Tirar de la cuerda de la campana pequeña»
+[    5,0s] ok: la cuerda 3 se llama por su campana: «Tirar de la cuerda de la campana diminuta»
+[    5,0s] ok: las cuatro campanas de los peñascos usan los mismos nombres
+[    5,0s] ok: el cuaderno guarda principio y final con las mismas palabras
+[    5,0s] ok: Noa ya no usa «grave, media, aguda» sin nombrar las campanas
+[    5,0s] ok: las cuatro campanas relucen y suenan mientras esperan (4)
+[    5,0s]     rápido: 4964,0 m/s en (487.60, 102.50, 263.20), mover (0.00, 0.00), regresos 0
+[   22,7s] ok: campana 1: 100 muestras de cámara, 0 dentro de la geometría, 0 planos sin ver su objetivo
+[   22,7s] ok: campana 1: la cuerda llega al puesto de Noa
+[   22,7s]     rápido: 3884,1 m/s en (475.60, 103.50, 199.20), mover (0.00, 0.00), regresos 0
+[   35,8s] ok: campana 2: 89 muestras de cámara, 0 dentro de la geometría, 0 planos sin ver su objetivo
+[   35,8s] ok: campana 2: la cuerda llega al puesto de Noa
+[   35,8s]     rápido: 2569,0 m/s en (517.60, 111.50, 205.20), mover (0.00, 0.00), regresos 0
+[   49,4s] ok: campana 3: 97 muestras de cámara, 0 dentro de la geometría, 0 planos sin ver su objetivo
+[   49,4s] ok: campana 3: la cuerda llega al puesto de Noa
+[   49,4s]     rápido: 2894,4 m/s en (549.60, 121.50, 241.20), mover (0.00, 0.00), regresos 0
+[   63,8s] ok: campana 4: 102 muestras de cámara, 0 dentro de la geometría, 0 planos sin ver su objetivo
+[   63,8s] ok: campana 4: la cuerda llega al puesto de Noa
+[   63,8s] ok: la regla de las cuatro campanas se cumple
+[   63,8s] ok: con las cuerdas de vuelta y sin el final, el objetivo lleva al carillón: «Busca a Alba en los Jardines · Villa: escucha el final de la canción en el carillón de la plaza (0/2)»
+[   63,8s] ok: el medallón señala el carillón
+[   63,8s] ok: el carillón reluce y suena mientras falta su final
+[   63,8s] ok: Noa dice dónde está el final: «Las cuatro cuerdas han vuelto: están ahí, junto a mi puesto, cada una con su campanita. No sé si me atrevo. Tócala tú: tira de ellas en el orden de la canción.»
+[   64,4s]     rápido: 830,7 m/s en (280.00, 88.30, 259.60), mover (0.00, 0.00), regresos 0
+[   68,4s] ok: el carillón da el final y deja de llamar
+[   68,4s] ok: objetivo tras el carillón: «Busca a Alba en los Jardines · Campanario: toca la canción entera con las cuerdas de Noa (0/2)»
+[   68,5s]     rápido: 10367,6 m/s en (449.00, 96.30, 243.00), mover (0.00, 0.00), regresos 0
+[   69,0s]     rápido: 35,0 m/s en (449.09, 96.05, 243.39), mover (0.23, 0.97), regresos 0
+[   69,2s] A la cuerda: recorrido en (449.39, 96.05, 244.63), saltos por atasco 0, regresos 0
+[   70,2s] A la cuerda: recorrido en (450.72, 96.05, 245.41), saltos por atasco 0, regresos 0
+[   71,6s] A la cuerda: recorrido en (454.16, 96.05, 246.20), saltos por atasco 0, regresos 0
+[   73,2s] A la cuerda: recorrido en (449.88, 96.05, 245.19), saltos por atasco 0, regresos 0
+[   74,1s]     rápido: 19,4 m/s en (449.65, 96.05, 245.14), mover (0.97, 0.23), regresos 0
+[   74,5s] A la cuerda: recorrido en (452.41, 96.05, 245.79), saltos por atasco 0, regresos 0
+[   75,3s] ok: dos intentos equivocados no resuelven (2 fallidos)
+[   75,8s]     rápido: 33,6 m/s en (450.43, 96.05, 245.32), mover (-0.97, -0.23), regresos 0
+[   75,8s] A la cuerda: recorrido en (449.98, 96.05, 245.21), saltos por atasco 0, regresos 0
+[   76,9s] A la cuerda: recorrido en (450.77, 96.05, 245.40), saltos por atasco 0, regresos 0
+[   78,0s] A la cuerda: recorrido en (452.50, 96.05, 245.81), saltos por atasco 0, regresos 0
+[   78,7s] ok: el principio se ilumina en la partitura (3/6)
+[   79,0s] A la cuerda: recorrido en (454.69, 96.05, 246.32), saltos por atasco 0, regresos 0
+[   79,0s]     rápido: 99,5 m/s en (454.69, 96.05, 246.32), mover (0.00, 0.00), regresos 0
+[   80,6s] A la cuerda: recorrido en (449.95, 96.05, 245.21), saltos por atasco 0, regresos 0
+[   81,7s] A la cuerda: recorrido en (450.72, 96.05, 245.39), saltos por atasco 0, regresos 0
+[   84,5s] ok: la canción completa (grande, mediana, pequeña, diminuta, grande, mediana) devuelve el viento
+[   84,5s] --- Descenso al puerto
+[   85,0s] ok: antes del reloj, la Puerta del Viento está quieta
+[   85,3s]     rápido: 376,8 m/s en (339.80, 88.30, 243.25), mover (0.00, 0.00), regresos 0
+[   87,2s]     rápido: 33,9 m/s en (334.64, 86.87, 238.84), mover (-0.76, -0.65), regresos 0
+[   90,8s] Bajada a pie con el reloj parado: recorrido en (323.66, 76.78, 229.42), saltos por atasco 0, regresos 0
+[   90,8s] ok: sin el reloj en marcha no hay descenso
+[   93,8s] ok: con el reloj en marcha la puerta se abre al viento
+[   94,1s]     rápido: 80,1 m/s en (339.80, 88.30, 243.25), mover (0.00, 0.00), regresos 0
+[   95,9s]     rápido: 16,4 m/s en (337.34, 88.03, 241.15), mover (-0.76, -0.65), regresos 0
+[   96,6s] ok: al cruzar la puerta, el viento la lleva
+[   96,6s]     rápido: 74,2 m/s en (334.15, 86.33, 238.41), mover (0.00, 0.00), regresos 0
+[   97,7s]     rápido: 17,0 m/s en (330.22, 82.63, 235.04), mover (0.00, 0.00), regresos 0
+[   98,0s] ok: suena la música del descenso (descenso), se pone de lado y el control queda en pausa
+[   99,0s]   deslizándose: 2,5 s, en (323.77, 77.29, 231.18), pies a +0,00 m del suelo
+[   99,4s]     rápido: 28,4 m/s en (323.32, 76.86, 230.84), mover (0.34, 0.00), regresos 0
+[  100,1s]     rápido: 14,2 m/s en (318.38, 72.94, 228.17), mover (-0.05, 0.00), regresos 0
+[  102,2s]   deslizándose: 5,7 s, en (305.80, 63.70, 220.35), pies a +0,00 m del suelo
+[  102,6s]     rápido: 39,7 m/s en (305.80, 63.54, 219.60), mover (-0.44, 0.00), regresos 0
+[  104,2s]     rápido: 43,1 m/s en (307.58, 59.16, 208.82), mover (0.31, 0.00), regresos 0
+[  104,6s]     rápido: 17,0 m/s en (311.26, 56.42, 206.63), mover (0.48, 0.00), regresos 0
+[  105,1s]     rápido: 22,2 m/s en (315.10, 53.57, 204.18), mover (0.58, 0.00), regresos 0
+[  105,5s]   deslizándose: 8,9 s, en (319.28, 50.47, 201.51), pies a +0,00 m del suelo
+[  106,1s]     rápido: 71,3 m/s en (319.95, 49.80, 200.54), mover (0.53, 0.00), regresos 0
+[  106,5s]     rápido: 15,1 m/s en (327.66, 45.79, 198.14), mover (0.38, 0.00), regresos 0
+[  107,2s]     rápido: 28,2 m/s en (335.30, 43.11, 200.81), mover (0.04, 0.00), regresos 0
+[  108,0s]     rápido: 14,1 m/s en (341.77, 37.70, 205.95), mover (-0.35, 0.00), regresos 0
+[  108,6s]     rápido: 83,8 m/s en (345.37, 34.63, 209.02), mover (-0.55, 0.00), regresos 0
+[  108,9s]   deslizándose: 12,1 s, en (349.92, 31.88, 209.58), pies a +0,00 m del suelo
+[  109,5s]     rápido: 98,1 m/s en (351.03, 31.29, 209.99), mover (-0.59, 0.00), regresos 0
+[  109,9s]     rápido: 14,1 m/s en (358.53, 27.10, 209.20), mover (-0.49, 0.00), regresos 0
+[  110,4s]     rápido: 66,1 m/s en (362.96, 24.47, 208.69), mover (-0.30, 0.00), regresos 0
+[  111,1s]     rápido: 17,6 m/s en (369.43, 19.95, 210.70), mover (0.03, 0.00), regresos 0
+[  111,5s]     rápido: 15,5 m/s en (374.22, 16.68, 212.51), mover (0.28, 0.00), regresos 0
+[  112,0s]     rápido: 21,8 m/s en (378.76, 13.71, 213.82), mover (0.47, 0.00), regresos 0
+[  112,3s]   deslizándose: 15,3 s, en (382.59, 11.64, 213.13), pies a +0,00 m del suelo
+[  112,8s]     rápido: 51,0 m/s en (383.40, 11.05, 212.29), mover (0.60, 0.00), regresos 0
+[  117,5s] ok: llega al puerto de pie en 16,9 s y vuelve el control; está a 1,4 m del final
+[  117,5s] ok: el descenso dura 16,9 s
+[  117,5s] ok: velocidad máxima 12,5 m/s
+[  117,5s] ok: la cámara no atraviesa nada (810 muestras, 0 dentro; se acercó por obstáculo 236 fotogramas)
+[  117,5s] ok: los pies apoyan en el suelo (peor hueco 0,05 m)
+[  117,5s] ok: debajo de la postura no corre ningún ciclo de andar (velocidad del Animator 0,00)
+[  117,5s] ok: la marea no la devuelve durante el descenso
+[  117,5s] ok: llegar al puerto se apunta para el objetivo
+[  117,5s] ok: vuelve a la postura normal
+[  117,9s]     rápido: 22,6 m/s en (393.40, 5.33, 207.75), mover (-0.91, 0.42), regresos 0
+[  118,8s]     rápido: 14,0 m/s en (387.40, 8.82, 210.55), mover (-0.91, 0.42), regresos 0
+[  119,9s]     rápido: 25,3 m/s en (380.87, 12.72, 213.15), mover (-0.94, -0.34), regresos 0
+[  121,6s]     rápido: 33,5 m/s en (372.43, 18.45, 210.14), mover (-0.94, -0.35), regresos 0
+[  122,4s]     rápido: 37,4 m/s en (369.05, 20.72, 208.93), mover (-0.93, -0.36), regresos 0
+[  124,8s]     rápido: 23,6 m/s en (357.46, 27.76, 208.87), mover (-1.00, 0.10), regresos 0
+[  125,2s]     rápido: 20,1 m/s en (355.30, 28.99, 209.07), mover (-1.00, 0.10), regresos 0
+[  126,3s]     rápido: 17,7 m/s en (350.13, 31.82, 209.57), mover (-0.99, 0.10), regresos 0
+[  126,9s]     rápido: 20,6 m/s en (347.52, 33.42, 209.19), mover (-0.86, -0.51), regresos 0
+[  133,6s]     rápido: 30,0 m/s en (321.06, 49.78, 202.40), mover (-0.92, 0.39), regresos 0
+[  135,0s]     rápido: 18,1 m/s en (316.73, 52.75, 204.22), mover (-0.92, 0.39), regresos 0
+[  137,3s]     rápido: 14,9 m/s en (305.62, 60.45, 208.87), mover (-0.92, 0.40), regresos 0
+[  144,1s]     rápido: 91,7 m/s en (326.53, 79.57, 232.42), mover (0.78, 0.62), regresos 0
+[  144,9s]     rápido: 14,8 m/s en (330.77, 83.40, 235.81), mover (0.78, 0.62), regresos 0
+[  145,5s] Subida a pie desde el puerto: recorrido en (334.29, 86.58, 238.63), saltos por atasco 0, regresos 0
+[  145,5s] ok: subir andando no dispara el descenso
+[  145,5s] --- Interfaz
+[  145,5s] ok: la interfaz propia de la Bahía está aplicada
+[  145,5s]     rápido: 3817,0 m/s en (310.40, 88.30, 280.40), mover (0.00, 0.00), regresos 0
+[  155,8s] Rendimiento: media 46,6 FPS, 1 % peor 20,1 FPS, resolución 640x480
+[  155,8s]   inicio: 3,7 FPS
+[  155,8s]   Cuerdas de las campanas: 53,7 FPS
+[  155,8s]   Descenso al puerto: 55,4 FPS
+[  155,8s]   Interfaz: 49,7 FPS
+[  155,8s] RESULTADO: todo correcto

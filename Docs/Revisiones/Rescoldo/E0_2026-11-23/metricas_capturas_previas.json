@@ -1,0 +1,122 @@
+{
+ "Correccion/juego_guardian.png": {
+  "luminancia_media": 146.6,
+  "contraste_desv": 55.7,
+  "saturacion_media": 0.362,
+  "pct_calido": 68.6,
+  "pct_negros": 1.8,
+  "pct_altas_luces": 3.7
+ },
+ "Correccion/juego_llano.png": {
+  "luminancia_media": 151.7,
+  "contraste_desv": 53.5,
+  "saturacion_media": 0.355,
+  "pct_calido": 68.5,
+  "pct_negros": 1.0,
+  "pct_altas_luces": 6.6
+ },
+ "Correccion/juego_norte.png": {
+  "luminancia_media": 147.4,
+  "contraste_desv": 56.1,
+  "saturacion_media": 0.346,
+  "pct_calido": 66.1,
+  "pct_negros": 1.5,
+  "pct_altas_luces": 5.8
+ },
+ "Correccion/juego_norte_arriba.png": {
+  "luminancia_media": 167.3,
+  "contraste_desv": 32.9,
+  "saturacion_media": 0.409,
+  "pct_calido": 89.4,
+  "pct_negros": 0.0,
+  "pct_altas_luces": 2.3
+ },
+ "Correccion/juego_sur.png": {
+  "luminancia_media": 146.7,
+  "contraste_desv": 59.7,
+  "saturacion_media": 0.375,
+  "pct_calido": 67.9,
+  "pct_negros": 4.9,
+  "pct_altas_luces": 4.6
+ },
+ "Ojo/01_llegada.png": {
+  "luminancia_media": 127.2,
+  "contraste_desv": 57.5,
+  "saturacion_media": 0.292,
+  "pct_calido": 43.8,
+  "pct_negros": 2.2,
+  "pct_altas_luces": 8.9
+ },
+ "Ojo/02_ojos_hacia_la_fragua.png": {
+  "luminancia_media": 87.8,
+  "contraste_desv": 32.0,
+  "saturacion_media": 0.54,
+  "pct_calido": 48.2,
+  "pct_negros": 6.5,
+  "pct_altas_luces": 0.0
+ },
+ "Ojo/03_ojos_hacia_la_escala.png": {
+  "luminancia_media": 84.0,
+  "contraste_desv": 32.8,
+  "saturacion_media": 0.517,
+  "pct_calido": 42.4,
+  "pct_negros": 5.8,
+  "pct_altas_luces": 0.0
+ },
+ "Ojo/04_tele_escala_rota.png": {
+  "luminancia_media": 110.5,
+  "contraste_desv": 21.9,
+  "saturacion_media": 0.52,
+  "pct_calido": 85.6,
+  "pct_negros": 0.0,
+  "pct_altas_luces": 0.0
+ },
+ "Ojo/05_tele_puerta.png": {
+  "luminancia_media": 112.2,
+  "contraste_desv": 35.8,
+  "saturacion_media": 0.527,
+  "pct_calido": 77.7,
+  "pct_negros": 2.7,
+  "pct_altas_luces": 0.0
+ },
+ "Ojo/06_guardian.png": {
+  "luminancia_media": 127.6,
+  "contraste_desv": 57.4,
+  "saturacion_media": 0.303,
+  "pct_calido": 49.5,
+  "pct_negros": 3.3,
+  "pct_altas_luces": 6.9
+ },
+ "Ojo/07_llano_y_sentados.png": {
+  "luminancia_media": 78.3,
+  "contraste_desv": 21.6,
+  "saturacion_media": 0.153,
+  "pct_calido": 0.0,
+  "pct_negros": 2.8,
+  "pct_altas_luces": 0.0
+ },
+ "Ojo/08_hacia_el_sur_brecha.png": {
+  "luminancia_media": 76.1,
+  "contraste_desv": 47.8,
+  "saturacion_media": 0.346,
+  "pct_calido": 29.6,
+  "pct_negros": 36.8,
+  "pct_altas_luces": 0.0
+ },
+ "Ojo/09_escala_general.png": {
+  "luminancia_media": 73.2,
+  "contraste_desv": 22.1,
+  "saturacion_media": 0.18,
+  "pct_calido": 0.0,
+  "pct_negros": 3.7,
+  "pct_altas_luces": 0.0
+ },
+ "Ojo/10_ojo_cerca.png": {
+  "luminancia_media": 119.6,
+  "contraste_desv": 62.4,
+  "saturacion_media": 0.269,
+  "pct_calido": 39.2,
+  "pct_negros": 3.9,
+  "pct_altas_luces": 6.0
+ }
+}

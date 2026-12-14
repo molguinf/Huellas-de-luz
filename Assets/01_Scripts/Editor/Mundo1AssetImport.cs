@@ -27,7 +27,7 @@ namespace HuellasDeLuz.EditorTools
 
         void OnPreprocessAudio()
         {
-            if (!assetPath.Contains("05_Audio/Mundo1"))
+            if (!assetPath.Contains("05_Audio/Mundo1") && !assetPath.Contains("Huellas/Sonidos"))
                 return;
             var importer = (AudioImporter)assetImporter;
             bool longClip = assetPath.Contains("/Mus_") || assetPath.Contains("/Amb_");

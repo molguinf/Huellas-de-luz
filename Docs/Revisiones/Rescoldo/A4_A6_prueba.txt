@@ -1,0 +1,13 @@
+OK Arranca la escena con el tramo final
+OK La marca errónea deja corregir la brasa
+OK Se confirma la marca 1
+OK Se confirma la marca 2
+OK Se confirma la marca 3
+OK A4 enciende la Fragua
+OK La corriente llega al checkpoint del Vado
+OK Llega a la isla de Columna_1
+OK Llega a la isla de Columna_2
+OK A5 habilita la Gran Escala
+OK El yunque convierte la correa en el tramo final
+OK Cruzar el Alba completa El Rescoldo
+OK La resolución y el cierre se restauran al cargar

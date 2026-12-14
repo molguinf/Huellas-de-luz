@@ -38,6 +38,8 @@ namespace HuellasDeLuz.Rescoldo
                 if (hit.transform.IsChildOf(transform) || hit.normal.y <= 0.8f || hit.distance >= distancia) continue;
                 MarcaSueloRescoldo marca = hit.collider.GetComponentInParent<MarcaSueloRescoldo>();
                 if (marca != null && !marca.PermiteHuella) continue;
+                // A0: ni las costras ni sus huecos son posiciones seguras, aunque el fondo del hueco sea terreno firme.
+                if (SendaRescoldo.EnZonaSinHuella(hit.point)) continue;
                 encontrado = hit; distancia = hit.distance;
             }
             return encontrado.collider != null;
@@ -67,7 +69,9 @@ namespace HuellasDeLuz.Rescoldo
             }
             else cima = Mathf.Max(cima, transform.position.y);
             resbalando = player.Resbalando ? resbalando + Time.deltaTime : 0;
-            if (transform.position.y < RescoldoMapa.LimiteCaida || cima - transform.position.y > 16f || resbalando > 1.8f)
+            float caida = sesion.A1 != null && sesion.A1.Activo && A1Celdas.Contiene(transform.position) &&
+                cima > 10f ? 5f : 16f;
+            if (transform.position.y < RescoldoMapa.LimiteCaida || cima - transform.position.y > caida || resbalando > 1.8f)
                 StartCoroutine(Recuperar());
         }
         Vector3 Destino(out Quaternion giro)
@@ -85,12 +89,26 @@ namespace HuellasDeLuz.Rescoldo
             giro = fallback != null ? fallback.rotation : transform.rotation;
             return fallback != null ? fallback.position : RescoldoMapa.Ojo + Vector3.up;
         }
-        IEnumerator Recuperar()
+        /// <summary>
+        /// A0: regreso a un destino elegido por quien lo pide (la senda barrida tras romper una costra), con el mismo
+        /// fundido y el mismo bloqueo de control. Si el destino no es firme o está ocupado, usa la última huella segura.
+        /// </summary>
+        public bool RecuperarHacia(Vector3 destino, Quaternion giro)
+        {
+            if (Recuperando || !isActiveAndEnabled) return false;
+            StartCoroutine(Recuperar(destino, giro));
+            return true;
+        }
+        IEnumerator Recuperar() => Recuperar(null, Quaternion.identity);
+        IEnumerator Recuperar(Vector3? pedido, Quaternion giroPedido)
         {
             Recuperando = true; Devoluciones++;
             sesion.Hud.CerrarPaneles(); sesion.Hud.SetIndicacion(null);
             for (float t = 0; t < 0.22f; t += Time.unscaledDeltaTime) { sesion.Hud.OpacidadFundido(t / 0.22f); yield return null; }
-            Vector3 destino = Destino(out Quaternion giro);
+            Vector3 destino; Quaternion giro;
+            Physics.SyncTransforms();
+            if (pedido.HasValue && SueloEn(pedido.Value, out _) && Libre(pedido.Value, null)) { destino = pedido.Value; giro = giroPedido; }
+            else destino = Destino(out giro);
             player.Teleport(destino, giro); cima = destino.y; resbalando = 0;
             yield return null;
             for (float t = 0; t < 0.3f; t += Time.unscaledDeltaTime) { sesion.Hud.OpacidadFundido(1 - t / 0.3f); yield return null; }

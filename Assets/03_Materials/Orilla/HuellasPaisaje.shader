@@ -33,6 +33,7 @@ Shader "Huellas/Paisaje"
                 half4 _TonoArena;
                 half _Interior;
             CBUFFER_END
+            float _BahiaBocaSeca, _BahiaVeloPuerto;
             struct A { float4 p : POSITION; float3 n : NORMAL; half4 c : COLOR; };
             struct V { float4 cs : SV_POSITION; float3 w : TEXCOORD0; half3 n : TEXCOORD1; half4 c : COLOR; };
             V Vert(A v)
@@ -84,8 +85,26 @@ Shader "Huellas/Paisaje"
                 // Humedad: la roca queda oscura y brillante justo por encima de donde llegan las nubes.
                 half humedad = 1.0 - smoothstep(0.5, 14.0, i.w.y - _OR_Marea.x);
                 color *= 1.0 - humedad * 0.22;
+                // Luz difusa y localizada en la cantería del puerto y la primera galería.
+                float mural = 1.0 - smoothstep(2.0, 8.0, distance(i.w, float3(384, 6.5, 192.0)));
+                float portal = 1.0 - smoothstep(2.0, 8.5, distance(i.w, float3(630, -11.5, 257.0)));
+                float sala = 1.0 - smoothstep(3.0, 19.0, distance(i.w, float3(689, -39.0, 263.0)));
+                float ejeGaleria = 630.0 + 0.2 * clamp(i.w.z - 258.0, 0.0, 10.0) + 0.82 * max(i.w.z - 268.0, 0.0);
+                float corredor = 1.0 - smoothstep(3.0, 6.5, abs(i.w.x - ejeGaleria));
+                corredor *= smoothstep(255.0, 259.0, i.w.z) * (1.0 - smoothstep(282.0, 286.0, i.w.z));
+                corredor *= 1.0 - smoothstep(-12.0, -7.0, i.w.y);
+                color += i.c.rgb * _BahiaBocaSeca * (mural * half3(0.42,0.38,0.36) +
+                    portal * half3(0.42,0.41,0.52) + corredor * half3(0.46,0.49,0.68) + sala * half3(0.49,0.40,0.35));
+                float brumaRamal = 1.0 - smoothstep(3.0, 8.5, distance(i.w, float3(695, -54, 187)));
+                float brumaSala = 1.0 - smoothstep(3.0, 9.0, distance(i.w, float3(663, -54, 197)));
+                float brasero = 1.0 - smoothstep(1.3, 12.0, distance(i.w, float3(712, -50.8, 60)));
+                color += i.c.rgb * _BahiaBocaSeca * (brumaRamal * half3(0.30,0.40,0.58) +
+                    brumaSala * half3(0.41,0.52,0.68) + brasero * half3(0.79,0.56,0.39));
                 color += _Emision * i.c.rgb;
                 color = lerp(color, OR_ColorAire(vista) * 1.06, OR_BrumaBaja(i.w) * 0.5 * saturate((d - 70.0) / 260.0));
+                float puertoDormido = (1.0 - smoothstep(33.0, 95.0, distance(i.w.xz, float2(393, 196))))
+                    * (1.0 - smoothstep(18.0, 47.0, i.w.y));
+                color = lerp(color, OR_ColorAire(vista), puertoDormido * _BahiaVeloPuerto * 0.94);
                 return half4(OR_Aerea(color, i.w), 1.0);
             }
             ENDHLSL

@@ -138,6 +138,9 @@ namespace HuellasDeLuz.Interaction
             callback?.Invoke();
         }
 
+        /// <summary>El objetivo que se muestra ahora (vacío si no hay): lo repite el mapa del Cuaderno.</summary>
+        public string ObjectiveText => objectiveGroup != null && objectiveGroup.gameObject.activeSelf && objectiveText != null ? objectiveText.text : "";
+
         public void SetObjective(string objective)
         {
             bool show = !string.IsNullOrEmpty(objective);

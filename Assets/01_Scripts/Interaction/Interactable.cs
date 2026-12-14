@@ -12,7 +12,7 @@ namespace HuellasDeLuz.Interaction
         static readonly List<Interactable> active = new List<Interactable>();
         public static IReadOnlyList<Interactable> Active => active;
 
-        [SerializeField] float interactionRadius = 2f;
+        [SerializeField] protected float interactionRadius = 2f;
         [Tooltip("Punto desde el que se mide la distancia. Si está vacío se usa la posición del objeto.")]
         [SerializeField] Transform interactionPoint = null;
         [Tooltip("Bandera necesaria para poder interactuar (vacío: ninguna).")]

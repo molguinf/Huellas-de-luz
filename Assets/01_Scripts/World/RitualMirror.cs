@@ -1,5 +1,6 @@
 using System.Collections;
 using HuellasDeLuz.Audio;
+using HuellasDeLuz.Bahia;
 using HuellasDeLuz.Interaction;
 using UnityEngine;
 
@@ -33,7 +34,12 @@ namespace HuellasDeLuz.World
         public int Step => step;
         public int CorrectStep => correctStep;
 
-        public override string Prompt => $"Girar el {displayName}";
+        string DestinoActual => pitch > 0f
+            ? (ritual.EnBahia && ritual.EsHuella(this) && Aligned ? "la constelación del este" : ritual.DescribeSky(step))
+            : ritual.DescribeStep(step);
+
+        public override string Prompt => ritual != null && ritual.EnBahia
+            ? $"Girar el {displayName} · {DestinoActual}" : $"Girar el {displayName}";
         public override bool CanInteract => base.CanInteract && !rotating && ritual != null && ritual.MirrorsUnlocked(this);
 
         void Start()
@@ -47,7 +53,7 @@ namespace HuellasDeLuz.World
             step = (step + 1) % Pasos;
             AudioDirector.Sfx("espejo");
             StartCoroutine(Turn());
-            interactor.Hud?.ShowToast($"El {displayName} mira hacia {(pitch > 0f ? ritual.DescribeSky(step) : ritual.DescribeStep(step))}.", 3f);
+            interactor.Hud?.ShowToast($"El {displayName} mira hacia {DestinoActual}.", 3f);
             ritual.OnMirrorTurned(this);
         }
 
@@ -69,6 +75,8 @@ namespace HuellasDeLuz.World
 
         Quaternion RotationFor(int s)
         {
+            if (ritual != null && ritual.EnBahia && ritual.EsHuella(this) && s == correctStep)
+                return Quaternion.LookRotation(IndicacionesFaro.Constelacion - head.position);
             if (destinos != null && destinos.Length > 0)
                 return Quaternion.LookRotation(destinos[s] - head.position);
             return Quaternion.Euler(-pitch, s * 45f, 0f);

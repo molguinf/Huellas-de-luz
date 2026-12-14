@@ -3,6 +3,7 @@ using HuellasDeLuz.CameraSystem;
 using HuellasDeLuz.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace HuellasDeLuz.Rescoldo
 {
@@ -26,6 +27,15 @@ namespace HuellasDeLuz.Rescoldo
         public PlayerController Protagonista => protagonista;
         public InteractuableRescoldo Enfocado { get; private set; }
         public bool Lista => lista;
+        /// <summary>Mientras haya una vista guiada (conversación encuadrada, camino hacia las Celdas), no se mueve ni se orbita.</summary>
+        public bool EnCinematica { get; set; }
+        A0Amparo a0;
+        public A0Amparo A0 => a0;
+        public A1Celdas A1 { get; private set; }
+        public PasoRescoldo Paso { get; private set; }
+        public string ObjetivoActual => Paso != null && Paso.Activo ? Paso.Objetivo() :
+            A1 != null && A1.Activo ? A1.Objetivo() :
+            a0 != null ? a0.Objetivo() : ContenidoRescoldo.Objetivo(progreso);
 
         void Awake()
         {
@@ -40,7 +50,24 @@ namespace HuellasDeLuz.Rescoldo
             mapa = new InputAction("Rescoldo_Mapa", InputActionType.Button, "<Keyboard>/m");
             llamada = GetComponent<LlamadaRescoldo>() ?? gameObject.AddComponent<LlamadaRescoldo>();
             hud.SolicitarRecordatorio = RecordarObjetivo;
-            hud.SolicitarGuardar = () => { if (progreso.Guardar()) { hud.LimpiarError(); hud.Avisar("Estado de El Rescoldo guardado."); } };
+            hud.SolicitarReinicio = () =>
+            {
+                if (!progreso.Reiniciar()) return;
+                Time.timeScale = 1; pausada = false;
+#if UNITY_EDITOR
+                UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(gameObject.scene.path,
+                    new LoadSceneParameters(LoadSceneMode.Single));
+#else
+                SceneManager.LoadScene(gameObject.scene.buildIndex);
+#endif
+            };
+            hud.SolicitarSalida = salir =>
+            {
+                if (!progreso.Guardar()) return;
+                Time.timeScale = 1f;
+                if (salir) Application.Quit();
+                else SceneManager.LoadScene("Menu_Principal");
+            };
             progreso.Cambio += AlCambiar; progreso.Error += AlError;
             fuente = gameObject.AddComponent<AudioSource>(); fuente.playOnAwake = false; fuente.spatialBlend = 0;
             const int n = 4410;
@@ -67,6 +94,16 @@ namespace HuellasDeLuz.Rescoldo
         }
         IEnumerator Start()
         {
+            a0 = FindAnyObjectByType<A0Amparo>();
+            A1 = FindAnyObjectByType<A1Celdas>();
+            if (A1 != null)
+            {
+                Paso = new GameObject("Continuación de El Rescoldo").AddComponent<PasoRescoldo>();
+                Paso.transform.SetParent(transform, false);
+                Paso.Conectar(this);
+            }
+            if (!progreso.Tiene(ContenidoRescoldo.Ojo))
+                StartCoroutine(hud.MostrarTituloInicial());
             while (llegada != null && !llegada.Terminada) yield return null;
             lista = true; hud.Habilitar(true);
             progreso.Activar(ContenidoRescoldo.Ojo);
@@ -83,19 +120,19 @@ namespace HuellasDeLuz.Rescoldo
                 hud.ActualizarDiario();
                 fuente.PlayOneShot(pulso);
             }
-            if (id == ContenidoRescoldo.Guardian || id == ContenidoRescoldo.Panorama || id == ContenidoRescoldo.A0) RecordarObjetivo();
+            RecordarObjetivo();
             progreso.Guardar();
         }
-        public void RecordarObjetivo() => hud.MostrarObjetivo(ContenidoRescoldo.Objetivo(progreso));
+        public void RecordarObjetivo() => hud.MostrarObjetivo(ObjetivoActual);
         public void AplicarBloqueos()
         {
             bool recuperar = regreso != null && regreso.Recuperando;
             bool detener = hud.DiarioAbierto || hud.PausaAbierta;
             if (detener && !pausada) { tiempoAnterior = Time.timeScale; Time.timeScale = 0; pausada = true; }
             else if (!detener && pausada) { Time.timeScale = tiempoAnterior; pausada = false; }
-            bool bloqueada = !lista || hud.Modal || recuperar || protagonista.Guiada;
+            bool bloqueada = !lista || hud.Modal || recuperar || protagonista.Guiada || EnCinematica;
             protagonista.InputEnabled = !bloqueada;
-            if (orbita != null) orbita.enabled = orbitaInicial && !hud.Modal && !recuperar;
+            if (orbita != null) orbita.enabled = orbitaInicial && !hud.Modal && !recuperar && !EnCinematica;
             bool cursor = hud.Modal;
             Cursor.lockState = cursor ? CursorLockMode.None : CursorLockMode.Locked;
             Cursor.visible = cursor;
@@ -103,7 +140,11 @@ namespace HuellasDeLuz.Rescoldo
         void Update()
         {
             AplicarBloqueos();
-            if (!lista || protagonista.Guiada || (regreso != null && regreso.Recuperando))
+            Vector3 alOjo = protagonista.transform.position - RescoldoMapa.Ojo; alOjo.y = 0;
+            hud.MostrarZona(Paso?.Zona(protagonista.transform.position) ??
+                (A1 != null && A1.Activo && A1Celdas.Contiene(protagonista.transform.position) ?
+                "LAS CELDAS" : ContenidoRescoldo.Zona(alOjo.magnitude)));
+            if (!lista || protagonista.Guiada || EnCinematica || (regreso != null && regreso.Recuperando))
             { Enfocado = null; hud.SetIndicacion(null); return; }
             if (hud.DialogoAbierto)
             {

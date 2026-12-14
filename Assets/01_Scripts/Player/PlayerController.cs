@@ -179,10 +179,26 @@ namespace HuellasDeLuz.Player
             Vector3 motion = (horizontalVelocity + slide + Vector3.up * verticalVelocity) * dt;
             CollisionFlags flags = controller.Move(motion);
 
+            // Actualiza el aterrizaje con el resultado de este movimiento, sin esperar
+            // al siguiente fotograma ni conservar la velocidad acumulada de caida.
+            if ((flags & CollisionFlags.Below) != 0 && verticalVelocity <= 0f)
+            {
+                IsGrounded = true;
+                lastGroundedTime = Time.time;
+                verticalVelocity = -groundedStickVelocity;
+            }
+
             if ((flags & CollisionFlags.Above) != 0 && verticalVelocity > 0f)
                 verticalVelocity = 0f;
+            // Ayuda en escaleras: si choca de frente andando y delante hay un peldaño que se puede pisar, lo sube.
+            if ((flags & CollisionFlags.Sides) != 0 && IsGrounded && direction.sqrMagnitude > 0.01f)
+                SubirPeldano(direction.normalized);
+            // Un choque solo puede frenar, nunca acelerar: si algo aparece o se mueve encima de ella (una reja, una barca,
+            // un objeto al interactuar), el empuje para sacarla de dentro no se convierte en velocidad y no sale volando.
             if ((flags & CollisionFlags.Sides) != 0)
-                horizontalVelocity = Vector3.ProjectOnPlane(controller.velocity, Vector3.up);
+                horizontalVelocity = Vector3.ClampMagnitude(Vector3.ProjectOnPlane(controller.velocity, Vector3.up), horizontalVelocity.magnitude);
+            if (horizontalVelocity.sqrMagnitude > runSpeed * runSpeed * 2.25f)
+                horizontalVelocity = horizontalVelocity.normalized * runSpeed * 1.5f;
         }
 
         void OnControllerColliderHit(ControllerColliderHit hit)
@@ -194,6 +210,30 @@ namespace HuellasDeLuz.Player
                 return;
             steepNormal = hit.normal;
             steepTime = Time.time;
+        }
+
+        const float PeldanoMaximo = 0.55f;
+
+        /// <summary>
+        /// Sube un peldaño de hasta 0,55 m cuando el CharacterController se queda enganchado en su borde (huellas cortas,
+        /// cantos que no coinciden con la colisión): busca suelo llano justo delante y por encima, y la coloca encima.
+        /// </summary>
+        void SubirPeldano(Vector3 dir)
+        {
+            Vector3 pies = transform.position + controller.center + Vector3.down * (controller.height * 0.5f);
+            float r = controller.radius;
+            Vector3 alto = pies + Vector3.up * (PeldanoMaximo + r + 0.05f);
+            // Nada delante a la altura del peldaño más alto (no es una pared).
+            if (Physics.SphereCast(alto, r * 0.9f, dir, out _, r + 0.35f, groundLayers, QueryTriggerInteraction.Ignore))
+                return;
+            Vector3 delante = alto + dir * (r + 0.3f);
+            if (!Physics.SphereCast(delante, r * 0.8f, Vector3.down, out RaycastHit suelo, PeldanoMaximo + r + 0.1f, groundLayers, QueryTriggerInteraction.Ignore))
+                return;
+            float subida = suelo.point.y - pies.y;
+            if (subida < 0.05f || subida > PeldanoMaximo || suelo.normal.y < 0.75f)
+                return;
+            controller.Move(Vector3.up * (subida + 0.02f));
+            controller.Move(dir * 0.12f);
         }
 
         Vector3 CameraRelative(Vector2 input)
@@ -252,8 +292,12 @@ namespace HuellasDeLuz.Player
         public void VelocidadGuiada(Vector3 v) => horizontalVelocity = Vector3.ProjectOnPlane(v, Vector3.up);
 
         /// <summary>Coloca al protagonista en una posición segura sin que la cámara barra el escenario.</summary>
+        /// <summary>Último momento en que se la colocó a mano (viaje, regreso, carga): no es una caída.</summary>
+        public float UltimoTeleport { get; private set; } = float.NegativeInfinity;
+
         public void Teleport(Vector3 position, Quaternion rotation)
         {
+            UltimoTeleport = Time.time;
             Vector3 delta = position - transform.position;
 
             controller.enabled = false;

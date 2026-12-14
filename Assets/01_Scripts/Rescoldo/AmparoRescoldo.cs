@@ -2,51 +2,56 @@ using UnityEngine;
 
 namespace HuellasDeLuz.Rescoldo
 {
-    /// <summary>
-    /// A0 — Amparo, la anciana que barre la senda (diseño §6 y §7 A0). Enseña a leer el suelo: lo barrido es firme y
-    /// la ceniza que sube en remolinos con grietas rojas esconde costra. Responde si la protagonista ya se hundió en una.
-    /// De pasada deja la pista obligatoria del Guardián (§2, D-27). Hablar con ella completa A0.
-    /// La crea CostrasRescoldo en su sitio del mapa; su figura es la del modelo de almas.
-    /// </summary>
+    [RequireComponent(typeof(AmparoAnimacion))]
     public class AmparoRescoldo : InteractuableRescoldo
     {
-        static readonly string[] Ensenanza =
-        {
-            "La ceniza parece suelo, pero no lo es en todas partes. Debajo duerme la brasa, y la costra que la tapa es fina.",
-            "Donde la ceniza se levanta sola en remolinos y asoma una grieta roja, no pongas el pie.",
-            "Hubo uno que llegó antes que todos. No subió. Dijo que alguien tenía que alumbrar.",
-            "Yo barro para el que llega. La senda sigue hasta las Celdas. Ve por lo barrido, despacio."
-        };
+        AmparoAnimacion animacion;
 
-        public override Vector3 Punto => transform.position + Vector3.up * 1.1f;
+        void Awake() => animacion = GetComponent<AmparoAnimacion>();
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            CostrasRescoldo.Cedio += OirCostra;
+        }
+        protected override void OnDisable()
+        {
+            CostrasRescoldo.Cedio -= OirCostra;
+            base.OnDisable();
+        }
+        void OirCostra(Vector3 punto)
+        {
+            if (Vector3.Distance(transform.position, punto) < 35f) animacion.Mirar(punto, 2.5f);
+        }
+
+        public override Vector3 Punto => transform.position + Vector3.up * 1.22f;
         public override string Indicacion => "Hablar con Amparo";
-        public override bool Disponible(ProgresoRescoldo progreso) => isActiveAndEnabled && progreso.Tiene(ContenidoRescoldo.Guardian);
 
         public override void Interactuar(RescoldoSesion sesion)
         {
-            ProgresoRescoldo progreso = sesion.Progreso;
-            string[] lineas;
-            if (progreso.Tiene(ContenidoRescoldo.A0))
-                lineas = progreso.Tiene(ContenidoRescoldo.CostraRota)
-                    ? new[] { "Lo barrido no se hunde. Lo demás, ya lo sabes." }
-                    : new[] { "Por lo barrido, hija. Siempre por lo barrido." };
-            else
-            {
-                string primera = progreso.Tiene(ContenidoRescoldo.CostraRota)
-                    ? "Ya te mordió la ceniza, ¿eh? Aquí nadie cae lejos. Se cae, y se vuelve a lo barrido."
-                    : "Por lo barrido, hija. Siempre por lo barrido.";
-                lineas = new string[Ensenanza.Length + 1];
-                lineas[0] = primera;
-                Ensenanza.CopyTo(lineas, 1);
-            }
-            sesion.Hud.AbrirDialogo("Amparo", lineas, () =>
-            {
-                if (!progreso.Tiene(ContenidoRescoldo.A0))
+            var a0 = sesion.A0;
+            if (a0 == null) return;
+            var progreso = sesion.Progreso;
+            bool cayo = progreso.Tiene(ContenidoRescoldo.CostraRota);
+            bool converso = progreso.Tiene(ContenidoRescoldo.Conversacion);
+            var lineas = converso
+                ? new[] { new LineaRescoldo("Amparo", "Sigue las losas hasta el farol del Umbral. Las Celdas quedan más allá.", animacion.Asentir) }
+                : new[]
                 {
-                    progreso.Activar(ContenidoRescoldo.A0);
-                    progreso.Guardar();
-                }
-            });
+                    new LineaRescoldo("Amparo", cayo ? "Ya te mordió la ceniza, ¿eh? Desde el fondo se puede salir de un salto." : "Por lo barrido, hija. Siempre por lo barrido.", animacion.Asentir),
+                    new LineaRescoldo(RescoldoHUD.Protagonista, "¿Cómo sé dónde puedo pisar?"),
+                    new LineaRescoldo("Amparo", "Si la ceniza se levanta sola y ves grietas rojas, vuelve a las losas. Si cruje bajo tus pies, todavía puedes apartarte."),
+                    new LineaRescoldo(RescoldoHUD.Protagonista, "¿Tú limpias todo este camino?"),
+                    new LineaRescoldo("Amparo", "Alguien tiene que hacerlo. Aunque mañana vuelva a estar cubierto.", () => animacion.BajarLaVista(2f)),
+                    new LineaRescoldo("Amparo", "Hubo uno que llegó antes que todos. No subió. Dijo que alguien tenía que alumbrar."),
+                    new LineaRescoldo("Amparo", "Sigue las losas hasta el farol del Umbral. Desde allí verás el camino a las Celdas.", () => animacion.Mirar(a0.Umbral, 3f))
+                };
+            if (!sesion.Hud.AbrirConversacion(lineas, () =>
+            {
+                a0.TerminarConversacion();
+                animacion.Barrer();
+            })) return;
+            animacion.Atender(sesion.Protagonista.transform.position);
+            a0.EncuadrarConversacion();
         }
     }
 }

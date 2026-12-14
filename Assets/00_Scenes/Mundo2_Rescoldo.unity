@@ -119,6 +119,96 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &71113145
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 71113146}
+  - component: {fileID: 71113148}
+  - component: {fileID: 71113147}
+  m_Layer: 0
+  m_Name: Mojon_A0_Farol
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &71113146
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71113145}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 823517799}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &71113147
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71113145}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e5a09fd1ae252284ca647fa21e158c94, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &71113148
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71113145}
+  m_Mesh: {fileID: 4300000, guid: 25d8d8c056cd6924ba96efd30b0d3f36, type: 2}
 --- !u!1001 &190632248
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -454,6 +544,7 @@ GameObject:
   - component: {fileID: 426802117}
   - component: {fileID: 426802116}
   - component: {fileID: 426802115}
+  - component: {fileID: 426802118}
   m_Layer: 0
   m_Name: Rescoldo_Juego
   m_TagString: Untagged
@@ -516,6 +607,117 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3834fb4abb6eee145a3eb561b97be11b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HuellasDeLuz.Rescoldo.ProgresoRescoldo
+--- !u!114 &426802118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 426802113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a58e84469e6c2b4fa7b6a528c6481c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HuellasDeLuz.Rescoldo.LlamadaRescoldo
+  materialLlamada: {fileID: 2100000, guid: 8b5484f230822af4f94c66cd07e1a60f, type: 2}
+  sonidoLlamada: {fileID: 8300000, guid: a5327aa5685d26b4686042d525fa8583, type: 3}
+--- !u!1 &493739766
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 493739768}
+  - component: {fileID: 493739767}
+  m_Layer: 0
+  m_Name: Luz del Umbral
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!108 &493739767
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493739766}
+  m_Enabled: 1
+  serializedVersion: 13
+  m_Type: 2
+  m_Color: {r: 1, g: 0.59, b: 0.29, a: 1}
+  m_Intensity: 0.35
+  m_Range: 7
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShapeRadius: 0.025
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!4 &493739768
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493739766}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.38, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 823517799}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &506737310
 GameObject:
   m_ObjectHideFlags: 0
@@ -6058,6 +6260,87 @@ MonoBehaviour:
   id: rescoldo.cp.ojo
   radio: 3
   sesion: {fileID: 426802115}
+--- !u!1 &823517798
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 823517799}
+  m_Layer: 0
+  m_Name: "Moj\xF3n del Umbral"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &823517799
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 823517798}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -34.823547, y: -0.10450417, z: -177.9068}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 996091350}
+  - {fileID: 71113146}
+  - {fileID: 493739768}
+  m_Father: {fileID: 2102990991}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &895950596
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 895950598}
+  - component: {fileID: 895950597}
+  m_Layer: 0
+  m_Name: Umbral del Llano
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &895950597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895950596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23b34670e1fddd346b311cf214f9f09d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HuellasDeLuz.Rescoldo.PuntoSeguroCeniza
+  id: rescoldo.cp.llano
+  radio: 3
+  sesion: {fileID: 0}
+--- !u!4 &895950598
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895950596}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.5504906, z: -0, w: 0.83484143}
+  m_LocalPosition: {x: -35.867435, y: -0.04255613, z: -180.34253}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2102990991}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &910000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -6121,9 +6404,11 @@ MonoBehaviour:
   materialCostra: {fileID: 2100000, guid: b3be9ecfef2156e46816981be99e2f0d, type: 2}
   materialCeniza: {fileID: 2100000, guid: a4e423ef05a058d4bb756b1987a71bc4, type: 2}
   materialChispa: {fileID: 2100000, guid: faa1e06913bf447a9daa719157d9729a, type: 2}
-  aviso: 0.35
+  tiempoAviso: 0.9
   esperaEnHueco: 0.6
   rehacer: 3
+  huecoMinimo: 0.5
+  primeraCostra: 1
 --- !u!1001 &933256292
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6296,6 +6581,96 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7787603318744104186, guid: de5b2ed02e7db8e49b2ff75276af649a, type: 3}
+--- !u!1 &996091349
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 996091350}
+  - component: {fileID: 996091352}
+  - component: {fileID: 996091351}
+  m_Layer: 0
+  m_Name: Mojon_A0_Pilar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &996091350
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996091349}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 823517799}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &996091351
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996091349}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: b3be9ecfef2156e46816981be99e2f0d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &996091352
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996091349}
+  m_Mesh: {fileID: 4300000, guid: 1142dc39bbfffbd478a94c414240429a, type: 2}
 --- !u!1001 &1003224371
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6405,6 +6780,79 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ff41f8d91534ceb459a27675923b028a, type: 3}
   m_PrefabInstance: {fileID: 1003224371}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1019658456
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1250283769}
+    m_Modifications:
+    - target: {fileID: 5093125243869718801, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+      propertyPath: m_Name
+      value: Amparo
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941983061533082942, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.9253364
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941983061533082942, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.068840705
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941983061533082942, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -197.26793
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941983061533082942, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.8348415
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941983061533082942, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941983061533082942, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.55049044
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941983061533082942, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941983061533082942, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941983061533082942, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941983061533082942, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+--- !u!114 &1019658457 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6711555569176329718, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+  m_PrefabInstance: {fileID: 1019658456}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7032cb46de046d59089a0dcdd9f9c5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HuellasDeLuz.Rescoldo.AmparoRescoldo
+--- !u!4 &1019658458 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7941983061533082942, guid: 93c409166184bbc4a90c2bf793266dac, type: 3}
+  m_PrefabInstance: {fileID: 1019658456}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1029970406
 GameObject:
@@ -7112,6 +7560,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: e5a09fd1ae252284ca647fa21e158c94, type: 2}
+    - target: {fileID: -5754084199372789682, guid: 4582e1f045c042b4a8cfa20d81c4fa59, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: a754b21d600829947b1c5ac934e375d2, type: 2}
     - target: {fileID: 919132149155446097, guid: 4582e1f045c042b4a8cfa20d81c4fa59, type: 3}
       propertyPath: m_Name
       value: Rescoldo_Almas
@@ -7157,6 +7609,7 @@ Transform:
   m_Children:
   - {fileID: 1241975987}
   - {fileID: 1985304070}
+  - {fileID: 1019658458}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1570070164
@@ -7265,6 +7718,58 @@ MonoBehaviour:
   fuerza: 0.55
   protagonista: {fileID: 1817071048}
   fuerzaSobreProtagonista: 1.4
+--- !u!1 &1584813953
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1584813955}
+  - component: {fileID: 1584813954}
+  m_Layer: 0
+  m_Name: A1 - Los contrapesos de Las Celdas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1584813954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584813953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fa5ac3d0597f1e478e74410e21f0029, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HuellasDeLuz.Rescoldo.A1Celdas
+  sesion: {fileID: 426802115}
+  piedra: {fileID: 2100000, guid: f8f6950b92543aa438ffaf04e3a855f7, type: 2}
+  hierro: {fileID: 2100000, guid: 2a7e3016a0fb7b148b8019dce656440b, type: 2}
+  madera: {fileID: 2100000, guid: 5e37afc3d4fa9404e8d9a87be496fdaf, type: 2}
+  ceniza: {fileID: 2100000, guid: a4e423ef05a058d4bb756b1987a71bc4, type: 2}
+  alma: {fileID: 2100000, guid: e5a09fd1ae252284ca647fa21e158c94, type: 2}
+  ambienteCuerdas: {fileID: 0}
+  recompensaMusical: {fileID: 0}
+--- !u!4 &1584813955
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584813953}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1664561074
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8352,6 +8857,8 @@ MonoBehaviour:
   centro: {x: 40, y: 0, z: -235}
   radio: 70
   aparicion: {x: 40, y: -0.38, z: -235}
+  anchoCorredor: 7.5
+  finCorredor: 357
 --- !u!114 &1817071051
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8995,6 +9502,53 @@ MonoBehaviour:
   lineas:
   - "Te dije que te esperar\xEDa arriba. Esto es arriba, aunque no lo parezca."
   descubrimiento: rescoldo.encuentro.guardian
+--- !u!1 &2010443174
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2010443176}
+  - component: {fileID: 2010443175}
+  m_Layer: 0
+  m_Name: Pie de las Celdas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2010443175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010443174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23b34670e1fddd346b311cf214f9f09d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HuellasDeLuz.Rescoldo.PuntoSeguroCeniza
+  id: rescoldo.cp.pie_celdas
+  radio: 3
+  sesion: {fileID: 0}
+--- !u!4 &2010443176
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010443174}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.2973921, z: -0, w: 0.9547554}
+  m_LocalPosition: {x: -255.37651, y: 0.29718345, z: -50.97062}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2102990991}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2035036223
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9304,6 +9858,60 @@ Transform:
   - {fileID: 1175902923}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2102990989
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2102990991}
+  - component: {fileID: 2102990990}
+  m_Layer: 0
+  m_Name: A0 - La senda de Amparo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2102990990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2102990989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0266eba2d76a32e439a8904d806e559a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HuellasDeLuz.Rescoldo.A0Amparo
+  sesion: {fileID: 426802115}
+  amparo: {fileID: 1019658457}
+  umbral: {fileID: 895950597}
+  pieCeldas: {fileID: 2010443175}
+  nucleo: {fileID: 71113145}
+  farol: {fileID: 493739767}
+  motivoDeRescoldo: {fileID: 0}
+--- !u!4 &2102990991
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2102990989}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 895950598}
+  - {fileID: 2010443176}
+  - {fileID: 823517799}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2135779063
 GameObject:
   m_ObjectHideFlags: 0
@@ -9356,3 +9964,5 @@ SceneRoots:
   - {fileID: 200758686}
   - {fileID: 2135779064}
   - {fileID: 910000002}
+  - {fileID: 2102990991}
+  - {fileID: 1584813955}

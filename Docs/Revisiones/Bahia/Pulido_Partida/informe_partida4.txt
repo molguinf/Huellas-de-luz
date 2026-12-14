@@ -1,0 +1,288 @@
+[    3,2s] escena lista en (0.00, 1.35, 1.00); hud True, interactor True, regreso True
+[    3,3s]     rápido: 14,3 m/s en (0.00, 1.35, 1.00), desde (0.00, 0.00, 0.00), dt 69,9 ms, fotograma 86, suelo True, guiada False, mover (0.00, 0.00), regresos 0
+[    4,0s]     rápido: 24822,2 m/s en (336.00, 88.30, 240.00), desde (0.00, 1.35, 1.00), dt 16,6 ms, fotograma 123, suelo True, guiada False, mover (0.00, 0.00), regresos 0
+[    4,5s] --- Puerto
+[    4,5s] ok: con el reloj en marcha, el objetivo lleva a la Puerta del Viento: «Baja al puerto por la Puerta del Viento, al sur de la plaza»
+[    4,6s]     rápido: 23,1 m/s en (336.21, 88.05, 240.18), desde (336.10, 88.05, 240.09), dt 6,2 ms, fotograma 142, suelo True, guiada False, mover (0.76, 0.65), regresos 0
+[    4,7s] A la Puerta del Viento: recorrido en (336.82, 88.04, 240.70), saltos por atasco 0, regresos 0
+[    5,3s]     rápido: 22,0 m/s en (336.45, 88.04, 240.39), desde (336.73, 88.04, 240.63), dt 16,7 ms, fotograma 180, suelo True, guiada False, mover (-0.76, -0.65), regresos 0
+[    5,7s] ok: al cruzar la Puerta del Viento el descenso empieza solo (en (335.09, 87.27, 239.21))
+[    5,7s]     rápido: 85,3 m/s en (334.01, 86.19, 238.29), desde (335.09, 87.27, 239.21), dt 16,6 ms, fotograma 201, suelo True, guiada True, mover (0.00, 0.00), regresos 0
+[   10,8s]     rápido: 58,4 m/s en (307.43, 65.50, 223.66), desde (307.64, 65.65, 223.75), dt 3,9 ms, fotograma 502, suelo True, guiada True, mover (0.00, 0.00), regresos 0
+[   14,1s]     rápido: 18,8 m/s en (314.55, 53.96, 204.48), desde (314.35, 54.10, 204.57), dt 11,8 ms, fotograma 699, suelo True, guiada True, mover (0.00, 0.00), regresos 0
+[   19,5s]     rápido: 39,6 m/s en (367.58, 21.56, 208.57), desde (366.98, 21.96, 208.32), dt 16,4 ms, fotograma 1020, suelo True, guiada True, mover (0.00, 0.00), regresos 0
+[   20,4s]     rápido: 31,1 m/s en (375.89, 15.81, 212.20), desde (375.42, 16.14, 212.00), dt 16,6 ms, fotograma 1067, suelo True, guiada True, mover (0.00, 0.00), regresos 0
+[   21,2s]     rápido: 33,2 m/s en (383.98, 10.79, 212.50), desde (383.46, 11.10, 212.69), dt 16,6 ms, fotograma 1113, suelo True, guiada True, mover (0.00, 0.00), regresos 0
+[   22,0s]     rápido: 23,1 m/s en (390.92, 6.86, 209.91), desde (390.56, 7.06, 210.04), dt 16,5 ms, fotograma 1157, suelo True, guiada True, mover (0.00, 0.00), regresos 0
+[   24,1s] ok: el descenso lleva al puerto en 17,5 s y devuelve el control
+[   24,1s] ok: llega al puerto
+[   24,2s]     rápido: 14,3 m/s en (395.68, 4.23, 207.87), desde (395.84, 4.18, 208.03), dt 16,3 ms, fotograma 1288, suelo True, guiada False, mover (-0.69, -0.72), regresos 0
+[   24,9s]     rápido: 22,3 m/s en (392.46, 5.15, 204.61), desde (392.77, 5.04, 204.81), dt 16,7 ms, fotograma 1327, suelo True, guiada False, mover (-0.99, -0.15), regresos 0
+[   25,6s]     rápido: 29,0 m/s en (387.76, 5.73, 203.81), desde (388.24, 5.78, 203.88), dt 16,5 ms, fotograma 1365, suelo True, guiada False, mover (-0.99, -0.14), regresos 0
+[   26,3s]     rápido: 26,3 m/s en (383.06, 4.64, 203.12), desde (383.49, 4.70, 203.18), dt 16,6 ms, fotograma 1403, suelo True, guiada False, mover (-0.99, -0.14), regresos 0
+[   28,8s]     resbala False, suelo True, entrada True, mover (-1.00, 0.03), vel (-7.00, 2.78, 0.23), regresos 0
+[   28,8s]   atasco en (374.71, 4.41, 201.41) hacia (372.00, 4.50, 201.50): Loseta_023 a 1,4 m, normal (0.53, 0.46, -0.71)
+[   29,1s] Al mural: recorrido en (373.20, 5.52, 201.46), saltos por atasco 1, regresos 0
+[   29,3s]     rápido: 14,3 m/s en (373.96, 4.60, 201.26), desde (373.72, 4.60, 201.26), dt 16,6 ms, fotograma 1587, suelo True, guiada False, mover (0.00, 0.00), regresos 0
+[   31,8s]     rápido: 73,8 m/s en (386.81, 4.20, 201.47), desde (386.33, 4.14, 201.48), dt 6,5 ms, fotograma 1733, suelo True, guiada False, mover (1.00, -0.02), regresos 0
+[   34,5s]     rápido: 26,5 m/s en (405.95, 4.05, 201.05), desde (405.51, 4.05, 201.05), dt 16,6 ms, fotograma 1895, suelo True, guiada False, mover (1.00, -0.02), regresos 0
+[   34,6s] Al eco de los estibadores: recorrido en (406.42, 4.05, 201.03), saltos por atasco 0, regresos 0
+[   35,8s] ok: lee el mural y escucha el eco
+[   35,8s] ok: Bajamar: la marea llega a la hora 0, nivel -20,0
+[   36,4s]     rápido: 26,6 m/s en (405.22, 4.05, 198.09), desde (405.45, 4.05, 198.47), dt 16,4 ms, fotograma 2002, suelo True, guiada False, mover (-0.51, -0.86), regresos 0
+[   39,8s]     rápido: 28,3 m/s en (398.10, 1.82, 178.45), desde (398.10, 2.08, 178.92), dt 16,6 ms, fotograma 2198, suelo True, guiada False, mover (0.00, -1.00), regresos 0
+[   40,5s]     rápido: 25,8 m/s en (398.08, 0.23, 173.59), desde (398.08, 0.47, 174.02), dt 16,5 ms, fotograma 2237, suelo True, guiada False, mover (0.00, -1.00), regresos 0
+[   41,1s]     rápido: 26,2 m/s en (398.07, -1.29, 169.08), desde (398.07, -1.04, 169.51), dt 16,5 ms, fotograma 2273, suelo True, guiada False, mover (0.00, -1.00), regresos 0
+[   41,8s]     rápido: 32,5 m/s en (398.05, -2.73, 164.35), desde (398.05, -2.57, 164.88), dt 16,4 ms, fotograma 2310, suelo True, guiada False, mover (0.00, -1.00), regresos 0
+[   47,2s] Muelle hundido: recorrido en (398.00, -15.19, 126.31), saltos por atasco 0, regresos 0
+[   48,4s] ok: encuentra la carta en el muelle hundido
+[   51,8s]     rápido: 37,3 m/s en (398.00, -9.40, 143.99), desde (398.00, -9.63, 143.38), dt 16,4 ms, fotograma 2906, suelo True, guiada False, mover (0.00, 1.00), regresos 0
+[   59,2s]     rápido: 38,8 m/s en (398.56, 3.73, 184.59), desde (398.12, 3.73, 184.12), dt 16,6 ms, fotograma 3342, suelo True, guiada False, mover (0.68, 0.73), regresos 0
+[   60,0s]     rápido: 30,7 m/s en (401.70, 0.75, 185.17), desde (401.39, 1.72, 184.77), dt 16,6 ms, fotograma 3391, suelo False, guiada False, mover (0.61, 0.80), regresos 0
+[   60,9s]     rápido: 15,8 m/s en (405.20, -0.66, 185.37), desde (404.93, -0.66, 185.35), dt 16,7 ms, fotograma 3437, suelo True, guiada False, mover (0.47, 0.88), regresos 0
+[   62,3s]     rápido: 532,1 m/s en (399.87, 3.93, 183.95), desde (408.61, -2.74, 185.14), dt 16,6 ms, fotograma 3523, suelo True, guiada False, mover (0.63, 0.77), regresos 1
+[   62,6s]     resbala False, suelo True, entrada True, mover (0.62, 0.79), vel (2.74, -2.53, 0.23), regresos 1
+[   62,6s]   atasco en (400.40, 3.58, 184.02) hacia (413.00, 4.00, 200.00): nada
+[   64,0s]     rápido: 26,7 m/s en (406.03, 4.02, 190.78), desde (405.77, 4.02, 190.43), dt 16,4 ms, fotograma 3623, suelo True, guiada False, mover (0.60, 0.80), regresos 1
+[   64,7s]     rápido: 22,9 m/s en (408.86, 4.01, 194.52), desde (408.63, 4.01, 194.22), dt 16,2 ms, fotograma 3661, suelo True, guiada False, mover (0.60, 0.80), regresos 1
+[   65,4s] Vuelta del muelle: recorrido en (411.95, 4.05, 198.61), saltos por atasco 1, regresos 1
+[   65,4s] ok: Marea alta: la marea llega a la hora 2, nivel 0,8
+[   65,4s]     rápido: 28,4 m/s en (411.95, 4.05, 198.61), desde (411.67, 4.05, 198.24), dt 16,5 ms, fotograma 3702, suelo True, guiada False, mover (0.00, 0.00), regresos 1
+[   65,8s] Al borde del muelle: recorrido en (414.12, 4.05, 199.82), saltos por atasco 0, regresos 1
+[   66,2s]     rápido: 22,1 m/s en (416.28, 4.84, 200.09), desde (415.92, 4.59, 200.09), dt 16,6 ms, fotograma 3744, suelo False, guiada False, mover (1.00, -0.04), regresos 1
+[   69,0s] A la barca: 3 saltos, reintentos 0
+[   69,4s] ok: amarra la barca a la argolla
+[   70,1s]     rápido: 27,2 m/s en (423.19, 3.75, 200.00), desde (423.63, 3.89, 200.00), dt 16,4 ms, fotograma 3971, suelo False, guiada False, mover (-1.00, 0.00), regresos 1
+[   70,8s]     rápido: 23,8 m/s en (420.62, 3.21, 200.00), desde (421.01, 2.88, 200.00), dt 16,4 ms, fotograma 4010, suelo False, guiada False, mover (-1.00, 0.00), regresos 1
+[   73,9s] Vuelta al muelle: 3 saltos, reintentos 2
+[   73,9s] ok: Marea baja: la marea llega a la hora 0, nivel -20,0
+[   75,0s] ok: al bajar la marea, la cadena levanta la reja
+[   75,0s] --- Galerías
+[   77,2s] Rodeando la dársena: recorrido en (407.78, 4.08, 210.84), saltos por atasco 0, regresos 1
+[   78,4s]     rápido: 48,2 m/s en (413.06, 4.05, 217.22), desde (412.89, 4.05, 216.92), dt 7,2 ms, fotograma 4464, suelo True, guiada False, mover (0.49, 0.87), regresos 1
+[   81,6s]     rápido: 37,0 m/s en (423.92, -2.60, 236.35), desde (423.62, -2.40, 235.81), dt 16,5 ms, fotograma 4649, suelo True, guiada False, mover (0.49, 0.87), regresos 1
+[   85,6s]     rápido: 36,8 m/s en (445.57, -8.79, 254.82), desde (445.09, -8.67, 254.44), dt 16,6 ms, fotograma 4890, suelo True, guiada False, mover (0.78, 0.63), regresos 1
+[   86,4s]     rápido: 27,7 m/s en (449.84, -9.87, 258.25), desde (449.48, -9.78, 257.96), dt 16,6 ms, fotograma 4934, suelo True, guiada False, mover (0.78, 0.63), regresos 1
+[   87,2s]     rápido: 29,7 m/s en (453.87, -10.89, 261.48), desde (453.48, -10.79, 261.17), dt 16,7 ms, fotograma 4975, suelo True, guiada False, mover (0.78, 0.63), regresos 1
+[   87,9s]     rápido: 26,3 m/s en (457.94, -11.92, 264.74), desde (457.60, -11.83, 264.47), dt 16,6 ms, fotograma 5017, suelo True, guiada False, mover (0.78, 0.63), regresos 1
+[   90,5s]     rápido: 24,8 m/s en (474.79, -13.24, 271.99), desde (474.41, -13.23, 271.85), dt 16,5 ms, fotograma 5173, suelo True, guiada False, mover (0.94, 0.34), regresos 1
+[   91,2s]     rápido: 26,8 m/s en (478.81, -13.34, 273.46), desde (478.41, -13.33, 273.31), dt 16,0 ms, fotograma 5207, suelo True, guiada False, mover (0.94, 0.34), regresos 1
+[   91,8s]     rápido: 26,2 m/s en (483.27, -13.44, 275.08), desde (482.87, -13.43, 274.93), dt 16,4 ms, fotograma 5245, suelo True, guiada False, mover (0.94, 0.34), regresos 1
+[   92,6s]     rápido: 27,3 m/s en (487.97, -13.55, 276.79), desde (487.54, -13.54, 276.64), dt 16,6 ms, fotograma 5285, suelo True, guiada False, mover (0.94, 0.34), regresos 1
+[  100,9s]     rápido: 27,9 m/s en (544.00, -13.95, 271.63), desde (543.56, -13.95, 271.77), dt 16,5 ms, fotograma 5783, suelo True, guiada False, mover (0.96, -0.29), regresos 1
+[  101,7s]     rápido: 30,4 m/s en (549.40, -13.95, 270.00), desde (548.91, -13.95, 270.15), dt 16,6 ms, fotograma 5828, suelo True, guiada False, mover (0.96, -0.29), regresos 1
+[  102,5s]     rápido: 29,9 m/s en (554.52, -13.95, 268.36), desde (554.08, -13.95, 268.57), dt 16,5 ms, fotograma 5871, suelo True, guiada False, mover (0.90, -0.44), regresos 1
+[  103,2s]     rápido: 21,2 m/s en (559.25, -13.95, 266.07), desde (558.93, -13.95, 266.22), dt 16,5 ms, fotograma 5914, suelo True, guiada False, mover (0.90, -0.44), regresos 1
+[  111,4s]     rápido: 27,7 m/s en (609.91, -13.95, 240.05), desde (609.53, -13.95, 240.30), dt 16,5 ms, fotograma 6400, suelo True, guiada False, mover (0.83, -0.55), regresos 1
+[  112,3s]     rápido: 19,4 m/s en (615.42, -13.95, 236.38), desde (615.16, -13.95, 236.56), dt 16,6 ms, fotograma 6455, suelo True, guiada False, mover (0.83, -0.55), regresos 1
+[  112,9s]     rápido: 23,7 m/s en (618.76, -13.95, 234.16), desde (618.43, -13.95, 234.38), dt 16,5 ms, fotograma 6487, suelo True, guiada False, mover (0.83, -0.55), regresos 1
+[  113,5s]     rápido: 19,1 m/s en (622.46, -13.95, 233.54), desde (622.17, -13.95, 233.40), dt 16,6 ms, fotograma 6522, suelo True, guiada False, mover (0.90, 0.43), regresos 1
+[  116,8s] Bajamar: recorrido en (630.46, -13.95, 249.88), saltos por atasco 0, regresos 1
+[  121,9s]     rápido: 29,5 m/s en (644.99, -24.11, 279.17), desde (644.51, -23.75, 279.08), dt 16,4 ms, fotograma 7021, suelo False, guiada False, mover (0.98, 0.19), regresos 1
+[  122,6s]     rápido: 21,8 m/s en (649.92, -26.71, 280.10), desde (649.57, -26.52, 280.03), dt 16,6 ms, fotograma 7062, suelo True, guiada False, mover (0.98, 0.19), regresos 1
+[  123,3s]     rápido: 27,1 m/s en (654.84, -29.30, 281.03), desde (654.39, -28.93, 280.94), dt 16,6 ms, fotograma 7102, suelo False, guiada False, mover (0.98, 0.19), regresos 1
+[  124,0s]     rápido: 24,3 m/s en (659.64, -31.44, 281.19), desde (659.27, -31.19, 281.33), dt 16,4 ms, fotograma 7142, suelo False, guiada False, mover (0.94, -0.34), regresos 1
+[  126,4s]     rápido: 14,8 m/s en (675.09, -40.08, 274.32), desde (674.97, -40.07, 274.42), dt 11,0 ms, fotograma 7288, suelo True, guiada False, mover (0.77, -0.64), regresos 1
+[  127,1s]     rápido: 36,3 m/s en (678.76, -40.47, 271.29), desde (678.29, -40.42, 271.67), dt 16,6 ms, fotograma 7325, suelo True, guiada False, mover (0.77, -0.64), regresos 1
+[  127,9s]     rápido: 22,8 m/s en (682.83, -40.87, 267.93), desde (682.53, -40.84, 268.17), dt 16,6 ms, fotograma 7368, suelo True, guiada False, mover (0.77, -0.64), regresos 1
+[  128,5s]     rápido: 20,2 m/s en (686.33, -40.95, 265.03), desde (686.06, -40.95, 265.25), dt 17,5 ms, fotograma 7405, suelo True, guiada False, mover (0.77, -0.64), regresos 1
+[  128,9s] Entrada a las Galerías: recorrido en (688.39, -40.95, 263.33), saltos por atasco 0, regresos 1
+[  128,9s] ok: baja a las Galerías
+[  129,2s]     rápido: 19,2 m/s en (689.84, -40.95, 261.83), desde (689.61, -40.95, 262.07), dt 17,3 ms, fotograma 7442, suelo True, guiada False, mover (0.69, -0.72), regresos 1
+[  129,9s] Al nicho: recorrido en (693.40, -40.95, 258.14), saltos por atasco 0, regresos 1
+[  130,4s] ok: toma el ascua de Ilen
+[  131,8s] Al primer relieve: recorrido en (692.26, -40.95, 266.47), saltos por atasco 0, regresos 1
+[  138,6s] Hacia la primera corriente: recorrido en (701.91, -52.52, 228.11), saltos por atasco 0, regresos 1
+[  141,1s]     rápido: 25,9 m/s en (701.96, -54.33, 221.94), desde (701.95, -54.29, 222.36), dt 16,3 ms, fotograma 8143, suelo True, guiada False, mover (0.00, -1.00), regresos 1
+[  143,2s] Sin mirar el aire: recorrido en (701.99, -55.75, 207.13), saltos por atasco 0, regresos 1
+[  145,7s] ok: la corriente apaga el ascua a quien no lee el aire
+[  154,0s] Vuelta por la galería: recorrido en (690.68, -40.95, 260.66), saltos por atasco 0, regresos 1
+[  154,0s]     rápido: 43,7 m/s en (690.68, -40.95, 260.66), desde (691.00, -40.95, 260.01), dt 16,5 ms, fotograma 8909, suelo True, guiada False, mover (0.73, -0.68), regresos 1
+[  154,7s]     rápido: 22,4 m/s en (692.58, -40.95, 259.24), desde (692.33, -40.95, 259.52), dt 16,6 ms, fotograma 8953, suelo True, guiada False, mover (0.67, -0.74), regresos 1
+[  154,9s] Vuelta al nicho: recorrido en (693.59, -40.95, 258.12), saltos por atasco 0, regresos 1
+[  155,3s] ok: el ascua sigue viva en su nicho
+[  156,1s]     rápido: 21,8 m/s en (695.53, -41.35, 253.22), desde (695.41, -41.28, 253.56), dt 16,5 ms, fotograma 9032, suelo True, guiada False, mover (0.33, -0.94), regresos 1
+[  156,6s] Vuelta a la corriente: recorrido en (696.64, -42.64, 250.03), saltos por atasco 0, regresos 1
+[  172,0s] Primer tramo: recorrido en (704.57, -54.99, 215.10), saltos por atasco 0, regresos 1
+[  172,0s] ok: cruza el primer tramo en calma
+[  179,1s]     rápido: 19,3 m/s en (702.54, -55.85, 206.13), desde (702.54, -55.83, 206.30), dt 8,9 ms, fotograma 10378, suelo True, guiada False, mover (0.02, -1.00), regresos 1
+[  179,8s]     rápido: 29,1 m/s en (702.64, -55.95, 200.92), desde (702.63, -55.95, 201.40), dt 16,5 ms, fotograma 10420, suelo True, guiada False, mover (0.02, -1.00), regresos 1
+[  180,6s]     rápido: 29,7 m/s en (702.75, -55.95, 195.66), desde (702.74, -55.95, 196.14), dt 16,1 ms, fotograma 10462, suelo True, guiada False, mover (0.02, -1.00), regresos 1
+[  181,2s]     rápido: 24,4 m/s en (702.84, -55.95, 191.18), desde (702.83, -55.95, 191.58), dt 16,5 ms, fotograma 10498, suelo True, guiada False, mover (0.02, -1.00), regresos 1
+[  181,9s]     rápido: 20,4 m/s en (702.93, -55.95, 186.41), desde (702.93, -55.95, 186.75), dt 16,5 ms, fotograma 10537, suelo True, guiada False, mover (0.02, -1.00), regresos 1
+[  182,1s] Sala bajo la bahía: recorrido en (702.96, -55.95, 185.13), saltos por atasco 0, regresos 1
+[  184,4s]     rápido: 15,1 m/s en (688.71, -55.95, 188.48), desde (688.86, -55.95, 188.43), dt 10,5 ms, fotograma 10687, suelo True, guiada False, mover (-0.94, 0.33), regresos 1
+[  185,0s]     rápido: 22,2 m/s en (684.77, -55.95, 189.88), desde (685.12, -55.95, 189.75), dt 16,5 ms, fotograma 10721, suelo True, guiada False, mover (-0.94, 0.33), regresos 1
+[  185,7s]     rápido: 26,3 m/s en (680.18, -55.95, 191.50), desde (680.59, -55.95, 191.36), dt 16,6 ms, fotograma 10760, suelo True, guiada False, mover (-0.94, 0.33), regresos 1
+[  186,4s]     rápido: 24,5 m/s en (675.29, -55.95, 193.24), desde (675.68, -55.95, 193.10), dt 16,6 ms, fotograma 10802, suelo True, guiada False, mover (-0.94, 0.33), regresos 1
+[  187,1s]     rápido: 28,1 m/s en (671.24, -55.95, 194.67), desde (671.66, -55.95, 194.52), dt 16,2 ms, fotograma 10836, suelo True, guiada False, mover (-0.94, 0.33), regresos 1
+[  187,8s] Ramal de Bruma: recorrido en (666.51, -55.95, 196.35), saltos por atasco 0, regresos 1
+[  190,3s] ok: Bruma decide seguir la luz
+[  195,8s] Vuelta del ramal: recorrido en (701.00, -55.95, 183.76), saltos por atasco 0, regresos 1
+[  196,3s] Al segundo relieve: recorrido en (704.46, -55.95, 183.23), saltos por atasco 0, regresos 1
+[  211,3s] Segundo tramo: recorrido en (705.75, -55.95, 152.13), saltos por atasco 0, regresos 1
+[  218,2s]     rápido: 26,6 m/s en (705.49, -55.95, 149.25), desde (705.56, -55.95, 149.69), dt 16,5 ms, fotograma 12672, suelo True, guiada False, mover (-0.16, -0.99), regresos 1
+[  219,0s]     rápido: 26,3 m/s en (704.62, -55.95, 143.88), desde (704.69, -55.95, 144.30), dt 16,4 ms, fotograma 12716, suelo True, guiada False, mover (-0.16, -0.99), regresos 1
+[  221,2s]     rápido: 34,5 m/s en (704.71, -55.95, 128.33), desde (704.71, -55.95, 128.51), dt 5,1 ms, fotograma 12849, suelo True, guiada False, mover (0.03, -1.00), regresos 1
+[  222,2s]     rápido: 36,9 m/s en (704.91, -55.95, 121.19), desde (704.90, -55.95, 121.73), dt 14,6 ms, fotograma 12907, suelo True, guiada False, mover (0.03, -1.00), regresos 1
+[  222,3s] Tras el segundo tramo: recorrido en (704.94, -55.95, 120.16), saltos por atasco 0, regresos 1
+[  222,8s] Al tercer relieve: recorrido en (707.48, -55.95, 118.47), saltos por atasco 0, regresos 1
+[  223,7s] ok: lee la verdad sobre Ilen
+[  225,0s]     rápido: 20,8 m/s en (708.09, -55.95, 117.42), desde (708.07, -55.95, 117.66), dt 11,2 ms, fotograma 13063, suelo True, guiada False, mover (0.09, -1.00), regresos 1
+[  225,8s]     rápido: 50,3 m/s en (708.62, -55.95, 111.33), desde (708.59, -55.95, 111.59), dt 5,2 ms, fotograma 13111, suelo True, guiada False, mover (0.09, -1.00), regresos 1
+[  227,1s] Tercer tramo: recorrido en (709.41, -55.95, 102.15), saltos por atasco 0, regresos 1
+[  237,7s]     rápido: 26,8 m/s en (707.98, -55.47, 90.28), desde (707.94, -55.53, 90.72), dt 16,5 ms, fotograma 13807, suelo True, guiada False, mover (0.08, -1.00), regresos 1
+[  238,4s]     rápido: 25,5 m/s en (708.39, -54.86, 85.32), desde (708.35, -54.91, 85.74), dt 16,5 ms, fotograma 13847, suelo True, guiada False, mover (0.08, -1.00), regresos 1
+[  239,0s]     rápido: 24,6 m/s en (708.76, -54.30, 80.85), desde (708.73, -54.35, 81.26), dt 16,4 ms, fotograma 13883, suelo True, guiada False, mover (0.08, -1.00), regresos 1
+[  239,7s]     rápido: 21,8 m/s en (709.54, -53.64, 76.24), desde (709.48, -53.69, 76.60), dt 16,7 ms, fotograma 13921, suelo True, guiada False, mover (0.18, -0.98), regresos 1
+[  241,3s] A la grieta: recorrido en (711.61, -51.95, 65.12), saltos por atasco 0, regresos 1
+[  241,3s] ok: llega con el ascua encendida
+[  241,4s]     rápido: 14,6 m/s en (711.67, -51.95, 64.78), desde (711.63, -51.95, 65.02), dt 16,3 ms, fotograma 14020, suelo True, guiada False, mover (0.00, 0.00), regresos 1
+[  241,6s] ok: el ascua enciende la grieta
+[  244,1s]     rápido: 18,1 m/s en (711.78, 4.59, 57.64), desde (711.78, 2.24, 57.94), dt 16,4 ms, fotograma 14180, suelo False, guiada False, mover (0.00, 0.00), regresos 2
+[  245,3s]     rápido: 23,4 m/s en (711.86, 43.50, 52.73), desde (711.86, 40.62, 53.09), dt 15,5 ms, fotograma 14243, suelo False, guiada False, mover (0.00, 0.00), regresos 2
+[  246,1s]     rápido: 14,9 m/s en (711.92, 71.53, 49.19), desde (711.92, 70.44, 49.32), dt 9,2 ms, fotograma 14290, suelo False, guiada False, mover (0.00, 0.00), regresos 2
+[  246,5s]     rápido: 73,4 m/s en (711.94, 83.42, 47.69), desde (711.93, 78.64, 48.29), dt 8,2 ms, fotograma 14300, suelo False, guiada False, mover (0.00, 0.00), regresos 2
+[  252,6s] ok: la columna de luz sube al Cabo; está en (712.00, 112.05, 44.00)
+[  253,7s] ok: llega al Cabo del Faro
+[  253,7s] --- Faro
+[  254,6s]     rápido: 30,4 m/s en (716.27, 112.05, 39.73), desde (715.92, 112.05, 40.08), dt 16,2 ms, fotograma 14751, suelo True, guiada False, mover (0.71, -0.71), regresos 2
+[  255,4s]     rápido: 27,1 m/s en (720.28, 112.05, 35.72), desde (720.15, 112.05, 35.85), dt 6,8 ms, fotograma 14799, suelo True, guiada False, mover (0.71, -0.71), regresos 2
+[  256,4s]     rápido: 27,5 m/s en (724.92, 112.05, 31.08), desde (724.60, 112.05, 31.40), dt 16,7 ms, fotograma 14850, suelo True, guiada False, mover (0.71, -0.71), regresos 2
+[  257,2s]     rápido: 24,9 m/s en (728.68, 112.05, 27.32), desde (728.39, 112.05, 27.61), dt 16,5 ms, fotograma 14893, suelo True, guiada False, mover (0.71, -0.71), regresos 2
+[  262,3s] Por el Cabo: recorrido en (755.39, 112.08, 3.35), saltos por atasco 0, regresos 2
+[  264,6s]     rápido: 25,7 m/s en (751.68, 120.03, -6.57), desde (751.87, 119.70, -6.19), dt 16,4 ms, fotograma 15335, suelo True, guiada False, mover (-0.44, -0.90), regresos 2
+[  265,3s]     rápido: 24,0 m/s en (750.24, 122.58, -9.57), desde (750.42, 122.28, -9.21), dt 16,5 ms, fotograma 15374, suelo True, guiada False, mover (-0.44, -0.90), regresos 2
+[  269,1s]     rápido: 23,0 m/s en (742.07, 136.62, -26.17), desde (742.24, 136.32, -25.83), dt 16,6 ms, fotograma 15598, suelo True, guiada False, mover (-0.45, -0.89), regresos 2
+[  270,8s]     resbala True, suelo True, entrada True, mover (-0.52, -0.85), vel (0.00, 0.00, 0.00), regresos 2
+[  270,8s]   atasco en (741.17, 138.93, -28.83) hacia (738.60, 142.00, -33.00): Bahia_Hitos a 0,5 m, normal (0.88, 0.32, 0.36)
+[  272,3s]     resbala True, suelo True, entrada True, mover (-0.56, -0.83), vel (0.00, 0.00, 0.00), regresos 2
+[  272,3s]   atasco en (741.24, 138.99, -29.06) hacia (738.60, 142.00, -33.00): Bahia_Hitos a 0,5 m, normal (0.88, 0.32, 0.36)
+[  274,7s]     resbala True, suelo True, entrada True, mover (-0.93, -0.38), vel (1.36, -0.13, 0.52), regresos 2
+[  274,7s]   atasco en (741.64, 141.16, -31.76) hacia (738.60, 142.00, -33.00): Bahia_Hitos a 0,5 m, normal (0.89, 0.28, 0.37)
+[  276,0s]     resbala True, suelo True, entrada True, mover (-0.92, -0.38), vel (-0.94, 0.12, -0.38), regresos 2
+[  276,0s]   atasco en (741.57, 141.17, -31.78) hacia (738.60, 142.00, -33.00): Bahia_Hitos a 0,4 m, normal (0.89, 0.28, 0.37)
+[  277,2s]     resbala True, suelo True, entrada True, mover (-0.92, -0.38), vel (1.39, -0.13, 0.57), regresos 2
+[  277,2s]   atasco en (741.63, 141.16, -31.75) hacia (738.60, 142.00, -33.00): Bahia_Hitos a 0,5 m, normal (0.89, 0.28, 0.37)
+[  278,4s]     resbala False, suelo True, entrada True, mover (-0.92, -0.38), vel (-3.24, 0.38, -1.33), regresos 2
+[  278,4s]   atasco en (741.57, 141.17, -31.78) hacia (738.60, 142.00, -33.00): Bahia_Hitos a 0,4 m, normal (0.89, 0.28, 0.37)
+[  279,6s]     resbala True, suelo True, entrada True, mover (-0.92, -0.38), vel (0.00, 0.00, 0.00), regresos 2
+[  279,6s]   atasco en (741.57, 141.17, -31.78) hacia (738.60, 142.00, -33.00): Bahia_Hitos a 0,4 m, normal (0.89, 0.28, 0.37)
+[  280,8s]     resbala True, suelo True, entrada True, mover (-0.92, -0.38), vel (-0.97, 0.16, -0.40), regresos 2
+[  280,8s]   atasco en (741.58, 141.17, -31.77) hacia (738.60, 142.00, -33.00): Bahia_Hitos a 0,4 m, normal (0.89, 0.28, 0.37)
+[  282,0s]     resbala True, suelo True, entrada True, mover (-0.92, -0.38), vel (1.12, -0.10, 0.46), regresos 2
+[  282,0s]   atasco en (741.63, 141.16, -31.75) hacia (738.60, 142.00, -33.00): Bahia_Hitos a 0,5 m, normal (0.89, 0.28, 0.37)
+[  282,4s] FALLO: Escalera al arranque de la rampa: no se llega al punto 1 (738.60, 142.00, -33.00); está en (741.61, 141.17, -31.76), delante Bahia_Hitos a 0,7 m, normal (0.88, 0.25, 0.41), suelo Bahia_Hitos a 1,1
+[  285,9s]     resbala True, suelo True, entrada True, mover (-0.20, -0.98), vel (0.53, -5.83, 2.16), regresos 3
+[  285,9s]   atasco en (732.60, 132.81, -24.44) hacia (731.85, 143.24, -28.01): Bahia_Hitos a 0,4 m, normal (0.20, 0.36, 0.91)
+[  286,3s]     rápido: 564,5 m/s en (740.45, 141.84, -29.35), desde (732.69, 131.92, -24.11), dt 16,6 ms, fotograma 16593, suelo False, guiada False, mover (-0.99, 0.15), regresos 3
+[  287,1s]     resbala False, suelo True, entrada True, mover (-1.00, -0.06), vel (-6.99, 1.10, -0.41), regresos 3
+[  287,1s]   atasco en (738.67, 142.10, -27.61) hacia (731.85, 143.24, -28.01): nada
+[  290,0s]     rápido: 23,1 m/s en (718.65, 146.06, -27.54), desde (719.02, 145.98, -27.45), dt 16,6 ms, fotograma 16814, suelo True, guiada False, mover (-0.97, -0.23), regresos 3
+[  291,5s]     rápido: 18,6 m/s en (709.24, 148.10, -29.79), desde (709.55, 148.04, -29.79), dt 16,6 ms, fotograma 16901, suelo True, guiada False, mover (-0.79, -0.61), regresos 3
+[  292,6s]     rápido: 37,7 m/s en (705.01, 148.99, -31.00), desde (705.07, 148.96, -30.87), dt 3,9 ms, fotograma 16961, suelo True, guiada False, mover (-0.44, -0.90), regresos 3
+[  294,3s]     rápido: 24,8 m/s en (697.93, 151.56, -41.07), desde (698.01, 151.52, -40.90), dt 7,6 ms, fotograma 17067, suelo True, guiada False, mover (-0.41, -0.91), regresos 3
+[  302,4s]     rápido: 40,3 m/s en (712.95, 163.55, -84.00), desde (712.31, 163.39, -83.84), dt 16,3 ms, fotograma 17545, suelo True, guiada False, mover (0.97, -0.26), regresos 3
+[  321,9s]     rápido: 28,2 m/s en (702.86, 199.45, -68.10), desde (702.46, 199.32, -67.86), dt 16,5 ms, fotograma 18710, suelo True, guiada False, mover (0.36, -0.93), regresos 3
+[  322,6s]     rápido: 23,6 m/s en (705.09, 200.59, -71.16), desde (704.83, 200.47, -70.87), dt 16,5 ms, fotograma 18751, suelo True, guiada False, mover (0.66, -0.75), regresos 3
+[  323,2s]     rápido: 25,9 m/s en (708.15, 202.01, -74.63), desde (707.87, 201.87, -74.30), dt 16,6 ms, fotograma 18788, suelo True, guiada False, mover (0.66, -0.75), regresos 3
+[  324,0s]     rápido: 24,9 m/s en (712.58, 203.51, -77.11), desde (712.20, 203.39, -76.91), dt 17,2 ms, fotograma 18829, suelo True, guiada False, mover (0.88, -0.47), regresos 3
+[  326,6s]     rápido: 29,5 m/s en (729.98, 209.09, -77.03), desde (729.55, 208.92, -77.26), dt 16,6 ms, fotograma 18981, suelo True, guiada False, mover (0.88, 0.48), regresos 3
+[  327,2s]     rápido: 25,3 m/s en (734.09, 210.52, -74.86), desde (733.73, 210.45, -75.07), dt 16,4 ms, fotograma 19019, suelo True, guiada False, mover (0.67, 0.74), regresos 3
+[  327,9s]     rápido: 28,0 m/s en (737.26, 212.02, -71.44), desde (736.94, 211.85, -71.79), dt 16,6 ms, fotograma 19056, suelo True, guiada False, mover (0.67, 0.74), regresos 3
+[  328,6s]     rápido: 21,1 m/s en (739.72, 213.51, -67.41), desde (739.57, 213.40, -67.73), dt 16,5 ms, fotograma 19095, suelo True, guiada False, mover (0.41, 0.91), regresos 3
+[  331,0s]     rápido: 14,7 m/s en (740.21, 219.15, -50.82), desde (740.29, 219.10, -50.95), dt 10,8 ms, fotograma 19242, suelo True, guiada False, mover (-0.53, 0.85), regresos 3
+[  331,7s]     rápido: 29,0 m/s en (737.81, 220.63, -46.98), desde (738.07, 220.47, -47.39), dt 16,7 ms, fotograma 19278, suelo True, guiada False, mover (-0.53, 0.85), regresos 3
+[  332,4s]     rápido: 25,5 m/s en (734.13, 222.38, -43.38), desde (734.46, 222.24, -43.65), dt 16,5 ms, fotograma 19320, suelo True, guiada False, mover (-0.77, 0.63), regresos 3
+[  333,1s]     rápido: 25,2 m/s en (730.32, 223.92, -41.10), desde (730.71, 223.79, -41.25), dt 16,6 ms, fotograma 19356, suelo True, guiada False, mover (-0.94, 0.35), regresos 3
+[  333,7s]     rápido: 20,5 m/s en (726.04, 225.49, -39.65), desde (726.38, 225.35, -39.67), dt 16,6 ms, fotograma 19393, suelo True, guiada False, mover (-1.00, 0.04), regresos 3
+[  337,1s]     rápido: 26,2 m/s en (706.37, 233.81, -49.31), desde (706.62, 233.62, -48.96), dt 16,5 ms, fotograma 19591, suelo True, guiada False, mover (-0.30, -0.95), regresos 3
+[  337,7s]     rápido: 25,1 m/s en (704.96, 235.48, -53.69), desde (705.08, 235.30, -53.29), dt 16,5 ms, fotograma 19628, suelo True, guiada False, mover (-0.29, -0.96), regresos 3
+[  338,4s]     rápido: 24,2 m/s en (704.09, 236.93, -57.58), desde (704.08, 236.80, -57.18), dt 16,6 ms, fotograma 19664, suelo True, guiada False, mover (0.15, -0.99), regresos 3
+[  339,0s]     rápido: 29,6 m/s en (705.17, 238.62, -62.03), desde (705.11, 238.56, -61.87), dt 5,9 ms, fotograma 19703, suelo True, guiada False, mover (0.37, -0.93), regresos 3
+[  341,1s] Rampa en espiral: recorrido en (714.49, 244.23, -72.85), saltos por atasco 2, regresos 3
+[  341,1s] ok: sube la rampa; altura 244
+[  341,6s] Tramo final (716.78, 245.72, -76.58): recorrido en (716.22, 245.30, -75.59), saltos por atasco 0, regresos 3
+[  342,1s] Tramo final (719.00, 247.17, -79.69): recorrido en (718.37, 246.82, -78.77), saltos por atasco 0, regresos 3
+[  342,7s] Tramo final (721.98, 248.61, -82.50): recorrido en (721.21, 248.30, -81.71), saltos por atasco 0, regresos 3
+[  343,3s] Tramo final (725.67, 250.06, -84.85): recorrido en (724.74, 249.75, -84.20), saltos por atasco 0, regresos 3
+[  344,0s] Tramo final (730.00, 251.50, -86.60): recorrido en (728.98, 251.22, -86.14), saltos por atasco 0, regresos 3
+[  344,6s] Tramo final (734.34, 252.94, -86.44): recorrido en (733.15, 252.61, -86.40), saltos por atasco 0, regresos 3
+[  345,2s] Tramo final (738.10, 254.39, -84.49): recorrido en (737.06, 254.04, -84.92), saltos por atasco 0, regresos 3
+[  345,8s] Tramo final (741.56, 255.83, -82.05): recorrido en (740.60, 255.48, -82.67), saltos por atasco 0, regresos 3
+[  347,5s]     resbala False, suelo True, entrada True, mover (0.63, 0.78), vel (-0.07, 0.00, 0.05), regresos 3
+[  347,5s]   atasco en (743.54, 256.74, -80.52) hacia (744.65, 257.28, -79.17): Zona_Cabo a 1,4 m, normal (-0.24, 0.93, -0.26)
+[  348,7s]     resbala False, suelo True, entrada True, mover (0.63, 0.78), vel (0.00, 0.00, 0.00), regresos 3
+[  348,7s]   atasco en (743.53, 256.73, -80.55) hacia (744.65, 257.28, -79.17): Zona_Cabo a 1,4 m, normal (-0.24, 0.93, -0.26)
+[  349,2s] Tramo final (744.65, 257.28, -79.17): recorrido en (744.29, 258.05, -79.61), saltos por atasco 2, regresos 3
+[  349,2s]     rápido: 47,7 m/s en (744.29, 258.05, -79.61), desde (743.81, 258.05, -80.20), dt 15,9 ms, fotograma 20308, suelo True, guiada False, mover (0.65, 0.76), regresos 3
+[  349,4s] Tramo final (746.04, 258.00, -77.57): recorrido en (745.27, 258.05, -78.47), saltos por atasco 0, regresos 3
+[  350,0s] Tramo final (742.94, 258.00, -75.04): recorrido en (743.78, 258.05, -75.73), saltos por atasco 0, regresos 3
+[  350,7s] Tramo final (739.06, 258.00, -71.89): recorrido en (739.98, 258.05, -72.64), saltos por atasco 0, regresos 3
+[  350,7s] ok: llega a la terraza; altura 258
+[  352,2s]     rápido: 27,9 m/s en (730.71, 258.05, -76.51), desde (730.89, 258.05, -76.45), dt 6,8 ms, fotograma 20487, suelo True, guiada False, mover (-0.95, -0.32), regresos 3
+[  358,0s] Al brasero (rodeo): recorrido en (701.43, 258.05, -60.59), saltos por atasco 0, regresos 3
+[  359,2s] Al brasero: recorrido en (704.91, 258.05, -52.78), saltos por atasco 0, regresos 3
+[  360,3s] Al brasero (rodeo): recorrido en (704.97, 258.05, -48.03), saltos por atasco 0, regresos 3
+[  361,2s] Al brasero: recorrido en (709.72, 258.05, -44.76), saltos por atasco 0, regresos 3
+[  362,2s] Al brasero (rodeo): recorrido en (712.25, 258.05, -40.77), saltos por atasco 0, regresos 3
+[  363,1s] Al brasero: recorrido en (718.02, 258.05, -40.38), saltos por atasco 0, regresos 3
+[  367,0s] ok: el rito falla con los espejos sin orientar
+[  368,8s] Al espejo (rodeo): recorrido en (707.98, 258.05, -43.12), saltos por atasco 0, regresos 3
+[  369,8s] Al espejo: recorrido en (704.53, 258.05, -49.31), saltos por atasco 0, regresos 3
+[  369,9s]     rápido: 14,8 m/s en (704.39, 258.05, -49.63), desde (704.49, 258.05, -49.41), dt 16,4 ms, fotograma 21546, suelo True, guiada False, mover (0.00, 0.00), regresos 3
+[  375,2s] ok: espejo de quien espera apunta a su hogar
+[  375,7s] Al espejo (rodeo): recorrido en (705.04, 258.05, -46.99), saltos por atasco 0, regresos 3
+[  376,9s] Al espejo: recorrido en (708.47, 258.05, -43.03), saltos por atasco 0, regresos 3
+[  381,2s] ok: espejo de quien vuelve apunta a su hogar
+[  381,9s] Al espejo (rodeo): recorrido en (711.79, 258.05, -40.31), saltos por atasco 0, regresos 3
+[  384,0s] Al espejo: recorrido en (717.80, 258.05, -38.11), saltos por atasco 0, regresos 3
+[  388,3s] ok: espejo de quien parte apunta a su hogar
+[  388,5s] Al brasero: recorrido en (718.76, 258.05, -39.09), saltos por atasco 0, regresos 3
+[  389,9s] Al brasero (rodeo): recorrido en (715.52, 258.05, -39.64), saltos por atasco 0, regresos 3
+[  390,1s]     rápido: 18,6 m/s en (714.46, 258.05, -39.68), desde (714.73, 258.05, -39.54), dt 16,8 ms, fotograma 22743, suelo True, guiada False, mover (-0.61, -0.79), regresos 3
+[  390,7s] Al brasero: recorrido en (711.99, 258.05, -42.83), saltos por atasco 0, regresos 3
+[  392,3s] Al brasero (rodeo): recorrido en (707.23, 258.05, -43.56), saltos por atasco 0, regresos 3
+[  393,3s] Al brasero: recorrido en (705.82, 258.05, -49.83), saltos por atasco 0, regresos 3
+[  397,1s] ok: el rito falla si la llama no sigue a la noche
+[  397,1s] Al brasero: recorrido en (705.74, 258.05, -50.38), saltos por atasco 0, regresos 3
+[  398,1s] Al brasero (rodeo): recorrido en (705.64, 258.05, -47.06), saltos por atasco 0, regresos 3
+[  398,9s] Al brasero: recorrido en (709.77, 258.05, -44.87), saltos por atasco 0, regresos 3
+[  399,9s]     rápido: 23,6 m/s en (711.82, 258.05, -41.61), desde (711.64, 258.05, -41.95), dt 16,4 ms, fotograma 23310, suelo True, guiada False, mover (0.47, 0.88), regresos 3
+[  400,0s] Al brasero (rodeo): recorrido en (712.26, 258.05, -40.78), saltos por atasco 0, regresos 3
+[  400,6s]     rápido: 26,2 m/s en (715.88, 258.05, -40.24), desde (715.45, 258.05, -40.22), dt 16,4 ms, fotograma 23350, suelo True, guiada False, mover (1.00, -0.06), regresos 3
+[  400,9s] Al brasero: recorrido en (717.97, 258.05, -40.37), saltos por atasco 0, regresos 3
+[  403,8s] ok: las tres luces arden
+[  404,5s]     rápido: 20,2 m/s en (722.02, 258.05, -39.11), desde (721.86, 258.05, -39.17), dt 8,2 ms, fotograma 23576, suelo True, guiada False, mover (0.94, 0.35), regresos 3
+[  407,5s] Al cuarto espejo (rodeo): recorrido en (738.54, 258.05, -45.55), saltos por atasco 0, regresos 3
+[  409,6s]     resbala False, suelo True, entrada True, mover (0.31, -0.95), vel (0.00, 0.00, 0.00), regresos 3
+[  409,6s]   atasco en (740.26, 258.05, -52.09) hacia (741.31, 258.00, -55.29): Bahia_Hitos a 0,4 m, normal (-0.31, 0.02, 0.95)
+[  410,8s]     resbala False, suelo True, entrada True, mover (0.31, -0.95), vel (0.00, 0.00, 0.00), regresos 3
+[  410,8s]   atasco en (740.27, 258.05, -52.10) hacia (741.31, 258.00, -55.29): Bahia_Hitos a 0,4 m, normal (-0.31, 0.02, 0.95)
+[  412,1s]     resbala False, suelo True, entrada True, mover (0.31, -0.95), vel (0.00, 0.00, 0.00), regresos 3
+[  412,1s]   atasco en (740.28, 258.05, -52.10) hacia (741.31, 258.00, -55.29): Bahia_Hitos a 0,4 m, normal (-0.31, 0.02, 0.95)
+[  413,3s]     resbala False, suelo True, entrada True, mover (0.31, -0.95), vel (0.00, 0.00, 0.00), regresos 3
+[  413,3s]   atasco en (740.28, 258.05, -52.10) hacia (741.31, 258.00, -55.29): Bahia_Hitos a 0,4 m, normal (-0.31, 0.02, 0.95)
+[  414,5s]     resbala False, suelo True, entrada True, mover (0.31, -0.95), vel (0.00, 0.00, 0.00), regresos 3
+[  414,5s]   atasco en (740.28, 258.05, -52.10) hacia (741.31, 258.00, -55.29): Bahia_Hitos a 0,4 m, normal (-0.31, 0.02, 0.95)
+[  415,7s]     resbala False, suelo True, entrada True, mover (0.31, -0.95), vel (0.00, 0.00, 0.00), regresos 3
+[  415,7s]   atasco en (740.28, 258.05, -52.10) hacia (741.31, 258.00, -55.29): Bahia_Hitos a 0,4 m, normal (-0.31, 0.02, 0.95)
+[  417,0s]     resbala False, suelo True, entrada True, mover (0.31, -0.95), vel (0.00, 0.00, 0.00), regresos 3
+[  417,0s]   atasco en (740.28, 258.05, -52.10) hacia (741.31, 258.00, -55.29): Bahia_Hitos a 0,4 m, normal (-0.31, 0.02, 0.95)
+[  418,1s]     resbala False, suelo True, entrada True, mover (0.31, -0.95), vel (0.00, 0.00, 0.00), regresos 3
+[  418,1s]   atasco en (740.28, 258.05, -52.10) hacia (741.31, 258.00, -55.29): Bahia_Hitos a 0,4 m, normal (-0.31, 0.02, 0.95)
+[  419,3s]     resbala False, suelo True, entrada True, mover (0.31, -0.95), vel (0.00, 0.00, 0.00), regresos 3
+[  419,3s]   atasco en (740.28, 258.05, -52.10) hacia (741.31, 258.00, -55.29): Bahia_Hitos a 0,4 m, normal (-0.31, 0.02, 0.95)
+[  420,6s]     resbala False, suelo True, entrada True, mover (0.31, -0.95), vel (0.00, 0.00, 0.00), regresos 3
+[  420,6s]   atasco en (740.28, 258.05, -52.10) hacia (741.31, 258.00, -55.29): Bahia_Hitos a 0,4 m, normal (-0.31, 0.02, 0.95)
+[  421,5s] FALLO: Al cuarto espejo: no se llega al punto 0 (741.31, 258.00, -55.29); está en (740.28, 258.05, -52.10), delante Bahia_Hitos a 0,4 m, normal (-0.31, 0.02, 0.95), suelo Zona_Cabo a 1,0
+[  427,5s] FALLO: No se puede interactuar con «Girar» en (740.28, 258.05, -52.10); enfocado: nada
+[  427,6s] Rendimiento: media 56,5 FPS, 1 % peor 38,0 FPS, resolución 640x480
+[  427,6s]   inicio: 7,6 FPS
+[  427,6s]   Puerto: 58,4 FPS
+[  427,6s]   Galerías: 58,4 FPS
+[  427,6s]   Faro: 58,9 FPS
+[  427,6s] RESULTADO: 3 fallos
+[  427,6s]  - Escalera al arranque de la rampa: no se llega al punto 1 (738.60, 142.00, -33.00); está en (741.61, 141.17, -31.76), delante Bahia_Hitos a 0,7 m, normal (0.88, 0.25, 0.41), suelo Bahia_Hitos a 1,1
+[  427,6s]  - Al cuarto espejo: no se llega al punto 0 (741.31, 258.00, -55.29); está en (740.28, 258.05, -52.10), delante Bahia_Hitos a 0,4 m, normal (-0.31, 0.02, 0.95), suelo Zona_Cabo a 1,0
+[  427,6s]  - No se puede interactuar con «Girar» en (740.28, 258.05, -52.10); enfocado: nada

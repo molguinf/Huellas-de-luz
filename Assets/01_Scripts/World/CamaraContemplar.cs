@@ -30,7 +30,7 @@ namespace HuellasDeLuz.World
                 return;
             if (raton.rightButton.isPressed)
             {
-                Vector2 d = raton.delta.ReadValue() * sensibilidad;
+                Vector2 d = raton.delta.ReadValue() * sensibilidad * UI.GameSettings.MouseSensitivity;
                 giro += d.x;
                 cabeceo = Mathf.Clamp(cabeceo - d.y, -60f, 70f);
             }

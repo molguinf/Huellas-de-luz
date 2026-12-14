@@ -341,6 +341,14 @@ def _costras_a0():
             if math.hypot(x - S["Ojo"][0], y - S["Ojo"][1]) < 62.0:
                 sitios.append((round(x, 2), round(y, 2), radio))
             k += 1
+    # Costras transitablemente esquivables, después de hablar con Amparo.
+    a, b = puntos[1:3]
+    ux, uy = (b[0] - a[0]), (b[1] - a[1])
+    largo = math.hypot(ux, uy)
+    ux, uy = ux / largo, uy / largo
+    for d, lado, r in ((24, -1, 2.15), (37, 1, 2.25)):
+        sep = 5.9 * lado
+        sitios.append((round(a[0] + ux * d - uy * sep, 2), round(a[1] + uy * d + ux * sep, 2), r))
     return sitios
 
 

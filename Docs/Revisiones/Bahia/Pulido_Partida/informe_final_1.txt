@@ -1,0 +1,282 @@
+[    3,3s] escena lista en (0.00, 1.35, 1.00); hud True, interactor True, regreso True
+[    3,3s]     rápido: 59,1 m/s en (0.00, 1.35, 1.00), desde (0.00, 0.00, 0.00), dt 16,9 ms, fotograma 86, suelo True, guiada False, vel cc (0.00, 0.00, 0.00), mover (0.00, 0.00), regresos 0
+[    3,7s] --- Orilla
+[    3,7s] ok: se despierta sobre la playa
+[    5,4s] Al Guardián: recorrido en (-4.82, 1.97, 11.08), saltos por atasco 0, regresos 0
+[    8,2s] ok: habla con el Guardián
+[   12,6s] ok: la Llamada traza una estela de 30 m
+[   20,3s] A la Piedra: recorrido en (-14.49, 3.75, 57.59), saltos por atasco 0, regresos 0
+[   20,3s] ok: la Piedra de la Orilla despierta
+[   58,7s] Paso de los Caminantes: recorrido en (76.23, 60.00, 279.72), saltos por atasco 0, regresos 0
+[   59,7s] A Tadeo: recorrido en (72.84, 57.32, 277.31), saltos por atasco 0, regresos 0
+[   61,2s] ok: habla con Tadeo
+[   61,2s] --- Marisma
+[   63,0s] Al rellano: recorrido en (78.81, 60.25, 282.10), saltos por atasco 0, regresos 0
+[   63,0s] ok: hay 23 piedras firmes y 61 falsas
+[   64,0s] Primera firme: 1 saltos, reintentos 0
+[   65,8s]     rápido: 535,7 m/s en (84.01, 60.25, 286.24), desde (87.02, 52.01, 295.08), dt 17,4 ms, fotograma 3727, suelo True, guiada False, vel cc (0.00, 0.00, 0.00), mover (0.00, 0.00), regresos 1
+[   69,8s] ok: la piedra falsa cede y la niebla devuelve a salvo
+[   69,8s] tras caer está en (84.01, 60.05, 286.24)
+[   93,7s] Piedras firmes: 23 saltos, reintentos 0
+[   94,8s] Salida: 1 saltos, reintentos 0
+[   94,8s] Al rellano de salida: recorrido en (156.12, 60.25, 315.05), saltos por atasco 0, regresos 1
+[   94,8s] ok: cruza la marisma
+[   94,8s] --- Villa
+[  116,4s]     resbala False, suelo True, entrada True, mover (0.89, -0.46), vel (0.00, 0.00, 0.00), regresos 1
+[  116,4s]   atasco en (291.24, 87.57, 290.45) hacia (296.00, 88.00, 288.00): nada
+[  117,1s] Subida a la Villa: recorrido en (294.09, 87.86, 288.98), saltos por atasco 1, regresos 1
+[  117,1s] ok: pasa el Gran Arco
+[  119,5s] A Eloy: recorrido en (309.00, 88.05, 281.14), saltos por atasco 0, regresos 1
+[  121,5s] ok: habla con Eloy
+[  126,6s] Al carillón: recorrido en (281.26, 88.00, 260.89), saltos por atasco 0, regresos 1
+[  130,0s] ok: escucha el carillón
+[  135,0s]     resbala False, suelo True, entrada True, mover (0.19, 0.98), vel (0.00, 0.00, 0.00), regresos 1
+[  135,0s]   atasco en (285.72, 87.64, 286.41) hacia (288.00, 88.00, 298.40): nada
+[  137,0s] A la mesa: recorrido en (287.89, 87.21, 297.82), saltos por atasco 1, regresos 1
+[  138,8s] ok: encuentra la mesa puesta y la página
+[  138,8s] --- Jardines
+[  150,1s] Hacia la ronda: recorrido en (342.48, 87.85, 241.58), saltos por atasco 0, regresos 1
+[  163,4s] Ronda sur: recorrido en (422.44, 88.05, 250.54), saltos por atasco 0, regresos 1
+[  186,1s] Subida a los Jardines: recorrido en (509.91, 106.05, 342.32), saltos por atasco 0, regresos 1
+[  204,7s] Paseo de los Jardines: recorrido en (634.18, 118.05, 340.43), saltos por atasco 0, regresos 1
+[  204,7s] A Alba: recorrido en (634.18, 118.05, 340.43), saltos por atasco 0, regresos 1
+[  205,6s] ok: habla con Alba
+[  210,5s] Con Alba 1: recorrido en (601.51, 109.84, 341.93), saltos por atasco 0, regresos 1
+[  220,5s] Con Alba 2: recorrido en (531.54, 106.08, 343.96), saltos por atasco 0, regresos 1
+[  223,9s] Al árbol: recorrido en (509.45, 106.00, 352.44), saltos por atasco 0, regresos 1
+[  256,6s] ok: camina con Alba hasta el árbol
+[  256,6s] Junto a Alba: recorrido en (509.01, 106.00, 352.68), saltos por atasco 0, regresos 1
+[  258,1s] ok: Alba cuenta lo de Rocío
+[  270,3s] ok: el agua directa al árbol no resuelve nada
+[  270,3s] ok: con un hilo de agua el árbol sigue seco
+[  285,1s] Al partidor: recorrido en (612.10, 112.64, 348.86), saltos por atasco 0, regresos 1
+[  293,7s] ok: el agua se pierde por el desagüe del segundo partidor
+[  301,7s] Al partidor: recorrido en (564.90, 106.04, 321.54), saltos por atasco 0, regresos 1
+[  312,2s] ok: el agua directa al acueducto olvida el árbol
+[  312,2s] ok: el acertijo sigue sin resolver
+[  321,7s] Al cuarto partidor: recorrido en (498.88, 106.05, 327.85), saltos por atasco 0, regresos 1
+[  321,7s] Al partidor: recorrido en (498.77, 106.05, 327.86), saltos por atasco 0, regresos 1
+[  327,9s] Al partidor: recorrido en (530.15, 106.01, 319.19), saltos por atasco 0, regresos 1
+[  338,6s] ok: el agua llega por el camino largo
+[  343,2s] ok: el árbol de Rocío termina de brotar
+[  349,4s] Junto a Alba: recorrido en (511.28, 106.00, 352.07), saltos por atasco 0, regresos 1
+[  350,8s] ok: Alba da la flor
+[  350,8s] --- Campanario
+[  374,7s] Vuelta a la ronda: recorrido en (424.23, 88.14, 254.15), saltos por atasco 0, regresos 1
+[  379,2s] Escala de Noa: recorrido en (440.93, 96.05, 239.96), saltos por atasco 0, regresos 1
+[  380,8s] A Noa: recorrido en (449.46, 96.05, 232.76), saltos por atasco 0, regresos 1
+[  382,8s] ok: habla con Noa
+[  385,4s] Hacia el peñasco uno: recorrido en (461.65, 96.05, 244.37), saltos por atasco 0, regresos 1
+[  386,9s]     rápido: 367,2 m/s en (459.54, 96.25, 242.14), desde (464.25, 66.52, 246.09), dt 16,7 ms, fotograma 22633, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.74, 0.67), regresos 2
+[  391,1s]     rápido: 257,2 m/s en (459.77, 96.25, 242.35), desde (462.88, 66.87, 245.34), dt 16,8 ms, fotograma 22880, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.00, 0.00), regresos 3
+[  393,3s]     rápido: 345,7 m/s en (459.77, 96.25, 242.35), desde (464.23, 66.53, 246.06), dt 16,8 ms, fotograma 23012, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.74, 0.67), regresos 4
+[  397,3s]     rápido: 345,9 m/s en (459.81, 96.25, 242.39), desde (464.22, 67.48, 246.14), dt 16,8 ms, fotograma 23237, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.74, 0.67), regresos 5
+[  401,3s]     rápido: 339,0 m/s en (459.80, 96.25, 242.56), desde (464.03, 68.24, 246.30), dt 16,7 ms, fotograma 23464, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.76, 0.65), regresos 6
+[  408,7s] Peñascos de la campana 1: 6 saltos, reintentos 5
+[  410,6s] Campana 1: 1 saltos, reintentos 1
+[  418,7s] Vuelta de la campana 1: 6 saltos, reintentos 1
+[  419,8s] De vuelta en la isla: 1 saltos, reintentos 0
+[  423,3s] Hacia el peñasco dos: recorrido en (457.39, 96.05, 225.02), saltos por atasco 0, regresos 6
+[  429,6s] Peñascos de la campana 2: 7 saltos, reintentos 0
+[  431,6s] Campana 2: 1 saltos, reintentos 1
+[  433,0s] Al borde 2: recorrido en (480.34, 102.90, 199.29), saltos por atasco 0, regresos 6
+[  434,4s]     rápido: 167,0 m/s en (478.73, 103.25, 198.97), desde (481.48, 73.51, 199.51), dt 16,8 ms, fotograma 25388, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.00, 0.00), regresos 7
+[  441,7s] Peñascos de la campana 3: 8 saltos, reintentos 0
+[  443,6s] Campana 3: 1 saltos, reintentos 1
+[  445,4s] Al borde 3: recorrido en (520.13, 110.96, 208.82), saltos por atasco 0, regresos 7
+[  446,8s]     rápido: 256,1 m/s en (519.20, 111.25, 207.85), desde (521.65, 81.76, 211.36), dt 16,7 ms, fotograma 26115, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.60, 0.80), regresos 8
+[  450,8s]     rápido: 254,9 m/s en (519.26, 111.25, 207.82), desde (521.92, 82.53, 211.12), dt 16,7 ms, fotograma 26352, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.59, 0.81), regresos 9
+[  454,8s]     rápido: 250,5 m/s en (519.27, 111.25, 207.82), desde (521.87, 83.01, 211.11), dt 16,8 ms, fotograma 26591, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.58, 0.81), regresos 10
+[  458,8s]     rápido: 251,2 m/s en (519.35, 111.25, 207.78), desde (521.83, 82.37, 211.15), dt 16,7 ms, fotograma 26822, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.57, 0.82), regresos 11
+[  462,8s]     rápido: 248,5 m/s en (519.42, 111.25, 207.76), desde (521.80, 81.72, 211.14), dt 16,7 ms, fotograma 27057, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.56, 0.83), regresos 12
+[  473,7s] Peñascos de la campana 4: 10 saltos, reintentos 5
+[  475,6s] Campana 4: 1 saltos, reintentos 1
+[  476,5s] A la página: recorrido en (546.65, 121.05, 241.65), saltos por atasco 0, regresos 12
+[  477,4s] ok: suelta las cuatro campanas y encuentra la página
+[  489,5s] Vuelta de la campana 4: 10 saltos, reintentos 1
+[  491,7s] De nuevo en la campana 3: 1 saltos, reintentos 1
+[  502,0s] Vuelta de la campana 3: 8 saltos, reintentos 1
+[  504,2s] De nuevo en la campana 2: 1 saltos, reintentos 1
+[  513,1s] Vuelta de la campana 2: 7 saltos, reintentos 1
+[  514,2s] De vuelta en la isla: 1 saltos, reintentos 0
+[  514,2s] ok: objetivo con las cuerdas de vuelta: «Campanario: toca la canción entera con las cuerdas de Noa (1/2)»
+[  516,7s] Al puesto de Noa: recorrido en (449.99, 96.05, 241.78), saltos por atasco 0, regresos 12
+[  516,7s] ok: las cuatro cuerdas han vuelto
+[  517,9s] A la cuerda: recorrido en (454.19, 96.05, 246.10), saltos por atasco 0, regresos 12
+[  519,0s] A la cuerda: recorrido en (453.39, 96.05, 246.02), saltos por atasco 0, regresos 12
+[  519,8s] ok: una melodía equivocada no resuelve
+[  520,3s] A la cuerda: recorrido en (449.90, 96.05, 245.19), saltos por atasco 0, regresos 12
+[  521,5s] A la cuerda: recorrido en (450.78, 96.05, 245.40), saltos por atasco 0, regresos 12
+[  522,5s] A la cuerda: recorrido en (452.44, 96.05, 245.79), saltos por atasco 0, regresos 12
+[  523,6s] A la cuerda: recorrido en (454.17, 96.05, 246.20), saltos por atasco 0, regresos 12
+[  525,1s] A la cuerda: recorrido en (449.89, 96.05, 245.19), saltos por atasco 0, regresos 12
+[  526,2s] A la cuerda: recorrido en (450.76, 96.05, 245.40), saltos por atasco 0, regresos 12
+[  529,0s] ok: la canción completa devuelve el viento
+[  530,5s]     resbala False, suelo True, entrada True, mover (-0.02, -1.00), vel (-0.19, 0.00, 0.00), regresos 12
+[  530,5s]   atasco en (450.89, 96.05, 244.04) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  531,7s]     resbala False, suelo True, entrada True, mover (-0.01, -1.00), vel (-0.08, 0.00, 0.00), regresos 12
+[  531,8s]   atasco en (450.72, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  533,0s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (-0.03, 0.00, 0.00), regresos 12
+[  533,0s]   atasco en (450.65, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  534,2s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (-0.01, 0.00, 0.00), regresos 12
+[  534,2s]   atasco en (450.62, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  535,4s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (0.00, 0.00, 0.00), regresos 12
+[  535,4s]   atasco en (450.61, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  537,2s] A Noa: recorrido en (450.60, 96.05, 233.39), saltos por atasco 5, regresos 12
+[  538,9s] ok: Noa se despide
+[  557,9s] ok: Noa ha subido
+[  557,9s] --- Reloj
+[  557,9s] ok: tras ayudar a las dos, el objetivo lleva a Eloy: «Vuelve con Eloy, a los pies del reloj»
+[  562,2s] Bajada de la escala de Noa: recorrido en (428.53, 89.31, 251.59), saltos por atasco 0, regresos 12
+[  575,8s] Ronda sur hacia la plaza: recorrido en (345.91, 88.04, 238.99), saltos por atasco 0, regresos 12
+[  583,3s] A Eloy: recorrido en (311.39, 88.03, 279.25), saltos por atasco 0, regresos 12
+[  585,3s] ok: Eloy cede la llave
+[  587,0s] A la cerradura: recorrido en (319.58, 88.00, 286.79), saltos por atasco 0, regresos 12
+[  588,4s] ok: el reloj vuelve a andar
+[  588,4s] ok: la marea está en marcha
+[  588,4s] --- Guardado
+[  588,4s] ok: el guardado automático tiene el progreso (38 de 38 banderas)
+[  588,4s] ok: el guardado tiene checkpoint: «campanario»
+[  588,4s] ok: se carga la partida guardada
+[  592,3s] ok: tras cargar siguen las banderas (38)
+[  592,3s] ok: tras cargar la marea sigue en marcha
+[  592,3s] ok: tras cargar aparece en su checkpoint «campanario» (está en (448.26, 96.05, 240.18))
+[  592,3s] ok: tras cargar el objetivo es el mismo: «Baja al puerto por la Puerta del Viento, al sur de la plaza»
+[  592,4s] --- Puerto
+[  592,4s] ok: con el reloj en marcha, el objetivo lleva a la Puerta del Viento: «Baja al puerto por la Puerta del Viento, al sur de la plaza»
+[  595,2s]     rápido: 909,1 m/s en (444.03, 96.25, 240.05), desde (428.87, 66.50, 240.35), dt 16,7 ms, fotograma 34643, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 1
+[  596,4s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -9.47, 0.14), regresos 1
+[  596,4s]   atasco en (436.96, 94.59, 240.19) hacia (338.48, 90.30, 242.13): nada
+[  597,6s]     rápido: 573,5 m/s en (438.48, 96.15, 240.16), desde (428.91, 66.51, 240.35), dt 16,7 ms, fotograma 34782, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 2
+[  597,6s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-0.50, -0.87, 0.01), regresos 2
+[  597,6s]   atasco en (438.46, 96.13, 240.16) hacia (338.48, 90.30, 242.13): nada
+[  598,8s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -30.00, 0.14), regresos 2
+[  598,8s]   atasco en (431.23, 76.69, 240.30) hacia (338.48, 90.30, 242.13): nada
+[  599,5s]     rápido: 729,7 m/s en (438.48, 96.15, 240.16), desde (426.33, 55.69, 240.40), dt 16,6 ms, fotograma 34899, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 3
+[  600,7s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -30.00, 0.14), regresos 3
+[  600,7s]   atasco en (431.58, 78.19, 240.29) hacia (338.48, 90.30, 242.13): nada
+[  601,5s]     rápido: 749,2 m/s en (438.48, 96.15, 240.16), desde (425.95, 54.04, 240.40), dt 16,7 ms, fotograma 35015, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 4
+[  602,7s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -30.00, 0.14), regresos 4
+[  602,7s]   atasco en (431.46, 77.65, 240.30) hacia (338.48, 90.30, 242.13): nada
+[  603,5s]     rápido: 731,0 m/s en (438.48, 96.15, 240.16), desde (426.33, 55.65, 240.40), dt 16,6 ms, fotograma 35126, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 5
+[  603,9s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -10.53, 0.14), regresos 5
+[  603,9s]   atasco en (436.60, 93.93, 240.20) hacia (338.48, 90.30, 242.13): nada
+[  605,1s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -30.00, 0.14), regresos 6
+[  605,1s]   atasco en (428.20, 63.69, 240.36) hacia (338.48, 90.30, 242.13): nada
+[  605,4s]     rápido: 724,1 m/s en (438.48, 96.15, 240.16), desde (426.33, 55.69, 240.40), dt 16,8 ms, fotograma 35243, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 6
+[  606,3s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -24.93, 0.14), regresos 6
+[  606,3s]   atasco en (433.45, 85.83, 240.26) hacia (338.48, 90.30, 242.13): nada
+[  607,4s]     rápido: 734,9 m/s en (438.48, 96.15, 240.16), desde (426.22, 55.20, 240.40), dt 16,7 ms, fotograma 35361, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 7
+[  607,5s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-2.25, -4.60, 0.04), regresos 7
+[  607,5s]   atasco en (438.29, 95.78, 240.16) hacia (338.48, 90.30, 242.13): nada
+[  608,7s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -25.78, 0.14), regresos 7
+[  608,7s]   atasco en (430.60, 86.44, 240.31) hacia (338.48, 90.30, 242.13): nada
+[  609,4s]     rápido: 759,0 m/s en (438.48, 96.15, 240.16), desde (425.82, 66.18, 240.41), dt 16,7 ms, fotograma 35484, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 8
+[  609,9s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -12.13, 0.14), regresos 8
+[  609,9s]   atasco en (436.25, 93.35, 240.20) hacia (338.48, 90.30, 242.13): nada
+[  611,1s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -30.00, 0.14), regresos 9
+[  611,1s]   atasco en (427.85, 62.19, 240.37) hacia (338.48, 90.30, 242.13): nada
+[  611,4s]     rápido: 728,0 m/s en (438.48, 96.15, 240.16), desde (426.33, 55.69, 240.40), dt 16,7 ms, fotograma 35601, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 9
+[  612,3s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -26.53, 0.14), regresos 9
+[  612,3s]   atasco en (433.10, 84.53, 240.26) hacia (338.48, 90.30, 242.13): nada
+[  613,3s]     rápido: 725,9 m/s en (438.48, 96.15, 240.16), desde (426.34, 55.72, 240.40), dt 16,7 ms, fotograma 35714, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 10
+[  613,6s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-4.24, -3.07, 0.08), regresos 10
+[  613,6s]   atasco en (438.00, 95.58, 240.17) hacia (338.48, 90.30, 242.13): nada
+[  614,8s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -26.32, 0.14), regresos 10
+[  614,8s]   atasco en (429.84, 85.88, 240.33) hacia (338.48, 90.30, 242.13): nada
+[  615,4s]     rápido: 778,7 m/s en (438.48, 96.15, 240.16), desde (425.40, 67.06, 240.42), dt 16,8 ms, fotograma 35839, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 11
+[  616,6s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -30.00, 0.14), regresos 11
+[  616,6s]   atasco en (431.56, 78.82, 240.29) hacia (338.48, 90.30, 242.13): nada
+[  617,5s]     rápido: 775,7 m/s en (438.48, 96.15, 240.16), desde (425.42, 52.51, 240.42), dt 16,8 ms, fotograma 35954, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 12
+[  617,8s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-5.50, -5.73, 0.11), regresos 12
+[  617,8s]   atasco en (437.59, 95.19, 240.18) hacia (338.48, 90.30, 242.13): nada
+[  619,0s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -30.00, 0.14), regresos 13
+[  619,0s]   atasco en (429.15, 67.76, 240.34) hacia (338.48, 90.30, 242.13): nada
+[  619,4s]     rápido: 739,2 m/s en (438.48, 96.15, 240.16), desde (426.12, 54.75, 240.40), dt 16,7 ms, fotograma 36067, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 13
+[  620,2s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -19.60, 0.14), regresos 13
+[  620,2s]   atasco en (434.62, 89.59, 240.23) hacia (338.48, 90.30, 242.13): nada
+[  621,4s]     rápido: 732,7 m/s en (438.48, 96.15, 240.16), desde (426.34, 55.70, 240.40), dt 16,6 ms, fotograma 36179, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 14
+[  621,4s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-0.25, -0.33, 0.00), regresos 14
+[  621,4s]   atasco en (438.47, 96.15, 240.16) hacia (338.48, 90.30, 242.13): nada
+[  622,6s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -30.00, 0.14), regresos 14
+[  622,6s]   atasco en (431.29, 76.88, 240.30) hacia (338.48, 90.30, 242.13): nada
+[  623,3s]     rápido: 708,9 m/s en (438.48, 96.15, 240.16), desde (426.38, 55.85, 240.40), dt 17,1 ms, fotograma 36290, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 15
+[  623,8s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -11.07, 0.14), regresos 15
+[  623,8s]   atasco en (436.48, 93.75, 240.20) hacia (338.48, 90.30, 242.13): nada
+[  625,0s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -30.00, 0.14), regresos 16
+[  625,0s]   atasco en (427.97, 62.70, 240.37) hacia (338.48, 90.30, 242.13): nada
+[  625,3s]     rápido: 728,7 m/s en (438.48, 96.15, 240.16), desde (426.34, 55.69, 240.40), dt 16,7 ms, fotograma 36407, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 16
+[  626,2s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -26.07, 0.14), regresos 16
+[  626,2s]   atasco en (433.17, 84.88, 240.26) hacia (338.48, 90.30, 242.13): nada
+[  627,2s]     rápido: 728,2 m/s en (438.48, 96.15, 240.16), desde (426.33, 55.74, 240.40), dt 16,7 ms, fotograma 36518, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 17
+[  627,5s]     resbala False, suelo True, entrada True, mover (-1.00, 0.02), vel (-3.81, -2.53, 0.08), regresos 17
+[  627,5s]   atasco en (438.06, 95.62, 240.17) hacia (338.48, 90.30, 242.13): nada
+[  628,7s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -26.32, 0.14), regresos 17
+[  628,7s]   atasco en (429.97, 85.92, 240.33) hacia (338.48, 90.30, 242.13): nada
+[  629,3s]     rápido: 777,9 m/s en (438.48, 96.15, 240.16), desde (425.54, 67.10, 240.41), dt 16,6 ms, fotograma 36640, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 18
+[  629,9s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -13.73, 0.14), regresos 18
+[  629,9s]   atasco en (435.90, 92.69, 240.21) hacia (338.48, 90.30, 242.13): nada
+[  631,1s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -30.00, 0.14), regresos 19
+[  631,1s]   atasco en (427.50, 60.70, 240.37) hacia (338.48, 90.30, 242.13): nada
+[  631,3s]     rápido: 731,6 m/s en (438.48, 96.15, 240.16), desde (426.33, 55.69, 240.40), dt 16,6 ms, fotograma 36757, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 19
+[  632,3s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -28.14, 0.14), regresos 19
+[  632,3s]   atasco en (432.75, 83.15, 240.27) hacia (338.48, 90.30, 242.13): nada
+[  633,2s]     rápido: 720,5 m/s en (438.48, 96.15, 240.16), desde (426.45, 56.19, 240.40), dt 16,7 ms, fotograma 36873, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 20
+[  633,5s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-5.24, -5.20, 0.10), regresos 20
+[  633,5s]   atasco en (437.68, 95.29, 240.17) hacia (338.48, 90.30, 242.13): nada
+[  634,7s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -26.32, 0.14), regresos 20
+[  634,7s]   atasco en (429.37, 85.58, 240.34) hacia (338.48, 90.30, 242.13): nada
+[  635,3s]     rápido: 825,7 m/s en (438.48, 96.15, 240.16), desde (424.93, 66.76, 240.42), dt 16,4 ms, fotograma 37002, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 21
+[  636,5s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -30.00, 0.14), regresos 21
+[  636,5s]   atasco en (431.47, 77.70, 240.30) hacia (338.48, 90.30, 242.13): nada
+[  637,3s]     rápido: 730,9 m/s en (438.48, 96.15, 240.16), desde (426.33, 55.69, 240.40), dt 16,6 ms, fotograma 37119, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 22
+[  637,8s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -10.24, 0.14), regresos 22
+[  637,8s]   atasco en (436.42, 93.92, 240.20) hacia (338.48, 90.30, 242.13): nada
+[  639,0s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -30.00, 0.14), regresos 23
+[  639,0s]   atasco en (427.69, 62.41, 240.37) hacia (338.48, 90.30, 242.13): nada
+[  639,3s]     rápido: 782,0 m/s en (438.48, 96.15, 240.16), desde (425.47, 52.92, 240.41), dt 16,6 ms, fotograma 37232, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 23
+[  640,2s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -23.68, 0.14), regresos 23
+[  640,2s]   atasco en (433.71, 86.77, 240.25) hacia (338.48, 90.30, 242.13): nada
+[  641,3s]     rápido: 733,2 m/s en (438.48, 96.15, 240.16), desde (426.27, 55.39, 240.40), dt 16,7 ms, fotograma 37344, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 24
+[  641,4s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-2.00, -4.06, 0.04), regresos 24
+[  641,4s]   atasco en (438.33, 95.86, 240.16) hacia (338.48, 90.30, 242.13): nada
+[  642,6s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -25.25, 0.14), regresos 24
+[  642,6s]   atasco en (430.72, 86.87, 240.31) hacia (338.48, 90.30, 242.13): nada
+[  643,3s]     rápido: 756,3 m/s en (438.48, 96.15, 240.16), desde (425.82, 66.18, 240.41), dt 16,7 ms, fotograma 37467, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 25
+[  643,8s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -11.60, 0.14), regresos 25
+[  643,8s]   atasco en (436.37, 93.56, 240.20) hacia (338.48, 90.30, 242.13): nada
+[  645,1s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -30.00, 0.14), regresos 26
+[  645,1s]   atasco en (427.85, 62.20, 240.37) hacia (338.48, 90.30, 242.13): nada
+[  645,3s]     rápido: 734,8 m/s en (438.48, 96.15, 240.16), desde (426.22, 55.20, 240.40), dt 16,7 ms, fotograma 37585, suelo False, guiada False, vel cc (-7.00, -30.00, 0.14), mover (-1.00, 0.02), regresos 26
+[  646,3s]     resbala False, suelo False, entrada True, mover (-1.00, 0.02), vel (-7.00, -26.00, 0.14), regresos 26
+[  646,3s]   atasco en (433.22, 84.98, 240.26) hacia (338.48, 90.30, 242.13): nada
+[  647,2s] FALLO: A la Puerta del Viento: no se llega al punto 0 (338.48, 90.30, 242.13); está en (426.33, 55.70, 240.40), delante nada, suelo ninguno
+[  647,3s]     rápido: 726,6 m/s en (438.48, 96.15, 240.16), desde (426.33, 55.70, 240.40), dt 16,7 ms, fotograma 37702, suelo False, guiada False, vel cc (-6.75, -30.00, 0.09), mover (-0.99, -0.10), regresos 27
+[  649,2s]     rápido: 449,3 m/s en (438.48, 96.15, 240.16), desde (431.10, 53.95, 238.90), dt 16,6 ms, fotograma 37820, suelo False, guiada False, vel cc (-3.98, -30.00, -0.40), mover (-0.99, -0.10), regresos 28
+[  651,2s]     rápido: 442,0 m/s en (438.48, 96.15, 240.16), desde (431.20, 54.65, 238.91), dt 16,7 ms, fotograma 37932, suelo False, guiada False, vel cc (-3.98, -30.00, -0.40), mover (-0.99, -0.10), regresos 29
+[  653,1s]     rápido: 437,4 m/s en (438.48, 96.15, 240.16), desde (431.24, 54.95, 238.91), dt 16,8 ms, fotograma 38048, suelo False, guiada False, vel cc (-3.98, -30.00, -0.40), mover (-0.99, -0.10), regresos 30
+[  655,0s]     rápido: 440,0 m/s en (438.48, 96.15, 240.16), desde (431.25, 55.05, 238.99), dt 16,6 ms, fotograma 38164, suelo False, guiada False, vel cc (-3.98, -30.00, -0.40), mover (-0.99, -0.10), regresos 31
+[  657,0s]     rápido: 439,1 m/s en (438.48, 96.15, 240.16), desde (431.24, 54.95, 238.92), dt 16,7 ms, fotograma 38280, suelo False, guiada False, vel cc (-3.98, -30.00, -0.40), mover (-0.99, -0.10), regresos 32
+[  658,9s]     rápido: 433,2 m/s en (438.48, 96.15, 240.16), desde (431.24, 54.95, 238.92), dt 17,0 ms, fotograma 38396, suelo False, guiada False, vel cc (-3.98, -30.00, -0.40), mover (-0.99, -0.10), regresos 33
+[  660,9s]     rápido: 445,9 m/s en (438.48, 96.15, 240.16), desde (431.17, 54.45, 238.91), dt 16,6 ms, fotograma 38513, suelo False, guiada False, vel cc (-3.98, -30.00, -0.40), mover (-0.99, -0.10), regresos 34
+[  662,8s]     rápido: 443,1 m/s en (438.48, 96.15, 240.16), desde (431.19, 54.57, 238.99), dt 16,7 ms, fotograma 38630, suelo False, guiada False, vel cc (-3.98, -30.00, -0.40), mover (-0.99, -0.10), regresos 35
+[  664,7s]     rápido: 438,1 m/s en (438.48, 96.15, 240.16), desde (431.25, 55.07, 239.00), dt 16,7 ms, fotograma 38746, suelo False, guiada False, vel cc (-3.98, -30.00, -0.40), mover (-0.99, -0.10), regresos 36
+[  666,7s]     rápido: 433,3 m/s en (438.48, 96.15, 240.16), desde (431.19, 54.56, 238.99), dt 17,0 ms, fotograma 38863, suelo False, guiada False, vel cc (-3.98, -30.00, -0.40), mover (-0.99, -0.10), regresos 37
+[  668,6s]     rápido: 444,5 m/s en (438.48, 96.15, 240.16), desde (431.17, 54.45, 238.91), dt 16,7 ms, fotograma 38980, suelo False, guiada False, vel cc (-3.98, -30.00, -0.40), mover (-0.99, -0.10), regresos 38
+[  670,6s]     rápido: 441,5 m/s en (438.48, 96.15, 240.16), desde (431.20, 54.66, 238.99), dt 16,7 ms, fotograma 39093, suelo False, guiada False, vel cc (-3.98, -30.00, -0.40), mover (-0.99, -0.10), regresos 39
+[  672,2s] FALLO: al cruzar la Puerta del Viento el descenso empieza solo (en (432.26, 62.67, 239.10))
+[  672,2s] FALLO: el descenso lleva al puerto en 0,0 s y devuelve el control
+[  672,3s] Rendimiento: media 56,9 FPS, 1 % peor 31,8 FPS, resolución 640x480
+[  672,3s]   inicio: 5,6 FPS
+[  672,3s]   Orilla: 58,3 FPS
+[  672,3s]   Marisma: 57,2 FPS
+[  672,3s]   Villa: 59,2 FPS
+[  672,3s]   Jardines: 59,1 FPS
+[  672,3s]   Campanario: 57,9 FPS
+[  672,3s]   Reloj: 58,6 FPS
+[  672,3s]   Guardado: 44,5 FPS
+[  672,3s]   Puerto: 59,1 FPS
+[  672,3s] RESULTADO: 3 fallos
+[  672,3s]  - A la Puerta del Viento: no se llega al punto 0 (338.48, 90.30, 242.13); está en (426.33, 55.70, 240.40), delante nada, suelo ninguno
+[  672,3s]  - al cruzar la Puerta del Viento el descenso empieza solo (en (432.26, 62.67, 239.10))
+[  672,3s]  - el descenso lleva al puerto en 0,0 s y devuelve el control

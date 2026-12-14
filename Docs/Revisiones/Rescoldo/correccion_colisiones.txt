@@ -1,0 +1,27 @@
+ok    de pie al llegar, en (40.00, -0.43, -235.00)
+ok    apoyada en el suelo del Ojo (y = -0,43 m)
+foto juego_norte: cámara en (40.00, 1.49, -240.99), mirando (0.00, -0.07, 1.00)
+foto juego_norte_arriba: cámara en (40.00, 0.44, -238.58), mirando (0.00, 0.17, 0.98)
+foto juego_guardian: cámara en (34.83, 1.70, -237.98), mirando (0.86, -0.10, 0.50)
+foto juego_llano: cámara en (44.20, 1.91, -239.20), mirando (-0.70, -0.14, 0.70)
+foto juego_sur: cámara en (40.00, 1.91, -229.06), mirando (0.00, -0.14, -0.99)
+ok    corre hacia el norte: 21,6 m en 3 s (a 7 m/s serían ~21 m)
+ok    hacia el norte no atraviesa el suelo (mínimo y = -0,43)
+ok    hacia el norte pisa suelo el 100 % del tiempo
+ok    corre hacia el este: 19,1 m en 3 s (a 7 m/s serían ~21 m)
+ok    hacia el este no atraviesa el suelo (mínimo y = -0,14)
+ok    hacia el este pisa suelo el 99 % del tiempo
+ok    corre hacia el sur: 20,9 m en 3 s (a 7 m/s serían ~21 m)
+ok    hacia el sur no atraviesa el suelo (mínimo y = -0,11)
+ok    hacia el sur pisa suelo el 100 % del tiempo
+ok    corre hacia el oeste: 20,8 m en 3 s (a 7 m/s serían ~21 m)
+ok    hacia el oeste no atraviesa el suelo (mínimo y = -0,43)
+ok    hacia el oeste pisa suelo el 100 % del tiempo
+ok    salto en el sitio: sube 1,34 m (el controlador dice 1,4 m)
+ok    apoyada despues del salto
+ok    salto repetido 1: despega y aterriza sin hundirse
+ok    salto repetido 2: despega y aterriza sin hundirse
+ok    salto repetido 3: despega y aterriza sin hundirse
+ok    el límite provisional la retiene: a 70,1 m del Ojo (radio 70 m)
+Rendimiento en reposo (modo batch, orientativo): media 60,0 FPS, 1 % peor 55,9 FPS
+RESULTADO: todo correcto

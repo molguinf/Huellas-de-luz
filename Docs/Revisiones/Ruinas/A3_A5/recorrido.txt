@@ -1,0 +1,66 @@
+Prueba de A3–A5 · 2026-12-13 02:02 · guardado C:/Users/Constanza/AppData/LocalLow/HuellasDeLuz/Huellas de luz\ruinas_autotest.json
+OK    [   1,1s] Partida de partida: A0–A2 resueltos (la deja la prueba de A0–A2), A3 sin empezar
+OK    [   1,1s] El objetivo pasa al Acueducto: «Habla con Nerea, en el mirador del acueducto.»
+      Arista (-18.00, 48.00, 326.00) → (-12.00, 48.00, 340.00) choca a 0,6 m con «Colision» en (-16.13, 48.60, 330.36)
+      Arista (102.50, 67.00, 244.00) → (105.75, 67.00, 214.00) choca a 0,6 m con «COL_Z04_Pasarela» en (102.71, 67.60, 242.05)
+      Arista (102.50, 67.00, 180.00) → (105.75, 67.00, 166.00) choca a 0,6 m con «COL_Z04_Pasarela» en (102.95, 67.60, 178.05)
+      Arista (92.00, 72.00, 452.50) → (104.00, 72.00, 470.00) choca a 0,6 m con «COL_Z07_Jardin» en (99.15, 72.60, 462.92)
+      Arista (64.00, 100.00, 572.00) → (58.00, 100.00, 578.00) choca a 0,6 m con «COL_Z08_Terraza» en (61.95, 100.60, 574.05)
+      Arista (-110.00, 65.00, 437.00) → (-110.00, 65.00, 446.00) choca a 0,6 m con «Colision» en (-110.00, 65.60, 440.35)
+      Arista (-124.00, 65.00, 446.00) → (-127.00, 65.00, 443.50) choca a 0,6 m con «COL_Z06_Nave» en (-124.92, 65.60, 445.23)
+      Arista (-110.00, 73.00, 495.50) → (-110.00, 73.00, 504.00) choca a 0,6 m con «Colision» en (-110.00, 73.60, 499.15)
+      Arista (89.20, 81.00, 514.60) → (86.00, 81.00, 516.00) choca a 0,6 m con «Colision» en (86.23, 81.60, 515.90)
+      Arista (30.00, 48.00, 386.50) → (30.00, 48.00, 383.00) choca a 0,6 m con «Colision» en (30.00, 48.60, 385.18)
+      Aristas llanas revisadas: 143; con choque: 10 (puertas cerradas y ecos apagados cuentan como choque).
+OK    [   1,1s] Los tres desviadores empiezan hacia el desagüe
+OK    [   1,1s] Depósitos vacíos y jardín seco al empezar
+OK    [  45,3s] De la plaza al acueducto por la puerta de A2
+OK    [  45,6s] La estela no responde antes de hablar con Nerea: «La estela de la gota está húmeda bajo tu mano. Quizá quien cuidaba este canal pueda decirte qué recuerda.»
+OK    [  67,2s] Conversación con Nerea
+OK    [  69,2s] Diálogo avanzado con E hasta el final
+OK    [  69,2s] Nerea registra su pista en el Cuaderno
+OK    [  69,2s] Objetivo: «Recuerda el primer tramo roto del canal desde su estela de la gota.»
+OK    [  93,8s] El primer canal aparece
+OK    [  93,8s] Primer canal anotado
+OK    [  96,0s] El encuadre del canal termina
+OK    [  98,4s] El agua cruza el canal recordado y cae por el desagüe de D1
+OK    [  98,4s] Aviso del agua perdida por el desagüe
+OK    [  98,4s] Con el canal recordado, ya no se derrama por la rotura 1
+OK    [ 105,1s] D1 gira hacia el primer cuenco (guardado)
+OK    [ 106,1s] El agua deja el desagüe y sale por la boca norte
+OK    [ 106,1s] La corona de D1 termina de girar
+OK    [ 111,0s] El depósito A se llena
+OK    [ 111,0s] Depósito A anotado
+      Se recarga la escena con D1 girado, el depósito A lleno y el primer canal recordado.
+OK    [ 112,5s] La escena se recarga con la partida guardada
+OK    [ 112,5s] Reaparece en su punto seguro sobre piedra (ruinas.cp.z04_d1, (104.95, 67.05, 210.00))
+OK    [ 112,5s] D1 sigue girado hacia el cuenco; D2 sigue en el desagüe
+OK    [ 112,5s] El canal recordado no se guarda: vuelve a estar roto
+OK    [ 112,5s] Sin canal, el agua vuelve a derramarse por la rotura y el cuenco se vacía
+OK    [ 112,5s] Nerea no repite su presentación
+OK    [ 119,8s] El primer canal se recuerda otra vez, sin repetir el encuadre
+OK    [ 129,4s] Con D1 ya girado, el depósito A se vuelve a llenar
+OK    [ 131,7s] El agua sigue y se derrama por el segundo tramo roto
+OK    [ 131,7s] Aviso de la segunda rotura
+OK    [ 143,6s] El segundo canal aparece
+OK    [ 145,7s] El encuadre del segundo canal termina
+OK    [ 145,7s] El primer canal sigue en pie mientras dura la prueba
+OK    [ 148,2s] El agua llega a D2 y cae por su desagüe
+OK    [ 159,2s] D2 hacia el segundo cuenco: el depósito B se llena
+OK    [ 161,0s] El agua del cuenco B baja a D3 y cae por su desagüe
+OK    [ 161,0s] Depósito B anotado
+OK    [ 192,7s] Bajada por la rampa hasta la primera terraza de los Jardines
+FALLO [ 198,7s] «Poner las manos en la fuente» en (104.92, 63.45, 420.83): se ve «sin indicación»
+      Cerca: A3_FUENTE «Poner las manos en la fuente de la hoja» disponible=True plano=0,19/2,4 dy=-0,05 centro=(108.00, 65.30, 421.00) tapa=«COL_Z07_TerrazaT1» a 0,83 m en (105.74, 64.90, 420.87)
+FALLO [ 199,0s] La fuente sigue seca y explica qué falla: «El agua del tercer desviador se pierde por el desagüe y cae al valle.»
+OK    [ 199,3s] Los dos cuencos siguen llenos tras los cambios
+OK    [ 199,8s] Los canales recordados no caducan (15 min adelantados)
+FALLO [ 199,8s] La fuente responde con un encuadre
+FALLO [ 201,3s] Los dos canales quedan en piedra para siempre
+FALLO [ 201,3s] La escalera del atajo queda restaurada
+FALLO [ 201,3s] Se abren el interior del Archivo y la puerta del atajo
+FALLO [ 201,3s] Punto seguro: la fuente
+FALLO [ 201,3s] El objetivo pasa al Archivo: «Haz que el agua baje desde el segundo cuenco hasta el jardín.»
+FALLO [ 201,3s] La fuente ya no se ofrece
+FALLO [ 201,5s] Por el atajo se baja del jardín a la plaza ((104.92, 63.45, 420.83))
+FALLO [ 201,6s] FIN · 51 comprobaciones

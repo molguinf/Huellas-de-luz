@@ -1,0 +1,416 @@
+[    3,0s] escena lista en (0.00, 1.35, 1.00); hud True, interactor True, regreso True
+[    3,0s]     rápido: 45,7 m/s en (0.00, 1.35, 1.00), mover (0.00, 0.00), regresos 0
+[    3,4s] --- Orilla
+[    3,4s] ok: se despierta sobre la playa
+[    3,7s]     rápido: 35,7 m/s en (-0.49, 1.37, 2.03), mover (-0.43, 0.90), regresos 0
+[    4,8s]     rápido: 27,7 m/s en (-3.86, 1.81, 9.07), mover (-0.43, 0.90), regresos 0
+[    5,1s] Al Guardián: recorrido en (-4.83, 1.97, 11.09), saltos por atasco 0, regresos 0
+[    7,9s] ok: habla con el Guardián
+[   12,4s] ok: la Llamada traza una estela de 30 m
+[   19,4s]     rápido: 26,5 m/s en (-13.86, 3.56, 53.23), mover (-0.19, 0.98), regresos 0
+[   20,1s] A la Piedra: recorrido en (-14.51, 3.77, 57.52), saltos por atasco 0, regresos 0
+[   20,1s] ok: la Piedra de la Orilla despierta
+[   22,1s]     rápido: 20,6 m/s en (-14.90, 3.57, 71.32), mover (-0.24, 0.97), regresos 0
+[   31,5s]     rápido: 17,2 m/s en (-21.53, 5.20, 136.54), mover (0.12, 0.99), regresos 0
+[   38,2s]     rápido: 33,4 m/s en (-13.78, 12.91, 182.29), mover (0.23, 0.97), regresos 0
+[   39,0s]     rápido: 20,1 m/s en (-12.47, 14.52, 187.96), mover (0.43, 0.90), regresos 0
+[   39,8s]     rápido: 22,0 m/s en (-10.07, 15.98, 193.03), mover (0.43, 0.90), regresos 0
+[   40,7s]     rápido: 26,3 m/s en (-7.30, 17.66, 198.79), mover (0.43, 0.90), regresos 0
+[   42,6s]     rápido: 44,2 m/s en (-1.55, 21.14, 210.77), mover (0.43, 0.90), regresos 0
+[   43,6s]     rápido: 27,6 m/s en (2.46, 23.02, 216.24), mover (0.64, 0.77), regresos 0
+[   44,4s]     rápido: 27,5 m/s en (6.08, 24.71, 220.64), mover (0.64, 0.77), regresos 0
+[   45,2s]     rápido: 22,3 m/s en (9.73, 26.39, 225.08), mover (0.64, 0.77), regresos 0
+[   46,1s]     rápido: 25,8 m/s en (13.56, 28.16, 229.74), mover (0.64, 0.77), regresos 0
+[   53,6s]     rápido: 21,6 m/s en (53.51, 44.97, 263.06), mover (0.81, 0.59), regresos 0
+[   54,4s]     rápido: 22,5 m/s en (56.61, 46.89, 265.25), mover (0.81, 0.59), regresos 0
+[   55,2s]     rápido: 24,5 m/s en (60.68, 49.40, 268.24), mover (0.81, 0.59), regresos 0
+[   56,0s]     rápido: 24,7 m/s en (64.87, 51.99, 271.33), mover (0.81, 0.59), regresos 0
+[   58,4s] Paso de los Caminantes: recorrido en (76.23, 60.00, 279.72), saltos por atasco 0, regresos 0
+[   59,4s] A Tadeo: recorrido en (73.05, 57.49, 277.46), saltos por atasco 0, regresos 0
+[   60,9s] ok: habla con Tadeo
+[   60,9s] --- Marisma
+[   62,5s] Al rellano: recorrido en (78.75, 60.25, 282.05), saltos por atasco 0, regresos 0
+[   62,6s] ok: hay 23 piedras firmes y 61 falsas
+[   63,6s] Primera firme: 1 saltos, reintentos 0
+[   63,9s]     rápido: 20,2 m/s en (84.46, 60.90, 287.74), mover (0.27, 0.96), regresos 0
+[   64,6s]     rápido: 23,7 m/s en (85.78, 59.90, 292.50), mover (0.27, 0.96), regresos 0
+[   65,3s]     rápido: 588,8 m/s en (83.99, 60.25, 286.25), mover (0.00, 0.00), regresos 1
+[   69,3s] ok: la piedra falsa cede y la niebla devuelve a salvo
+[   69,3s] tras caer está en (83.99, 60.05, 286.25)
+[   70,6s]     rápido: 15,9 m/s en (86.02, 60.03, 287.88), mover (0.66, 0.75), regresos 1
+[   80,3s]     rápido: 16,0 m/s en (114.91, 61.37, 296.60), mover (0.00, 0.00), regresos 1
+[   81,6s]     rápido: 22,1 m/s en (118.40, 60.58, 299.93), mover (0.00, 0.00), regresos 1
+[   90,4s]     rápido: 29,3 m/s en (144.17, 60.77, 309.23), mover (0.95, -0.31), regresos 1
+[   92,4s]     rápido: 20,0 m/s en (149.81, 60.52, 310.54), mover (0.65, 0.76), regresos 1
+[   93,1s] Piedras firmes: 23 saltos, reintentos 0
+[   93,5s]     rápido: 25,5 m/s en (153.22, 61.01, 313.75), mover (0.91, 0.41), regresos 1
+[   94,1s] Salida: 1 saltos, reintentos 0
+[   94,1s] Al rellano de salida: recorrido en (156.11, 60.25, 315.05), saltos por atasco 0, regresos 1
+[   94,1s] ok: cruza la marisma
+[   94,1s] --- Villa
+[   95,1s]     rápido: 25,2 m/s en (161.60, 60.49, 316.18), mover (0.98, 0.20), regresos 1
+[   95,7s]     rápido: 22,2 m/s en (166.07, 61.05, 317.09), mover (0.98, 0.20), regresos 1
+[   96,4s]     rápido: 23,4 m/s en (170.79, 61.64, 318.06), mover (0.98, 0.20), regresos 1
+[   97,0s]     rápido: 24,0 m/s en (175.18, 62.19, 318.96), mover (0.98, 0.20), regresos 1
+[   97,5s]     rápido: 14,1 m/s en (178.53, 62.61, 319.65), mover (0.98, 0.20), regresos 1
+[  102,3s]     rápido: 53,8 m/s en (211.58, 68.37, 321.89), mover (1.00, 0.01), regresos 1
+[  103,0s]     rápido: 18,4 m/s en (216.59, 69.38, 321.96), mover (1.00, 0.01), regresos 1
+[  107,1s]     rápido: 35,2 m/s en (244.00, 76.47, 313.87), mover (0.95, -0.30), regresos 1
+[  111,1s]     rápido: 31,7 m/s en (269.26, 84.01, 301.53), mover (0.89, -0.46), regresos 1
+[  111,7s]     rápido: 21,0 m/s en (273.18, 85.24, 299.47), mover (0.89, -0.46), regresos 1
+[  112,4s]     rápido: 23,4 m/s en (277.27, 86.16, 297.40), mover (0.89, -0.45), regresos 1
+[  113,0s]     rápido: 20,2 m/s en (281.01, 86.55, 295.52), mover (0.89, -0.45), regresos 1
+[  115,8s]     resbala False, suelo True, entrada True, mover (0.89, -0.45), vel (0.00, 0.00, 0.00), regresos 1
+[  115,8s]   atasco en (291.20, 87.57, 290.45) hacia (296.00, 88.00, 288.00): nada
+[  116,5s] Subida a la Villa: recorrido en (294.06, 87.86, 288.99), saltos por atasco 1, regresos 1
+[  116,5s] ok: pasa el Gran Arco
+[  118,9s] A Eloy: recorrido en (309.03, 88.05, 281.12), saltos por atasco 0, regresos 1
+[  120,9s] ok: habla con Eloy
+[  121,2s]     rápido: 17,4 m/s en (308.48, 88.04, 280.12), mover (-0.82, -0.58), regresos 1
+[  121,8s]     rápido: 19,9 m/s en (305.26, 88.03, 277.85), mover (-0.82, -0.58), regresos 1
+[  122,4s]     rápido: 21,5 m/s en (301.92, 88.04, 275.49), mover (-0.82, -0.58), regresos 1
+[  122,9s]     rápido: 21,9 m/s en (298.58, 88.04, 273.13), mover (-0.82, -0.58), regresos 1
+[  126,0s] Al carillón: recorrido en (281.24, 88.00, 260.87), saltos por atasco 0, regresos 1
+[  129,3s] ok: escucha el carillón
+[  131,7s]     rápido: 20,8 m/s en (283.74, 88.10, 276.07), mover (0.19, 0.98), regresos 1
+[  132,3s]     rápido: 20,4 m/s en (284.57, 88.10, 280.41), mover (0.19, 0.98), regresos 1
+[  133,0s]     rápido: 24,6 m/s en (285.39, 87.92, 284.71), mover (0.19, 0.98), regresos 1
+[  134,4s]     resbala False, suelo True, entrada True, mover (0.19, 0.98), vel (0.00, 0.00, 0.00), regresos 1
+[  134,4s]   atasco en (285.72, 87.64, 286.42) hacia (288.00, 88.00, 298.40): nada
+[  136,3s] A la mesa: recorrido en (287.89, 87.21, 297.83), saltos por atasco 1, regresos 1
+[  138,1s] ok: encuentra la mesa puesta y la página
+[  138,1s] --- Jardines
+[  142,0s]     rápido: 19,1 m/s en (306.26, 88.04, 279.33), mover (0.69, -0.72), regresos 1
+[  142,6s]     rápido: 18,7 m/s en (309.14, 88.02, 276.33), mover (0.69, -0.72), regresos 1
+[  143,2s]     rápido: 19,9 m/s en (312.12, 88.04, 273.23), mover (0.69, -0.72), regresos 1
+[  143,8s]     rápido: 26,9 m/s en (315.01, 88.05, 270.22), mover (0.69, -0.72), regresos 1
+[  147,3s]     rápido: 25,6 m/s en (331.78, 88.02, 252.74), mover (0.69, -0.72), regresos 1
+[  147,9s]     rápido: 19,6 m/s en (334.67, 88.02, 249.73), mover (0.69, -0.72), regresos 1
+[  148,5s]     rápido: 21,0 m/s en (337.57, 87.92, 246.70), mover (0.69, -0.72), regresos 1
+[  149,1s]     rápido: 21,2 m/s en (340.40, 87.89, 243.76), mover (0.69, -0.72), regresos 1
+[  149,5s] Hacia la ronda: recorrido en (342.50, 87.85, 241.57), saltos por atasco 0, regresos 1
+[  152,4s]     rápido: 19,2 m/s en (360.10, 88.05, 231.07), mover (0.86, -0.51), regresos 1
+[  153,0s]     rápido: 21,7 m/s en (363.41, 88.05, 229.10), mover (0.86, -0.51), regresos 1
+[  153,6s]     rápido: 20,3 m/s en (366.91, 88.05, 227.02), mover (0.86, -0.51), regresos 1
+[  154,1s]     rápido: 21,6 m/s en (370.33, 88.05, 224.99), mover (0.98, 0.20), regresos 1
+[  162,7s] Ronda sur: recorrido en (422.45, 88.05, 250.54), saltos por atasco 0, regresos 1
+[  164,2s]     rápido: 27,9 m/s en (424.08, 88.38, 260.45), mover (0.13, 0.99), regresos 1
+[  168,6s]     rápido: 39,0 m/s en (428.12, 89.58, 290.57), mover (0.15, 0.99), regresos 1
+[  169,2s]     rápido: 19,1 m/s en (428.75, 89.79, 294.81), mover (0.15, 0.99), regresos 1
+[  169,8s]     rápido: 21,1 m/s en (429.38, 90.00, 299.07), mover (0.15, 0.99), regresos 1
+[  170,4s]     rápido: 23,1 m/s en (430.00, 90.21, 303.25), mover (0.15, 0.99), regresos 1
+[  179,3s]     rápido: 25,1 m/s en (466.87, 98.66, 344.02), mover (0.98, 0.18), regresos 1
+[  180,5s]     rápido: 37,9 m/s en (475.18, 100.46, 345.50), mover (0.98, 0.18), regresos 1
+[  185,4s] Subida a los Jardines: recorrido en (509.83, 106.05, 342.33), saltos por atasco 0, regresos 1
+[  200,0s]     rápido: 33,9 m/s en (605.86, 110.63, 340.04), mover (1.00, 0.08), regresos 1
+[  200,6s]     rápido: 19,7 m/s en (610.02, 111.91, 340.38), mover (1.00, 0.08), regresos 1
+[  201,2s]     rápido: 27,0 m/s en (614.19, 113.20, 340.72), mover (1.00, 0.08), regresos 1
+[  201,8s]     rápido: 21,9 m/s en (618.39, 114.49, 341.06), mover (1.00, 0.08), regresos 1
+[  204,1s] Paseo de los Jardines: recorrido en (633.94, 118.05, 340.48), saltos por atasco 0, regresos 1
+[  204,1s] A Alba: recorrido en (633.94, 118.05, 340.48), saltos por atasco 0, regresos 1
+[  205,0s] ok: habla con Alba
+[  205,6s]     rápido: 24,4 m/s en (631.11, 118.04, 340.52), mover (-1.00, 0.05), regresos 1
+[  206,3s]     rápido: 25,7 m/s en (626.26, 116.93, 340.75), mover (-1.00, 0.05), regresos 1
+[  206,9s]     rápido: 24,0 m/s en (621.67, 115.50, 340.97), mover (-1.00, 0.05), regresos 1
+[  209,8s] Con Alba 1: recorrido en (601.51, 109.84, 341.93), saltos por atasco 0, regresos 1
+[  210,2s]     rápido: 32,8 m/s en (598.99, 109.51, 342.00), mover (-1.00, 0.03), regresos 1
+[  210,9s]     rápido: 24,8 m/s en (593.80, 108.96, 342.15), mover (-1.00, 0.03), regresos 1
+[  211,6s]     rápido: 31,9 m/s en (588.61, 108.76, 342.30), mover (-1.00, 0.03), regresos 1
+[  212,4s]     rápido: 26,6 m/s en (582.97, 109.28, 342.47), mover (-1.00, 0.03), regresos 1
+[  219,8s] Con Alba 2: recorrido en (531.55, 106.08, 343.96), saltos por atasco 0, regresos 1
+[  220,2s]     rápido: 15,6 m/s en (529.11, 106.01, 344.82), mover (-0.93, 0.36), regresos 1
+[  222,5s]     rápido: 36,5 m/s en (513.90, 106.03, 350.71), mover (-0.93, 0.36), regresos 1
+[  223,2s] Al árbol: recorrido en (509.43, 106.00, 352.44), saltos por atasco 0, regresos 1
+[  255,9s] ok: camina con Alba hasta el árbol
+[  256,0s] Junto a Alba: recorrido en (508.99, 106.00, 352.68), saltos por atasco 0, regresos 1
+[  257,4s] ok: Alba cuenta lo de Rocío
+[  269,6s] ok: el agua directa al árbol no resuelve nada
+[  269,6s] ok: con un hilo de agua el árbol sigue seco
+[  273,3s]     rápido: 14,0 m/s en (533.98, 106.10, 351.77), mover (1.00, -0.04), regresos 1
+[  277,3s]     rápido: 72,3 m/s en (562.44, 106.30, 350.71), mover (1.00, -0.04), regresos 1
+[  278,0s]     rápido: 29,7 m/s en (566.83, 107.76, 350.54), mover (1.00, -0.04), regresos 1
+[  279,5s]     rápido: 53,7 m/s en (577.58, 109.96, 350.14), mover (1.00, -0.04), regresos 1
+[  283,1s]     rápido: 28,3 m/s en (602.79, 112.40, 349.20), mover (1.00, -0.04), regresos 1
+[  284,4s] Al partidor: recorrido en (612.00, 112.64, 348.86), saltos por atasco 0, regresos 1
+[  293,0s] ok: el agua se pierde por el desagüe del segundo partidor
+[  293,7s]     rápido: 36,2 m/s en (609.26, 112.40, 346.95), mover (-0.87, -0.50), regresos 1
+[  294,2s]     rápido: 18,7 m/s en (605.85, 111.56, 345.00), mover (-0.87, -0.50), regresos 1
+[  294,8s]     rápido: 24,9 m/s en (602.15, 110.05, 342.88), mover (-0.87, -0.50), regresos 1
+[  295,4s]     rápido: 18,0 m/s en (598.46, 109.40, 340.76), mover (-0.87, -0.50), regresos 1
+[  296,9s]     rápido: 72,1 m/s en (589.72, 108.24, 335.76), mover (-0.87, -0.50), regresos 1
+[  297,6s]     rápido: 19,9 m/s en (585.37, 108.47, 333.27), mover (-0.87, -0.50), regresos 1
+[  300,9s] Al partidor: recorrido en (564.96, 106.04, 321.58), saltos por atasco 0, regresos 1
+[  311,4s] ok: el agua directa al acueducto olvida el árbol
+[  311,4s] ok: el acertijo sigue sin resolver
+[  314,1s]     rápido: 22,1 m/s en (546.30, 106.10, 323.12), mover (-1.00, 0.10), regresos 1
+[  314,7s]     rápido: 19,6 m/s en (542.14, 106.08, 323.53), mover (-1.00, 0.10), regresos 1
+[  315,3s]     rápido: 20,5 m/s en (538.09, 106.09, 323.94), mover (-1.00, 0.10), regresos 1
+[  315,9s]     rápido: 23,3 m/s en (534.00, 106.09, 324.35), mover (-1.00, 0.10), regresos 1
+[  319,3s]     rápido: 22,8 m/s en (510.17, 106.08, 326.72), mover (-1.00, 0.10), regresos 1
+[  319,9s]     rápido: 21,1 m/s en (506.22, 106.07, 327.12), mover (-1.00, 0.10), regresos 1
+[  320,5s]     rápido: 21,2 m/s en (502.04, 106.05, 327.54), mover (-1.00, 0.10), regresos 1
+[  320,9s] Al cuarto partidor: recorrido en (498.91, 106.05, 327.85), saltos por atasco 0, regresos 1
+[  320,9s] Al partidor: recorrido en (498.80, 106.05, 327.85), saltos por atasco 0, regresos 1
+[  324,5s]     rápido: 17,6 m/s en (512.27, 106.05, 324.07), mover (0.96, -0.26), regresos 1
+[  325,0s]     rápido: 18,1 m/s en (516.16, 106.04, 323.01), mover (0.96, -0.26), regresos 1
+[  325,6s]     rápido: 23,4 m/s en (520.14, 106.00, 321.92), mover (0.96, -0.26), regresos 1
+[  326,2s]     rápido: 22,3 m/s en (524.09, 106.01, 320.84), mover (0.96, -0.26), regresos 1
+[  327,1s] Al partidor: recorrido en (530.06, 106.01, 319.22), saltos por atasco 0, regresos 1
+[  337,7s] ok: el agua llega por el camino largo
+[  342,3s] ok: el árbol de Rocío termina de brotar
+[  344,8s]     rápido: 14,4 m/s en (522.26, 106.07, 333.24), mover (-0.51, 0.86), regresos 1
+[  345,5s]     rápido: 26,2 m/s en (519.76, 106.05, 337.49), mover (-0.51, 0.86), regresos 1
+[  346,8s]     rápido: 22,9 m/s en (518.27, 106.05, 341.42), mover (-0.55, 0.84), regresos 1
+[  347,4s]     rápido: 25,1 m/s en (516.00, 106.06, 344.88), mover (-0.55, 0.84), regresos 1
+[  348,6s] Junto a Alba: recorrido en (511.26, 106.00, 352.09), saltos por atasco 0, regresos 1
+[  350,0s] ok: Alba da la flor
+[  350,0s] --- Campanario
+[  350,9s]     rápido: 31,4 m/s en (511.49, 106.05, 347.11), mover (0.10, -1.00), regresos 1
+[  351,7s]     rápido: 20,5 m/s en (510.65, 106.05, 343.03), mover (-0.99, 0.12), regresos 1
+[  352,4s]     rápido: 24,6 m/s en (506.08, 106.05, 343.57), mover (-0.99, 0.12), regresos 1
+[  353,0s]     rápido: 22,3 m/s en (501.54, 106.05, 344.11), mover (-0.99, 0.12), regresos 1
+[  353,6s]     rápido: 74,8 m/s en (497.65, 106.05, 344.57), mover (-0.99, 0.12), regresos 1
+[  354,6s]     rápido: 38,2 m/s en (490.80, 105.10, 345.12), mover (-1.00, 0.07), regresos 1
+[  355,2s]     rápido: 38,3 m/s en (486.60, 103.76, 345.41), mover (-1.00, 0.07), regresos 1
+[  355,6s]     rápido: 14,7 m/s en (483.71, 102.84, 345.61), mover (-1.00, 0.07), regresos 1
+[  356,2s]     rápido: 30,3 m/s en (479.06, 101.39, 345.73), mover (-0.99, -0.13), regresos 1
+[  357,4s]     rápido: 32,8 m/s en (471.34, 99.63, 344.74), mover (-0.99, -0.13), regresos 1
+[  357,9s]     rápido: 32,1 m/s en (467.38, 98.78, 344.23), mover (-0.99, -0.13), regresos 1
+[  358,4s]     rápido: 36,2 m/s en (463.74, 97.99, 343.77), mover (-0.99, -0.13), regresos 1
+[  359,7s]     rápido: 32,3 m/s en (455.37, 96.20, 342.69), mover (-0.99, -0.13), regresos 1
+[  360,7s]     rápido: 14,8 m/s en (448.91, 94.74, 340.00), mover (-0.79, -0.61), regresos 1
+[  361,7s]     rápido: 37,9 m/s en (443.09, 93.51, 335.49), mover (-0.79, -0.61), regresos 1
+[  362,2s]     rápido: 14,9 m/s en (440.77, 93.03, 333.70), mover (-0.79, -0.61), regresos 1
+[  362,9s]     rápido: 45,6 m/s en (437.04, 92.15, 329.95), mover (-0.29, -0.96), regresos 1
+[  363,5s]     rápido: 29,0 m/s en (435.83, 91.77, 325.95), mover (-0.29, -0.96), regresos 1
+[  364,0s]     rápido: 33,2 m/s en (434.89, 91.53, 322.83), mover (-0.29, -0.96), regresos 1
+[  364,6s]     rápido: 14,3 m/s en (433.70, 91.23, 318.91), mover (-0.29, -0.96), regresos 1
+[  365,2s]     rápido: 14,2 m/s en (432.36, 90.89, 314.50), mover (-0.29, -0.96), regresos 1
+[  365,9s]     rápido: 28,5 m/s en (431.22, 90.54, 309.69), mover (-0.16, -0.99), regresos 1
+[  366,9s]     rápido: 35,2 m/s en (430.18, 90.22, 303.35), mover (-0.16, -0.99), regresos 1
+[  367,3s]     rápido: 14,0 m/s en (429.66, 90.06, 300.16), mover (-0.16, -0.99), regresos 1
+[  367,7s]     rápido: 39,8 m/s en (429.19, 89.91, 297.26), mover (-0.16, -0.99), regresos 1
+[  368,6s]     rápido: 36,5 m/s en (428.29, 89.62, 291.55), mover (-0.11, -0.99), regresos 1
+[  369,8s]     rápido: 38,7 m/s en (427.35, 89.27, 282.91), mover (-0.11, -0.99), regresos 1
+[  370,9s]     rápido: 29,7 m/s en (426.53, 88.97, 275.34), mover (-0.11, -0.99), regresos 1
+[  371,9s]     rápido: 29,6 m/s en (425.80, 88.71, 268.60), mover (-0.11, -0.99), regresos 1
+[  372,9s]     rápido: 26,2 m/s en (425.03, 88.43, 261.54), mover (-0.11, -0.99), regresos 1
+[  373,8s]     rápido: 33,3 m/s en (424.32, 88.17, 254.97), mover (-0.11, -0.99), regresos 1
+[  373,9s] Vuelta a la ronda: recorrido en (424.23, 88.14, 254.16), saltos por atasco 0, regresos 1
+[  375,0s]     rápido: 17,2 m/s en (428.34, 89.54, 250.41), mover (0.78, -0.62), regresos 1
+[  375,5s]     rápido: 46,1 m/s en (430.21, 90.55, 248.98), mover (0.78, -0.63), regresos 1
+[  375,9s]     rápido: 17,9 m/s en (432.22, 91.80, 247.42), mover (0.78, -0.63), regresos 1
+[  376,8s]     rápido: 34,8 m/s en (435.45, 93.76, 244.91), mover (0.77, -0.64), regresos 1
+[  377,4s]     rápido: 17,8 m/s en (437.58, 95.05, 243.15), mover (0.76, -0.65), regresos 1
+[  378,2s]     rápido: 40,5 m/s en (440.88, 96.05, 240.04), mover (0.72, -0.69), regresos 1
+[  378,2s] Escala de Noa: recorrido en (440.96, 96.05, 239.96), saltos por atasco 0, regresos 1
+[  379,4s]     rápido: 32,8 m/s en (447.07, 96.05, 234.79), mover (0.76, -0.65), regresos 1
+[  379,8s] A Noa: recorrido en (449.47, 96.05, 232.76), saltos por atasco 0, regresos 1
+[  381,8s] ok: habla con Noa
+[  382,8s]     rápido: 33,1 m/s en (454.19, 96.05, 236.73), mover (0.70, 0.71), regresos 1
+[  383,7s]     rápido: 23,0 m/s en (458.48, 96.05, 241.06), mover (0.70, 0.71), regresos 1
+[  384,4s] Hacia el peñasco uno: recorrido en (461.64, 96.05, 244.36), saltos por atasco 0, regresos 1
+[  385,9s]     rápido: 463,7 m/s en (458.13, 96.25, 240.71), mover (0.73, 0.68), regresos 2
+[  388,1s]     rápido: 23,7 m/s en (458.65, 96.05, 241.19), mover (0.73, 0.68), regresos 2
+[  389,7s]     rápido: 20,5 m/s en (464.05, 96.91, 246.25), mover (0.00, 0.00), regresos 2
+[  390,5s]     rápido: 28,6 m/s en (466.94, 98.21, 247.47), mover (0.00, 0.00), regresos 2
+[  391,3s]     rápido: 27,1 m/s en (469.49, 99.00, 249.16), mover (0.00, 0.00), regresos 2
+[  391,9s]     rápido: 34,2 m/s en (470.83, 99.12, 250.48), mover (0.61, 0.79), regresos 2
+[  393,1s]     rápido: 28,3 m/s en (474.82, 100.78, 253.73), mover (0.00, 0.00), regresos 2
+[  394,0s]     rápido: 26,3 m/s en (477.91, 101.63, 255.35), mover (0.00, 0.00), regresos 2
+[  394,3s] Peñascos de la campana 1: 6 saltos, reintentos 2
+[  394,8s]     rápido: 25,2 m/s en (480.17, 102.31, 256.99), mover (0.76, 0.65), regresos 2
+[  395,6s]     rápido: 21,9 m/s en (483.07, 102.85, 259.49), mover (0.76, 0.65), regresos 2
+[  396,2s] Campana 1: 1 saltos, reintentos 1
+[  396,9s]     rápido: 37,6 m/s en (485.64, 102.05, 261.69), mover (-0.76, -0.64), regresos 2
+[  397,4s]     rápido: 30,9 m/s en (482.72, 102.67, 259.24), mover (-0.76, -0.64), regresos 2
+[  404,3s] Vuelta de la campana 1: 6 saltos, reintentos 1
+[  405,0s]     rápido: 51,2 m/s en (462.22, 98.13, 244.31), mover (-0.68, -0.73), regresos 2
+[  405,4s] De vuelta en la isla: 1 saltos, reintentos 0
+[  408,2s]     rápido: 25,3 m/s en (457.61, 96.05, 229.85), mover (-0.05, -1.00), regresos 2
+[  408,9s] Hacia el peñasco dos: recorrido en (457.39, 96.05, 225.07), saltos por atasco 0, regresos 2
+[  410,6s]     rápido: 16,5 m/s en (459.20, 97.90, 219.65), mover (0.00, 0.00), regresos 2
+[  413,2s]     rápido: 15,6 m/s en (464.91, 100.80, 211.61), mover (0.00, 0.00), regresos 2
+[  413,9s]     rápido: 60,3 m/s en (466.01, 101.71, 209.20), mover (0.00, 0.00), regresos 2
+[  415,2s] Peñascos de la campana 2: 7 saltos, reintentos 0
+[  417,1s] Campana 2: 1 saltos, reintentos 1
+[  418,6s] Al borde 2: recorrido en (480.29, 102.91, 199.30), saltos por atasco 0, regresos 2
+[  418,6s]     rápido: 19,3 m/s en (480.60, 102.65, 199.35), mover (0.00, 0.00), regresos 2
+[  419,9s]     rápido: 150,7 m/s en (479.02, 103.25, 199.10), mover (0.00, 0.00), regresos 3
+[  420,6s]     rápido: 27,2 m/s en (481.60, 104.35, 199.57), mover (0.98, 0.18), regresos 3
+[  427,2s] Peñascos de la campana 3: 8 saltos, reintentos 0
+[  428,9s]     rápido: 16,3 m/s en (515.28, 111.43, 203.92), mover (0.00, 0.00), regresos 3
+[  429,1s] Campana 3: 1 saltos, reintentos 1
+[  430,3s]     rápido: 24,1 m/s en (518.86, 111.05, 207.71), mover (0.64, 0.77), regresos 3
+[  430,9s] Al borde 3: recorrido en (520.15, 110.95, 208.85), saltos por atasco 0, regresos 3
+[  431,0s]     rápido: 18,3 m/s en (520.20, 110.74, 209.15), mover (0.00, 0.00), regresos 3
+[  432,3s]     rápido: 259,9 m/s en (519.18, 111.25, 207.85), mover (0.60, 0.80), regresos 4
+[  436,3s]     rápido: 249,5 m/s en (519.25, 111.25, 207.82), mover (0.59, 0.81), regresos 5
+[  440,3s]     rápido: 254,3 m/s en (519.32, 111.25, 207.80), mover (0.57, 0.82), regresos 6
+[  444,3s]     rápido: 247,6 m/s en (519.38, 111.25, 207.77), mover (0.56, 0.83), regresos 7
+[  448,6s]     rápido: 250,7 m/s en (519.45, 111.25, 207.75), mover (0.55, 0.83), regresos 8
+[  459,5s] Peñascos de la campana 4: 10 saltos, reintentos 6
+[  461,5s] Campana 4: 1 saltos, reintentos 1
+[  462,2s] A la página: recorrido en (546.64, 121.05, 241.63), saltos por atasco 0, regresos 8
+[  463,1s] ok: suelta las cuatro campanas y encuentra la página
+[  466,0s]     rápido: 25,1 m/s en (539.53, 121.38, 229.71), mover (0.00, 0.00), regresos 8
+[  468,0s]     rápido: 19,8 m/s en (535.29, 119.41, 226.28), mover (-0.68, -0.73), regresos 8
+[  475,3s] Vuelta de la campana 4: 10 saltos, reintentos 1
+[  477,5s] De nuevo en la campana 3: 1 saltos, reintentos 1
+[  478,1s]     rápido: 39,2 m/s en (513.82, 112.32, 204.34), mover (-0.98, -0.19), regresos 8
+[  487,0s]     rápido: 23,4 m/s en (483.88, 106.06, 199.89), mover (0.00, 0.00), regresos 8
+[  487,4s] Vuelta de la campana 3: 8 saltos, reintentos 1
+[  487,7s]     rápido: 19,2 m/s en (482.88, 103.94, 199.83), mover (-0.98, -0.20), regresos 8
+[  488,5s]     rápido: 27,4 m/s en (477.80, 103.05, 198.78), mover (0.00, 0.00), regresos 8
+[  489,2s]     rápido: 24,5 m/s en (474.73, 104.36, 198.15), mover (0.00, 0.00), regresos 8
+[  489,6s] De nuevo en la campana 2: 1 saltos, reintentos 1
+[  493,1s]     rápido: 352,5 m/s en (472.61, 103.25, 200.84), mover (-0.56, 0.83), regresos 9
+[  497,5s]     rápido: 344,6 m/s en (472.64, 103.25, 201.08), mover (-0.58, 0.82), regresos 10
+[  502,1s]     rápido: 20,7 m/s en (465.46, 102.44, 210.31), mover (-0.39, 0.92), regresos 10
+[  504,1s]     rápido: 14,1 m/s en (463.26, 99.55, 215.02), mover (-0.78, 0.62), regresos 10
+[  507,2s] Vuelta de la campana 2: 7 saltos, reintentos 5
+[  507,5s]     rápido: 18,8 m/s en (458.45, 96.93, 223.43), mover (0.42, 0.91), regresos 10
+[  508,2s]     rápido: 23,9 m/s en (460.49, 96.41, 227.88), mover (0.42, 0.91), regresos 10
+[  508,4s] De vuelta en la isla: 1 saltos, reintentos 0
+[  508,4s] ok: objetivo con las cuerdas de vuelta: «Campanario: toca la canción entera con las cuerdas de Noa (1/2)»
+[  509,0s]     rápido: 21,8 m/s en (458.77, 96.05, 231.25), mover (-0.64, 0.77), regresos 10
+[  509,7s]     rápido: 25,4 m/s en (455.52, 96.05, 235.16), mover (-0.64, 0.77), regresos 10
+[  510,9s] Al puesto de Noa: recorrido en (450.01, 96.05, 241.79), saltos por atasco 0, regresos 10
+[  510,9s] ok: las cuatro cuerdas han vuelto
+[  512,1s] A la cuerda: recorrido en (454.18, 96.05, 246.10), saltos por atasco 0, regresos 10
+[  513,2s] A la cuerda: recorrido en (453.38, 96.05, 246.02), saltos por atasco 0, regresos 10
+[  513,9s] ok: una melodía equivocada no resuelve
+[  514,5s] A la cuerda: recorrido en (449.94, 96.05, 245.20), saltos por atasco 0, regresos 10
+[  515,5s] A la cuerda: recorrido en (450.82, 96.05, 245.41), saltos por atasco 0, regresos 10
+[  516,6s] A la cuerda: recorrido en (452.44, 96.05, 245.79), saltos por atasco 0, regresos 10
+[  517,6s] A la cuerda: recorrido en (454.18, 96.05, 246.20), saltos por atasco 0, regresos 10
+[  518,6s]     rápido: 16,4 m/s en (454.16, 96.05, 246.20), mover (-0.97, -0.23), regresos 10
+[  519,2s] A la cuerda: recorrido en (449.73, 96.05, 245.16), saltos por atasco 0, regresos 10
+[  519,3s]     rápido: 22,9 m/s en (449.73, 96.05, 245.16), mover (0.00, 0.00), regresos 10
+[  520,4s] A la cuerda: recorrido en (450.73, 96.05, 245.39), saltos por atasco 0, regresos 10
+[  523,1s] ok: la canción completa devuelve el viento
+[  524,7s]     resbala False, suelo True, entrada True, mover (-0.02, -1.00), vel (-0.18, 0.00, 0.00), regresos 10
+[  524,7s]   atasco en (450.87, 96.05, 244.04) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  525,9s]     resbala False, suelo True, entrada True, mover (-0.01, -1.00), vel (-0.08, 0.00, 0.00), regresos 10
+[  525,9s]   atasco en (450.72, 96.05, 244.03) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  527,1s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (-0.03, 0.00, 0.00), regresos 10
+[  527,1s]   atasco en (450.65, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  528,3s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (-0.01, 0.00, 0.00), regresos 10
+[  528,3s]   atasco en (450.62, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  529,5s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (-0.01, 0.00, 0.00), regresos 10
+[  529,5s]   atasco en (450.61, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  530,7s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (0.00, 0.00, 0.00), regresos 10
+[  530,7s]   atasco en (450.60, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  531,9s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (0.00, 0.00, 0.00), regresos 10
+[  531,9s]   atasco en (450.60, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  533,1s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (0.00, 0.00, 0.00), regresos 10
+[  533,1s]   atasco en (450.60, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  534,3s]     resbala False, suelo True, entrada True, mover (0.00, -1.00), vel (0.00, 0.00, 0.00), regresos 10
+[  534,3s]   atasco en (450.60, 96.05, 244.05) hacia (450.60, 96.00, 231.80): Pie_Partitura a 0,4 m, normal (0.00, 0.00, 1.00)
+[  535,1s]     rápido: 21,6 m/s en (450.60, 96.05, 240.60), mover (0.00, -1.00), regresos 10
+[  535,8s]     rápido: 26,7 m/s en (450.60, 96.05, 235.50), mover (0.00, -1.00), regresos 10
+[  536,1s] A Noa: recorrido en (450.60, 96.05, 233.40), saltos por atasco 9, regresos 10
+[  537,8s] ok: Noa se despide
+[  556,8s] ok: Noa ha subido
+[  556,8s] --- Reloj
+[  556,8s] ok: tras ayudar a las dos, el objetivo lleva a Eloy: «Vuelve con Eloy, a los pies del reloj»
+[  558,9s]     rápido: 21,0 m/s en (439.69, 96.05, 241.36), mover (-0.74, 0.68), regresos 10
+[  559,8s]     rápido: 23,5 m/s en (434.88, 93.35, 245.78), mover (-0.74, 0.68), regresos 10
+[  560,6s]     rápido: 21,6 m/s en (430.92, 90.82, 249.41), mover (-0.74, 0.68), regresos 10
+[  561,0s] Bajada de la escala de Noa: recorrido en (428.60, 89.38, 251.53), saltos por atasco 0, regresos 10
+[  561,4s]     rápido: 24,5 m/s en (426.52, 88.35, 252.05), mover (-1.00, -0.02), regresos 10
+[  562,1s]     rápido: 22,7 m/s en (422.32, 88.05, 248.99), mover (-0.73, -0.68), regresos 10
+[  572,2s]     rápido: 33,5 m/s en (361.23, 88.05, 230.90), mover (-0.88, 0.47), regresos 10
+[  574,6s] Ronda sur hacia la plaza: recorrido en (345.86, 88.04, 239.02), saltos por atasco 0, regresos 10
+[  575,4s]     rápido: 73,3 m/s en (342.17, 87.88, 243.19), mover (-0.65, 0.76), regresos 10
+[  576,1s]     rápido: 20,4 m/s en (339.18, 87.96, 246.70), mover (-0.65, 0.76), regresos 10
+[  579,1s]     rápido: 68,1 m/s en (325.56, 88.05, 262.65), mover (-0.65, 0.76), regresos 10
+[  581,5s]     rápido: 40,1 m/s en (314.75, 88.04, 275.31), mover (-0.65, 0.76), regresos 10
+[  582,2s] A Eloy: recorrido en (311.30, 88.03, 279.34), saltos por atasco 0, regresos 10
+[  582,2s]     rápido: 24,3 m/s en (311.30, 88.03, 279.34), mover (0.00, 0.00), regresos 10
+[  584,2s] ok: Eloy cede la llave
+[  584,4s]     rápido: 49,7 m/s en (311.43, 88.03, 280.16), mover (0.78, 0.63), regresos 10
+[  585,2s]     rápido: 26,2 m/s en (315.59, 88.06, 283.55), mover (0.78, 0.63), regresos 10
+[  585,9s] A la cerradura: recorrido en (319.62, 88.00, 286.84), saltos por atasco 0, regresos 10
+[  587,2s] ok: el reloj vuelve a andar
+[  587,2s] ok: la marea está en marcha
+[  587,2s] --- Puerto
+[  587,2s] ok: con el reloj en marcha, el objetivo lleva a la Puerta del Viento: «Baja al puerto por la Puerta del Viento, al sur de la plaza»
+[  587,9s]     rápido: 34,7 m/s en (321.44, 87.98, 283.80), mover (0.38, -0.93), regresos 10
+[  589,0s]     rápido: 23,3 m/s en (324.31, 88.02, 276.77), mover (0.38, -0.93), regresos 10
+[  589,9s]     rápido: 26,3 m/s en (326.73, 88.04, 270.87), mover (0.38, -0.93), regresos 10
+[  591,4s]     rápido: 23,7 m/s en (330.77, 88.06, 260.99), mover (0.38, -0.93), regresos 10
+[  592,2s]     rápido: 23,1 m/s en (332.86, 88.04, 255.88), mover (0.38, -0.93), regresos 10
+[  593,1s]     rápido: 70,2 m/s en (335.36, 88.02, 249.77), mover (0.38, -0.93), regresos 10
+[  594,0s] A la Puerta del Viento: recorrido en (337.67, 87.95, 244.10), saltos por atasco 0, regresos 10
+[  594,2s]     rápido: 16,4 m/s en (337.61, 87.98, 243.19), mover (-0.72, -0.70), regresos 10
+[  595,3s]     rápido: 71,7 m/s en (333.94, 86.31, 238.77), mover (0.00, 0.00), regresos 10
+[  597,3s]     rápido: 43,8 m/s en (326.53, 79.20, 231.89), mover (0.00, 0.00), regresos 10
+[  599,2s]     rápido: 40,1 m/s en (316.24, 71.28, 226.31), mover (0.00, 0.00), regresos 10
+[  601,4s]     rápido: 23,7 m/s en (304.03, 63.03, 216.67), mover (0.00, 0.00), regresos 10
+[  602,4s]     rápido: 21,0 m/s en (304.24, 61.40, 209.95), mover (0.00, 0.00), regresos 10
+[  603,3s]     rápido: 95,0 m/s en (310.22, 56.99, 206.55), mover (0.00, 0.00), regresos 10
+[  604,4s]     rápido: 29,8 m/s en (321.43, 49.15, 201.19), mover (0.00, 0.00), regresos 10
+[  606,2s]     rápido: 19,6 m/s en (338.66, 39.77, 204.76), mover (0.00, 0.00), regresos 10
+[  607,3s]     rápido: 32,2 m/s en (348.59, 32.63, 209.52), mover (0.00, 0.00), regresos 10
+[  608,2s]     rápido: 38,6 m/s en (358.61, 26.99, 207.90), mover (0.00, 0.00), regresos 10
+[  609,1s]     rápido: 35,0 m/s en (367.81, 21.39, 208.67), mover (0.00, 0.00), regresos 10
+[  612,4s]     rápido: 25,8 m/s en (394.83, 4.66, 208.44), mover (0.00, 0.00), regresos 10
+[  613,8s]     resbala False, suelo True, entrada True, mover (-0.97, 0.26), vel (2.36, 4.79, -0.90), regresos 10
+[  613,8s]   atasco en (395.84, 4.19, 208.06) hacia (322.00, 75.00, 228.00): nada
+[  613,8s] FALLO: Cruzar la puerta: no se llega al punto 0 (322.00, 75.00, 228.00); está en (395.84, 4.19, 208.06), delante nada, suelo Loseta_023 a 1,1
+[  613,8s] ok: el descenso lleva al puerto en 17,6 s y devuelve el control
+[  613,8s] ok: llega al puerto
+[  618,7s]     resbala False, suelo True, entrada True, mover (-1.00, 0.08), vel (9.50, -2.53, -0.08), regresos 10
+[  618,7s]   atasco en (375.13, 4.31, 201.25) hacia (372.00, 4.50, 201.50): Loseta_023 a 1,9 m, normal (0.53, 0.46, -0.71)
+[  619,1s]     rápido: 20,5 m/s en (377.44, 5.60, 201.27), mover (-1.00, 0.04), regresos 10
+[  619,9s]     resbala False, suelo True, entrada True, mover (-1.00, 0.03), vel (-7.00, 2.77, 0.20), regresos 10
+[  619,9s]   atasco en (374.84, 4.36, 201.42) hacia (372.00, 4.50, 201.50): Loseta_023 a 1,5 m, normal (0.53, 0.46, -0.71)
+[  620,2s] Al mural: recorrido en (373.09, 5.57, 201.47), saltos por atasco 2, regresos 10
+[  620,4s]     rápido: 14,2 m/s en (373.92, 4.60, 201.26), mover (0.00, 0.00), regresos 10
+[  622,6s]     rápido: 37,5 m/s en (384.38, 4.09, 201.24), mover (1.00, -0.01), regresos 10
+[  623,2s]     rápido: 17,6 m/s en (388.79, 4.36, 201.49), mover (1.00, -0.03), regresos 10
+[  623,9s]     rápido: 22,4 m/s en (393.47, 4.15, 201.37), mover (1.00, -0.03), regresos 10
+[  624,5s]     rápido: 24,2 m/s en (397.95, 4.11, 201.26), mover (1.00, -0.03), regresos 10
+[  625,7s] Al eco de los estibadores: recorrido en (406.46, 4.05, 201.04), saltos por atasco 0, regresos 10
+[  626,9s] ok: lee el mural y escucha el eco
+[  626,9s] ok: Bajamar: la marea llega a la hora 0, nivel -20,0
+[  632,6s]     rápido: 24,3 m/s en (398.05, -2.31, 165.81), mover (0.00, -1.00), regresos 10
+[  633,3s]     rápido: 21,4 m/s en (398.04, -3.90, 160.79), mover (0.00, -1.00), regresos 10
+[  634,1s]     rápido: 24,4 m/s en (398.02, -5.73, 155.37), mover (0.00, -1.00), regresos 10
+[  635,1s]     rápido: 25,2 m/s en (398.00, -8.04, 148.30), mover (0.00, -1.00), regresos 10
+[  638,0s]     rápido: 24,7 m/s en (398.00, -14.72, 128.06), mover (0.00, -1.00), regresos 10
+[  638,2s] Muelle hundido: recorrido en (398.00, -15.19, 126.31), saltos por atasco 0, regresos 10
+[  639,4s] ok: encuentra la carta en el muelle hundido
+[  639,8s]     rápido: 30,6 m/s en (398.00, -15.04, 127.13), mover (0.00, 1.00), regresos 10
+[  640,7s]     rápido: 30,2 m/s en (398.00, -13.45, 131.96), mover (0.00, 1.00), regresos 10
+[  644,3s]     rápido: 30,0 m/s en (398.00, -6.77, 152.24), mover (0.00, 1.00), regresos 10
+[  646,8s]     rápido: 22,9 m/s en (398.00, -2.00, 166.70), mover (0.00, 1.00), regresos 10
+[  648,5s]     rápido: 38,8 m/s en (398.00, 1.19, 176.51), mover (0.00, 1.00), regresos 10
+[  649,5s]     rápido: 20,7 m/s en (398.00, 3.10, 182.48), mover (0.00, 1.00), regresos 10
+[  650,3s]     rápido: 27,6 m/s en (399.85, 3.73, 184.15), mover (0.64, 0.77), regresos 10
+[  651,0s]     rápido: 20,1 m/s en (402.11, -2.47, 183.74), mover (0.56, 0.83), regresos 10
+[  653,4s]     resbala True, suelo True, entrada True, mover (0.69, 0.73), vel (-0.29, 0.00, 0.08), regresos 11
+[  653,4s]   atasco en (398.28, 3.93, 184.49) hacia (413.00, 4.00, 200.00): nada
+[  653,4s]     rápido: 606,6 m/s en (398.28, 3.93, 184.49), mover (0.69, 0.73), regresos 11
+[  656,6s] Vuelta del muelle: recorrido en (411.61, 4.05, 198.30), saltos por atasco 1, regresos 11
+[  656,6s] ok: Marea alta: la marea llega a la hora 2, nivel 0,8
+[  657,0s] Al borde del muelle: recorrido en (414.06, 4.05, 199.76), saltos por atasco 0, regresos 11
+[  660,2s] A la barca: 3 saltos, reintentos 0
+[  660,6s] ok: amarra la barca a la argolla
+[  661,1s]     rápido: 37,0 m/s en (424.28, 3.86, 200.00), mover (-1.00, 0.00), regresos 11
+[  665,1s] Vuelta al muelle: 3 saltos, reintentos 2
+[  665,1s] ok: Marea baja: la marea llega a la hora 0, nivel -20,0
+[  666,1s] ok: al bajar la marea, la cadena levanta la reja
+[  666,1s] Se detiene tras la etapa 6: 1 fallos
+[  666,2s] Rendimiento: media 57,5 FPS, 1 % peor 32,7 FPS, resolución 640x480
+[  666,2s]   inicio: 7,1 FPS
+[  666,2s]   Orilla: 59,0 FPS
+[  666,2s]   Marisma: 58,9 FPS
+[  666,2s]   Villa: 58,9 FPS
+[  666,2s]   Jardines: 59,0 FPS
+[  666,2s]   Campanario: 58,3 FPS
+[  666,2s]   Reloj: 58,6 FPS
+[  666,2s]   Puerto: 58,2 FPS
+[  666,2s] RESULTADO: 1 fallos
+[  666,2s]  - Cruzar la puerta: no se llega al punto 0 (322.00, 75.00, 228.00); está en (395.84, 4.19, 208.06), delante nada, suelo Loseta_023 a 1,1

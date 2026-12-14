@@ -67,7 +67,7 @@ Las tareas `REC` y `OPC` pueden marcarse `APLAZADA` o `DESCARTADA` con motivo y 
 
 ### 0.5 Recursos provisionales
 
-- Movimiento, cámara, checkpoints, guardado, interacción, misiones, acertijos, generador y greyboxes se desarrollan y prueban con **recursos provisionales**: cápsula o maniquí para el protagonista, formas simples para guardián y almas, geometría ProBuilder, materiales de greybox (T-13.10) y sonidos temporales.
+- Movimiento, cámara, checkpoints, guardado, interacción, misiones, acertijos, generador y greyboxes se desarrollan y prueban con **recursos provisionales**: cápsula o maniquí para la protagonista, formas simples para guardián y almas, geometría ProBuilder, materiales de greybox (T-13.10) y sonidos temporales.
 - La falta de modelos, animaciones o audio definitivos (D-11) **no bloquea** ningún prototipo ni los hitos H1–H3. Solo bloquea la sustitución por recursos finales (T-2.4.2–T-2.4.4, T-13.7, T-13.8, T-12.4.2) y el acabado de H4 en adelante.
 - Los provisionales respetan la **escala y dimensiones** del personaje definitivo previsto (altura y radio de cápsula documentados en T-2.2.10), para que las métricas de nivel no cambien al sustituirlos.
 - Todo provisional vive en carpetas o con nombres identificables (sufijo `_Temp`) para poder localizarlo y sustituirlo; los provisionales externos también se registran en `Docs/LICENCIAS.md`.
@@ -99,7 +99,7 @@ El orden prioriza construir pronto la **columna vertebral persistente** (identif
 | 3 | Checkpoints, caídas y reaparición | 2 | |
 | 4 | Guardado, carga y continuación (núcleo) | 1, 3 | **H2: salir y continuar desde checkpoint** |
 | 5 | Interacción y sistema de diálogos | 2, 4 | |
-| 6 | Encargos, objetos y progreso de almas animales | 4, 5 | |
+| 6 | Encargos, objetos y progreso de las almas | 4, 5 | |
 | 7 | Mecanismos, rutas y transformaciones ambientales persistentes | 4, 6 | |
 | 8 | Acertijos | 5, 7 | **H3: bucle completo en un prototipo (encargo → transformación → guardado)** |
 | 9 | Generador propio de islas flotantes | 2 (para probar), 1 | |
@@ -149,16 +149,16 @@ Notas sobre el orden:
 | D-05 | Activación de checkpoints: al tocarlos o al interactuar. | 3 | Pendiente |
 | D-06 | Interacción: pulsación simple o mantener. El asset de entrada actual define `Interact` con interacción **Hold**, lo que contradice la regla del GDD §6.3 de «una vez por activación». | 2, 5 | Pendiente |
 | D-07 | Controles definitivos: solo teclado y ratón, o también mando. | 2, 15 | Pendiente |
-| D-08 | Fichas narrativas: guardián, cada alma animal, sus encargos, nombres y diálogos. | 6, 12 | Pendiente |
-| D-09 | Cómo y por qué muere el protagonista (el GDD §4.1 dice «después de su muerte, despierta…»). Debe definirse respetando §4.3 (sin presentar el suicidio como solución). | 12 | Pendiente |
+| D-08 | Fichas narrativas: guardián, cada alma, sus encargos, nombres y diálogos. | 6, 12 | Pendiente |
+| D-09 | Cómo y por qué muere la protagonista (el GDD §4.1 dice «después de su muerte, despierta…»). Debe definirse respetando §4.3 (sin presentar el suicidio como solución). | 12 | Pendiente |
 | D-10 | Escena final del reencuentro: duración, forma, cámaras. | 12 | Pendiente |
-| D-11 | Fuentes de modelos 3D (protagonista, perro, guardián, almas, ruinas), animaciones, texturas, música y efectos, y sus licencias. **No bloquea prototipos** (ver 0.5). | 2.4, 12, 13, 14 | Pendiente |
+| D-11 | Fuentes de modelos 3D (protagonista, perrita, guardián, almas, ruinas), animaciones, texturas, música y efectos, y sus licencias. **No bloquea prototipos** (ver 0.5). | 2.4, 12, 13, 14 | Pendiente |
 | D-12 | Comportamiento de cada acertijo al reaparecer/cargar (qué persiste y qué se reinicia). | 3, 4, 8 | Pendiente (se decide por acertijo) |
 | D-13 | Plataformas móviles: aprobadas o no, y en qué zonas (el GDD §6.6 las condiciona a aprobación). | 2.2.8, 8, 11 | Pendiente |
 | D-14 | Idioma(s) del juego (¿solo español?). | 5, 15 | Pendiente |
 | D-15 | Opciones definitivas de audio, vídeo, controles y accesibilidad. | 15 | Pendiente |
 | D-16 | Uso de los paquetes instalados que el GDD no menciona (AI Navigation, Timeline, Test Framework, Visual Scripting, Multiplayer Center, collab-proxy) y si Splines debe declararse como dependencia directa. Ningún paquete se añade ni se retira sin aprobación (ver T-0.2). | 0.2, 10.1.4, 12.3, 17.2 | Pendiente |
-| D-17 | Si el perro u otras almas acompañan/siguen al jugador (necesitaría navegación/IA). | 6, 12 | Pendiente |
+| D-17 | Si la perrita u otras almas acompañan/siguen al jugador (necesitaría navegación/IA). | 6, 12 | Pendiente |
 | D-18 | Coleccionables/secretos: si existen, cuántos y si persisten. | 6, 10, 11 | Pendiente |
 | D-19 | Equipo objetivo para medir rendimiento y objetivo de FPS/resolución. | 16, 18 | Pendiente |
 | D-20 | Qué tipos de acertijo (GDD §6.5) y de transformación (GDD §2) se usarán y en qué región. Son alternativas: solo se implementan las elegidas. | 7.2, 8.1, 11 | Pendiente |
@@ -175,7 +175,15 @@ Notas sobre el orden:
 | — | Generador de islas propio en C#; no se usa el asset comercial. | — | GDD §9.4, §13.3 |
 | — | Ruta principal, checkpoints, personajes, acertijos principales y transformaciones narrativas se diseñan a mano. | — | GDD §9.2 |
 | — | Guardado basado en eventos (no cada frame), con identificadores estables y escritura segura (temporal + reemplazo). | — | GDD §8 |
-| D-24 | **Excepción a GDD §9.2 (ruta cambiante).** En el prototipo, al resolver el acertijo de las tres luces, las islas intermedias de la ruta principal se reordenan con generación procedural: semilla **fija** (reproducible), islas ancla fijas (`Paso_1`, `Isla_Cristales`, `Isla_Destino`) y cada salto validado contra las métricas reales del protagonista con margen de seguridad. La disposición inicial es sencilla y determinista. El guardián lo justifica en la historia («aquí todo está en constante cambio»). Implica crear `01_Scripts/Procedural` (T-0.3.5). | 2026-10-30 | Usuaria |
+| D-24 | **Excepción a GDD §9.2 (ruta cambiante).** En el prototipo, al resolver el acertijo de las tres luces, las islas intermedias de la ruta principal se reordenan con generación procedural: semilla **fija** (reproducible), islas ancla fijas (`Paso_1`, `Isla_Cristales`, `Isla_Destino`) y cada salto validado contra las métricas reales de la protagonista con margen de seguridad. La disposición inicial es sencilla y determinista. El guardián lo justifica en la historia («aquí todo está en constante cambio»). Implica crear `01_Scripts/Procedural` (T-0.3.5). | 2026-10-30 | Usuaria |
+| D-25 | **Mundo 2: El Rescoldo.** El segundo mundo trata la culpa y se llama *El Rescoldo*. Diseño en `Docs/MUNDO_2_DISENO.md`. | 2026-11-11 | Usuaria |
+| D-26 | **La correa vacía** es la carga de la protagonista en El Rescoldo y se forja en el último escalón de la Gran Escala. Debe quedar claro que **no renuncia a su perrita**: deja de castigarse por su pérdida. El rótulo de la acción es **«Forjar la correa»**. | 2026-11-11 | Usuaria |
+| D-27 | **Revelación del Guardián:** su farol fue su cadena, y por eso no sube. Es un secreto que el jugador intuye por pistas a lo largo del mundo y que solo se revela por completo en la salida (El Borde). | 2026-11-11 | Usuaria |
+| D-28 | **Vera:** su historia se trata con delicadeza. Nunca se dice qué decisión tomó, y el juego no la juzga ni afirma que fuera culpable o inocente. | 2026-11-11 | Usuaria |
+| D-29 | **La Brecha:** secreto de El Rescoldo desde el que se ve, muy abajo, la Bahía con su faro encendido. | 2026-11-11 | Usuaria |
+| D-30 | **La protagonista es una mujer.** El GDD se corrigió en todo el documento (v2.1), y su compañera es una perrita. | 2026-11-11 | Usuaria |
+| D-31 | **En el inframundo solo hay almas humanas.** Los animales pertenecen a los reinos superiores. Corregido en el GDD (§1, §2, §4, §5, §6, §9, §15, §17), en este plan (etapa 6, D-08, T-6.5, T-13.8) y en las Skills *Level Designer* y *Art Director*. | 2026-11-11 | Usuaria |
+| D-32 | **El Rescoldo, versión 2 (compatibilidad):** el Vado se sube sobre todo con columnas de corriente; la Gran Escala es una diagonal apoyada en la pared norte; el hueco de A6 no se puede saltar; `RegresoDeCeniza` es propio y no toca `RegresoDeMarea`; el Pie queda bajo el escalón roto; toboganes y ascensos acortan recorridos; 4,8 m de ancho de referencia; A2 usa una cámara temporal a la altura de los ojos. Fuente: `Tools/Blender/Rescoldo/rescoldo_mapa.py`, validada con `Tools/Diseno/validar_rescoldo.py` (simulación, no prueba en partida). | 2026-11-11 | Usuaria |
 
 ---
 
@@ -219,9 +227,9 @@ Comprobado por inspección de archivos (no se abrió el Editor ni se ejecutó Pl
 | H-09 | Alcance | Requisito «un día jugando» indefinido; podría implicar un ciclo día/noche que el GDD no contempla como sistema. | D-01, T-13.9 |
 | H-10 | Riesgo técnico | Los IDs estables pueden duplicarse al copiar objetos en el Editor; sin validación, el guardado se corrompe silenciosamente. | T-1.2 (validador) |
 | H-11 | Riesgo técnico | Colisionadores de malla de islas generadas: coste y fiabilidad (personaje atascado, bordes). | T-9.5, T-9.7 |
-| H-12 | Riesgo de producción | Dependencia de modelos y animaciones externos (personajes, perro). Los prototipos avanzan con provisionales (0.5); sin recursos definitivos solo se bloquea el acabado de H4 en adelante. | D-11, T-13.2, 0.5 |
+| H-12 | Riesgo de producción | Dependencia de modelos y animaciones externos (personajes, perrita). Los prototipos avanzan con provisionales (0.5); sin recursos definitivos solo se bloquea el acabado de H4 en adelante. | D-11, T-13.2, 0.5 |
 | H-13 | Riesgo de alcance | Seis regiones con narrativa, acertijos, transformaciones, audio y arte es un alcance grande para un proyecto académico. | Vertical slice (H4) antes de producir más regiones. |
-| H-14 | Falta en el GDD | No se definen: animaciones del protagonista, pantalla de carga/transiciones, registro de tiempo jugado, gestión de pérdida de foco de la ventana, comportamiento de diálogos durante la pausa, objetivo actual visible o no. | Tareas en etapas 2, 4, 5, 15 |
+| H-14 | Falta en el GDD | No se definen: animaciones de la protagonista, pantalla de carga/transiciones, registro de tiempo jugado, gestión de pérdida de foco de la ventana, comportamiento de diálogos durante la pausa, objetivo actual visible o no. | Tareas en etapas 2, 4, 5, 15 |
 | H-15 | Rutas | El GDD §14 escribe la carpeta de documentación como `docs`; en el repositorio es `Docs/`. El plan usa `Docs/`; no se renombra nada. | — |
 
 ---
@@ -386,7 +394,7 @@ Comprobado por inspección de archivos (no se abrió el Editor ni se ejecutó Pl
 - **Criterios de aceptación:** Cada acción responde a su tecla; Interact se dispara una vez por pulsación.
 - **Pruebas:** Input Debugger + log en Play Mode.
 
-### [ ] T-2.2 — Controlador del protagonista
+### [ ] T-2.2 — Controlador de la protagonista
 - **Prioridad:** `OBL`
 - **Descripción:** Caminar, correr, saltar, control aéreo, gravedad, pendientes (GDD §6.1).
 - **Subtareas:**
@@ -420,7 +428,7 @@ Comprobado por inspección de archivos (no se abrió el Editor ni se ejecutó Pl
 - **Criterios de aceptación:** La cámara sigue sin tirones, no atraviesa muros, permite ver el destino de un salto y, si existe T-2.3.5, vuelve al control tras una cámara especial.
 - **Pruebas:** Recorrer sandbox junto a paredes y bajo techos; activar cámara especial de prueba y salir.
 
-### [ ] T-2.4 — Modelo y animaciones del protagonista
+### [ ] T-2.4 — Modelo y animaciones de la protagonista
 - **Prioridad:** `OBL`
 - **Descripción:** Integrar modelo y animaciones. Se trabaja en dos fases: provisional (no bloquea nada) y definitiva (depende de D-11). La lógica del controlador no debe depender del modelo: el modelo es un hijo visual sustituible.
 - **Subtareas:**
@@ -604,7 +612,7 @@ Comprobado por inspección de archivos (no se abrió el Editor ni se ejecutó Pl
 
 ---
 
-## ETAPA 6 — Encargos y progreso de las almas animales
+## ETAPA 6 — Encargos y progreso de las almas
 
 ### [ ] T-6.1 — Modelo de misión
 - **Prioridad:** `OBL`
@@ -648,7 +656,7 @@ Comprobado por inspección de archivos (no se abrió el Editor ni se ejecutó Pl
 - **Criterios de aceptación:** Un probador nuevo sabe qué hacer sin ayuda externa (verificar en T-17.5).
 - **Pruebas:** Observación de jugadores.
 
-### [ ] T-6.5 — Fichas de cada alma animal y encargo
+### [ ] T-6.5 — Fichas de cada alma y encargo
 - **Prioridad:** `OBL`
 - **Descripción:** Contenido concreto; requiere D-08. **No inventar contenido definitivo sin validación.**
 - **Subtareas:**
@@ -941,7 +949,7 @@ Comprobado por inspección de archivos (no se abrió el Editor ni se ejecutó Pl
 ### [ ] T-12.1 — Guion y fichas narrativas
 - **Prioridad:** `OBL`
 - **Subtareas:**
-  - [ ] T-12.1.1 Resolver D-09 (muerte del protagonista) cumpliendo GDD §4.3.
+  - [ ] T-12.1.1 Resolver D-09 (muerte de la protagonista) cumpliendo GDD §4.3.
   - [ ] T-12.1.2 Ficha del guardián: rol, aspecto, apariciones, líneas.
   - [ ] T-12.1.3 Arco narrativo por región y diálogos aprobados.
   - [ ] T-12.1.4 Revisión de sensibilidad del tratamiento del duelo.
@@ -967,12 +975,12 @@ Comprobado por inspección de archivos (no se abrió el Editor ni se ejecutó Pl
   - [ ] T-12.3.5 `REC` Posibilidad de saltar escenas.
   - [ ] T-12.3.6 `OPC` Usar Timeline (instalado; decisión de uso en D-16). Si no se usa, las escenas se resuelven por script sin pérdida de requisitos.
 - **Dependencias:** T-1.1, T-4.4, T-5.2; T-2.3.5 si la escena usa cámaras especiales; D-16 solo para T-12.3.6
-- **Criterios de aceptación:** La presentación inicial comunica la situación del protagonista; toda escena se reproduce una vez y no se repite tras cargar; si existe T-12.3.5, saltar no rompe el estado; la elección de herramienta está anotada.
+- **Criterios de aceptación:** La presentación inicial comunica la situación de la protagonista; toda escena se reproduce una vez y no se repite tras cargar; si existe T-12.3.5, saltar no rompe el estado; la elección de herramienta está anotada.
 - **Pruebas:** Saltar escena; cerrar el juego en mitad de una escena y continuar.
 
 ### [ ] T-12.4 — Reencuentro final
 - **Prioridad:** `OBL`
-- **Subtareas:** Resolver D-10; escena final con perro provisional para validar flujo y cámara; modelo y animaciones definitivos del perro (D-11); créditos; vuelta al menú.
+- **Subtareas:** Resolver D-10; escena final con perrita provisional para validar flujo y cámara; modelo y animaciones definitivos de la perrita (D-11); créditos; vuelta al menú.
 - **Dependencias:** T-12.3.2 y T-12.3.3 (mecanismo de escenas), D-10. D-11 solo para la versión definitiva (necesaria para H5).
 - **Criterios de aceptación:** El final se dispara solo al cumplir la progresión principal.
 - **Pruebas:** Partida completa; intentar llegar al final sin completar requisitos.
@@ -985,7 +993,7 @@ Comprobado por inspección de archivos (no se abrió el Editor ni se ejecutó Pl
 - **Prioridad:** `OBL`
 - **Descripción:** Se hace en dos pasos. **Versión inicial** en paralelo a las etapas 1–2, antes del primer greybox de región, para que los prototipos ya respeten la identidad visual (ver 0.6). **Versión completa** antes de la producción de recursos.
 - **Subtareas:**
-  - [ ] T-13.1.1 Versión inicial: paleta apagada y restaurada general, tono de niebla e iluminación de prueba, escala de referencia del protagonista, reglas de legibilidad (contraste plataformas/fondo, peligros visibles).
+  - [ ] T-13.1.1 Versión inicial: paleta apagada y restaurada general, tono de niebla e iluminación de prueba, escala de referencia de la protagonista, reglas de legibilidad (contraste plataformas/fondo, peligros visibles).
   - [ ] T-13.1.2 Versión completa: referencias propias (sin copiar *Sky*), paletas por región, escala de arquitectura e islas, materiales y estilo de modelos.
   - Documento: `Docs/GUIA_DE_ARTE.md`.
 - **Dependencias:** —
@@ -1036,7 +1044,7 @@ Comprobado por inspección de archivos (no se abrió el Editor ni se ejecutó Pl
 
 ### [ ] T-13.8 — Personajes
 - **Prioridad:** `OBL`
-- **Subtareas:** Protagonista, guardián, almas animales, perro (modelos y animaciones).
+- **Subtareas:** Protagonista, guardián, almas, perrita (modelos y animaciones).
 - **Dependencias:** D-11, T-13.2
 - **Criterios de aceptación:** Integrados con licencias registradas.
 - **Pruebas:** Revisión en juego.
@@ -1161,6 +1169,23 @@ Comprobado por inspección de archivos (no se abrió el Editor ni se ejecutó Pl
 - **Dependencias:** T-1.4, T-13.2
 - **Criterios de aceptación:** Sin pantallazos de escena vacía durante las cargas.
 - **Pruebas:** Cambios de región.
+
+---
+
+### [x] T-15.6 — Interfaz funcional local de El Rescoldo (etapa 2026-11-18)
+- **Alcance aprobado:** interfaz y arquitectura propias, sin modificar Bahía o sistemas/prefabs compartidos y sin implementar A0–A6.
+- **Implementado:** HUD uGUI, objetivo temporal, E contextual con oclusión, diálogo del Guardián, Cuaderno de descubrimientos y pausa locales. Base de banderas, valores intermedios, transformación/restauración y recuperación por huellas propia.
+- **Criterio de cierre de esta etapa:** integración en la escena existente y comprobación en Play Mode; continuidad en proceso nuevo. No implica completar las tareas globales de menús, guardado entre mundos o los acertijos.
+- **Evidencia:** 37 comprobaciones correctas en la suite de Play Mode y 4 en un proceso nuevo, 0 fallos en ambas; capturas de UI viva a 720p/1080p inspeccionadas. [Informe y límites](Mundo2/INTERFAZ_Y_ARQUITECTURA_2026-11-18.md).
+- **Pendiente fuera de esta etapa:** build independiente, transición/Continuar entre mundos, mando y revisión de estilo por la usuaria. A0–A6 siguen pendientes.
+
+---
+
+### [x] T-15.7 — Orientación de El Rescoldo: Q, mapa y objetivo visible (2026-11-23)
+- **Solicitud:** objetivo pendiente permanente durante exploración, señal Q propia y lectura clara de las zonas disponibles.
+- **Implementado:** `LlamadaRescoldo`, mapa con M, marcador de jugador y distinción de lugares inaccesibles, descubrimiento local del punto de observación y objetivos concretos. Sin A0–A6, sin modificaciones de Bahía o de los sistemas compartidos y sin reconstruir la escena.
+- **Verificado:** 14 comprobaciones correctas en Play Mode del proyecto real, 0 fallos; dos renders inspeccionados. Se siguió la ruta con la física real y se comprobaron la ocultación de la señal durante lectura y la persistencia del descubrimiento.
+- **Evidencia:** [informe](Revisiones/Rescoldo/Orientacion_2026-11-23/resultado.txt). Sin copias del proyecto, builds, commits ni cambios de rama.
 
 ---
 
@@ -1442,3 +1467,27 @@ Responde a lo que la usuaria encontró jugando.
 3. **Pendiente:** decisión sobre las campanas (tres o cuatro) y el tarareo; la respuesta a una nota equivocada en la canción sigue sin cambiar; la usuaria debe valorar las poses y la música jugando.
 4. **Errores o bloqueos:** ninguno abierto.
 5. **Siguiente tarea recomendada:** que la usuaria pruebe el banco, las cuerdas y el descenso en la copia.
+
+
+### Sesión 2026-11-16 — El Rescoldo: auditoría y propuesta, sin implementación
+1. **Entregado:** diagnóstico de escena, recursos, jerarquía, código, procedural, UI, persistencia, riesgos y discrepancias en [Mundo2/AUDITORIA_Y_PROPUESTA_2026-11-16.md](Mundo2/AUDITORIA_Y_PROPUESTA_2026-11-16.md). Propuesta visual de exploración, diálogo y Cuaderno en `Docs/Mundo2/propuesta-interfaz-rescoldo.html`; es una maqueta, no UI implementada.
+2. **Verificado realmente en esta sesión:** inspección de archivos, GUID de escena/prefab y capturas archivadas; validación matemática con `python -X utf8 -B Tools/Diseno/validar_rescoldo.py`: 0 fallos, 0 avisos. No se ejecutó una nueva partida ni una build; la conexión de inspección del escritorio no estaba disponible. El informe anterior de saltos y recorrido se cita como evidencia anterior, no como prueba nueva. La maqueta se renderizó e inspeccionó en Chrome; se comprobaron sus cambios de pantalla, lectura y límites en escritorio y contenedor de 320 px. Estas comprobaciones no equivalen a una prueba de UI en Unity.
+3. **Estado encontrado:** solo la vista de llegada de El Ojo está conectada como demostración transitable. No hay HUD, interactor, Cuaderno, guion, objetivos, checkpoints ni persistencia de Rescoldo conectados. A0–A6 siguen pendientes como sistemas jugables. No se marca ninguna tarea de implementación como completada.
+4. **Pendiente de revisión:** propuesta visual/técnica; discrepancias internas de medidas y estado documental; política de guardado de los niveles intermedios de A1. `Guion` no reconoce Rescoldo, la escena no está en la lista de build y el prefab hereda una dependencia de Bahía; se registran sin modificarlos.
+5. **Restricciones respetadas:** no reconstrucción, cambios de escena/código de juego, movimientos de sistemas de Bahía, cambios de rama ni commits. Siguiente paso propuesto, después de revisar el diagnóstico: composición local y arquitectura persistente; luego A0 y A1 por separado, con pruebas en Unity.
+
+
+### Sesión 2026-11-18 — El Rescoldo: interfaz funcional y arquitectura propia
+1. **Autorización y plan:** propuesta visual aprobada por la usuaria; se presentó el plan concreto antes de editar. Alcance limitado a interfaz y arquitectura local, sin acertijos.
+2. **Implementado:** componentes locales de HUD, contenido, sesión/interacción, conversación, progreso persistente, transformación/restauración, checkpoint y `RegresoDeCeniza`. Instalador incremental sobre `Mundo2_Rescoldo.unity`; no se reconstruyó el mundo. `LlegadaRescoldo` expone el fin de la llegada y `LimiteDeVista` delega caídas conservando el radio de 70 m.
+3. **Probado realmente:** suite en Play Mode con E/Tab/Esc enviadas al Input System, llegada normal, interacción en rango y bloqueada por muro, objetivos temporales, texto largo, Cuaderno/pausa, guardado, respaldo, transformación física de prueba, caídas de 4 m y >16 m y huella relativa en soporte desplazado. Un proceso nuevo de Unity recuperó los datos y reconstruyó el Cuaderno. Ambas ejecuciones finales: 0 fallos. No se generó build independiente.
+4. **Aislamiento:** comparación SHA-256 de los archivos protegidos sin diferencias. Bahía, sus sistemas y los prefabs compartidos no se modificaron. Los tests usan un archivo propio; no se toca `partida.json`. Sin commits ni cambios de rama.
+5. **Documentación y siguiente paso:** [informe de implementación y verificación](Mundo2/INTERFAZ_Y_ARQUITECTURA_2026-11-18.md). La usuaria revisará la interfaz y esta base antes de autorizar A0/A1. No se cambian las mecánicas o la historia aprobadas.
+
+
+### Sesión 2026-11-23 — El Rescoldo: recuperar orientación
+1. **Cambio solicitado:** Q para señalar adónde ir, objetivo pendiente visible y explicación del mapa. Sustituye la preferencia anterior de objetivo temporal.
+2. **Implementado:** señal local por suelo comprobado hacia el Guardián y el punto de observación, mapa M con posición real y zonas aún inaccesibles, objetivo permanente y notas de orientación. Los acertijos siguen pendientes.
+3. **Probado realmente:** 14 comprobaciones correctas en Play Mode, 0 fallos. El bot siguió la estela con la física real, habló con el Guardián, alcanzó la vista y abrió/cerró el mapa con M. Se verificó que la Fragua no se ofrece como destino transitable y que la señal desaparece.
+4. **Proyecto real y almacenamiento:** la usuaria indicó que no se creara una copia y cerró el editor; no se creó ninguna. Pruebas sobre este proyecto, con archivo reservado a tests y dos capturas JPEG. 1082 archivos protegidos sin cambios, incluyendo Bahía, escena, prefabs y configuración compartida.
+5. **Documentación:** [actualización de interfaz y orientación](Mundo2/INTERFAZ_Y_ARQUITECTURA_2026-11-18.md). No se implementaron A0–A6, no se reconstruyó el escenario ni se hicieron commits o cambios de rama.

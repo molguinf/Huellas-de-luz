@@ -1,0 +1,58 @@
+Prueba de A0–A2 · 2026-12-13 22:31 · guardado C:/Users/Constanza/AppData/LocalLow/HuellasDeLuz/Huellas de luz\ruinas_autotest.json
+OK    [  10,2s] Presentación: aparece el Guardián de la Bahía (mismo modelo y movimiento) junto a la protagonista
+OK    [  10,2s] Presentación: el Guardián dice su frase
+      Captura 00_presentacion_guardian: cámara «CM Encuadre Ruinas» en (-5.79, 7.04, -41.95), a 8,5 m de ella
+OK    [  13,8s] Presentación del mundo completa: el control vuelve
+OK    [  14,3s] Llegada al vestíbulo del Atrio con partida nueva
+OK    [  14,3s] Objetivo inicial: «Acércate al guardián.»
+      Captura A0_01_llegada: cámara «CM Tercera Persona» en (-3.00, 6.71, -41.87), a 6,7 m de ella, mezclando
+OK    [  14,8s] Q traza una estela hacia Iriel (6 puntos)
+OK    [  14,9s] M abre el mapa y detiene el tiempo
+      Captura A0_02_mapa: cámara «CM Tercera Persona» en (0.00, 6.39, -41.94), a 6,0 m de ella
+OK    [  14,9s] M vuelve a cerrar el mapa
+OK    [  30,0s] La estela no responde antes de hablar con Iriel
+OK    [  33,0s] Conversación con Iriel
+      Captura A0_03_iriel: cámara «CM Encuadre Ruinas» en (-4.56, 1.99, 10.39), a 3,1 m de ella, mezclando
+OK    [  36,4s] Diálogo avanzado con E hasta el final
+OK    [  36,4s] Iriel registra su pista en el Cuaderno
+OK    [  36,4s] Punto seguro: patio
+OK    [  39,3s] La estela despierta la arcada recordada
+OK    [  39,3s] Primera vez: encuadre de la reconstrucción
+OK    [  42,0s] La arcada es sólida al terminar el encuadre
+      Captura A0_04_arcada_recordada: cámara «CM Encuadre Ruinas» en (6.42, 2.59, 13.62), a 3,7 m de ella
+OK    [  42,6s] Aviso de los últimos 8 s (barra y texto)
+      Captura A0_05_aviso: cámara «CM Tercera Persona» en (4.38, 2.44, 10.77), a 5,1 m de ella, mezclando
+OK    [  43,8s] Sin nadie encima, la arcada se desvanece y vuelve la ruina
+OK    [  44,3s] La estela se reactiva sin penalización y sin repetir el encuadre
+OK    [  44,3s] Con la arcada recordada, la guía encuentra paso por el umbral (5 puntos)
+OK    [  47,1s] Sobre la arcada recordada (y = 0,05)
+OK    [  47,7s] Al expirar con ella encima, la arcada la sostiene
+      Captura A0_06_sosteniendo: cámara «CM Tercera Persona» en (0.14, 2.39, 17.41), a 6,0 m de ella
+OK    [  49,5s] A0 se registra al pisar suelo firme al otro lado
+OK    [  49,5s] La arcada queda restaurada
+OK    [  49,5s] Punto seguro: salida del Atrio
+OK    [  49,5s] El objetivo pasa al Puente: «Habla con Elian, en el estribo sur del puente.»
+      Captura A0_07_restaurada: cámara «CM Tercera Persona» en (0.14, 2.39, 22.38), a 6,0 m de ella
+OK    [  60,2s] Subida por la gran escalinata hasta el estribo del puente
+OK    [  60,3s] Conversación con Elian
+OK    [  63,6s] Encuadre de Elian: cámara en (-8.37, 15.46, 61.56) a 4,9 m, sin obstáculos (punto de la escena corregido)
+      Captura A1_00_elian_encuadre: cámara «CM Encuadre Ruinas» en (-8.37, 15.46, 61.56), a 5,9 m de ella
+OK    [  66,3s] Diálogo avanzado con E hasta el final
+OK    [  66,3s] Elian registra su pista
+OK    [  66,3s] Sin tramos recordados, la guía no inventa paso por el puente
+      Captura A1_01_estribo: cámara «CM Tercera Persona» en (-7.68, 15.25, 60.88), a 5,1 m de ella, mezclando
+OK    [  69,5s] El primer tramo aparece
+OK    [  69,5s] Solo el primer tramo: los otros dos siguen rotos
+      Captura A1_02_tramo1: cámara «CM Tercera Persona» en (3.03, 14.39, 58.36), a 6,0 m de ella
+OK    [  72,7s] Caminando sobre el primer tramo recordado
+OK    [  75,2s] Descanso 1 alcanzado y guardado como punto seguro
+OK    [  76,7s] El segundo tramo aparece desde el descanso
+OK    [  79,0s] Aviso del segundo tramo en la barra
+      Captura A1_03_aviso_tramo2: cámara «CM Tercera Persona» en (-0.01, 14.39, 82.95), a 6,0 m de ella
+      Se recarga la escena con la protagonista sobre el segundo tramo recordado.
+OK    [  80,8s] La escena se recarga con la partida guardada
+OK    [  80,8s] Tras recargar, reaparece en el descanso 1 ((-0.60, 12.05, 81.00))
+OK    [  80,8s] Los ecos no se guardan: vuelven a ser ruina
+OK    [  80,8s] La arcada de A0 sigue restaurada tras recargar
+OK    [  80,8s] Elian no repite su presentación
+OK    [  82,2s] Tras recargar, el segundo tramo se recuerda de nuevo

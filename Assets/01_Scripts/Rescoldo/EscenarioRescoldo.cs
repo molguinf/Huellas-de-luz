@@ -51,6 +51,7 @@ namespace HuellasDeLuz.Rescoldo
         {
             if (!Application.isPlaying || columna == null)
                 return;
+            if (!cerrada && llegada != null && llegada.Omitida) cerrada = true;
             if (!cerrada && inicio < 0f)
             {
                 if (llegada != null && !llegada.Terminada) { Aplicar(0f); return; }

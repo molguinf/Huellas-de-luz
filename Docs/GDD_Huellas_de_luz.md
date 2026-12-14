@@ -1,7 +1,8 @@
 # HUELLAS DE LUZ
 ## Game Design Document (GDD)
-**Versión:** 2.0  
+**Versión:** 2.1  
 **Estado:** Documento de diseño base  
+**Última revisión:** 2026-11-11. La protagonista es una mujer, su compañera es una perrita y en el inframundo solo hay almas humanas.  
 **Género:** Aventura narrativa 3D, exploración y plataformas ligeras  
 **Plataforma objetivo:** PC Windows  
 **Motor:** Unity 6  
@@ -14,11 +15,11 @@
 
 ## 1. Visión general
 
-*Huellas de luz* es una aventura narrativa 3D en tercera persona sobre el vínculo entre una persona y su perro, el duelo, la esperanza y la posibilidad de seguir adelante. El jugador controla a un hombre que, después de perder a su perro y atravesar un periodo de profundo dolor, despierta en un mundo extraño y oscuro situado entre distintos reinos.
+*Huellas de luz* es una aventura narrativa 3D en tercera persona sobre el vínculo entre una persona y su perrita, el duelo, la esperanza y la posibilidad de seguir adelante. El jugador controla a una mujer que, después de perder a su perrita y atravesar un periodo de profundo dolor, despierta en un mundo extraño y oscuro situado entre distintos reinos.
 
-Al principio cree que ha llegado al infierno. Un guardián le explica que se encuentra en uno de los niveles de ese mundo y que el camino hacia los reinos superiores será difícil. El protagonista descubre que su perro está en un reino celestial y emprende un viaje para encontrarlo.
+Al principio cree que ha llegado al infierno. Un guardián le explica que se encuentra en uno de los niveles de ese mundo y que el camino hacia los reinos superiores será difícil. La protagonista descubre que su perrita está en un reino celestial y emprende un viaje para encontrarla.
 
-Durante el recorrido atraviesa ruinas, precipicios, caminos antiguos e islas flotantes. Conoce almas de animales que conservan recuerdos, afectos o asuntos pendientes. Al ayudarlas, descubre fragmentos de sus historias y devuelve vida a lugares que habían quedado apagados.
+Durante el recorrido atraviesa ruinas, precipicios, caminos antiguos e islas flotantes. Conoce almas humanas que no saben soltar algo: un recuerdo, un afecto, una culpa. Al ayudarlas, descubre fragmentos de sus historias y devuelve vida a lugares que habían quedado apagados.
 
 La aventura combina exploración, movimiento, saltos, acertijos sencillos, interacción con personajes y objetos, encargos opcionales o principales y cambios persistentes en el entorno. Su identidad no depende del combate: el centro de la experiencia es explorar, ayudar, descubrir y transformar.
 
@@ -26,10 +27,10 @@ La aventura combina exploración, movimiento, saltos, acertijos sencillos, inter
 
 - Asombro ante paisajes amplios, misteriosos y mágicos.
 - Curiosidad por descubrir qué ocurrió en cada lugar.
-- Empatía hacia las almas animales y sus historias.
+- Empatía hacia las almas que encuentra y sus historias.
 - Satisfacción al observar que las acciones del jugador restauran el mundo.
 - Sensación de avance y esperanza, desde un entorno frío y oscuro hacia espacios más vivos y cálidos.
-- Un cierre emocional centrado en el vínculo entre el protagonista y su perro.
+- Un cierre emocional centrado en el vínculo entre la protagonista y su perrita.
 
 ### 1.2 Público y tono
 
@@ -41,7 +42,7 @@ La experiencia está dirigida a jugadores que disfrutan de aventuras narrativas,
 
 La característica central de *Huellas de luz* es la **transformación visible y persistente del mundo a partir de las acciones del jugador**.
 
-Ayudar a un alma animal no debe limitarse a mostrar un mensaje de misión completada o entregar un objeto. La acción debe producir una consecuencia reconocible en el escenario. Por ejemplo:
+Ayudar a un alma no debe limitarse a mostrar un mensaje de misión completada o entregar un objeto. La acción debe producir una consecuencia reconocible en el escenario. Por ejemplo:
 
 - Una zona gris y apagada recupera color.
 - Aparecen flores, hierba o árboles luminosos.
@@ -63,7 +64,7 @@ La escala de la transformación depende de la importancia de la acción. Algunas
 
 1. **Exploración con propósito:** cada zona ofrece algo que descubrir, comprender, resolver o ayudar.
 2. **Transformación ambiental:** el mundo responde de forma visible a las decisiones y acciones del jugador.
-3. **Narrativa emocional:** personajes, escenarios, objetos y sonido refuerzan el viaje del protagonista.
+3. **Narrativa emocional:** personajes, escenarios, objetos y sonido refuerzan el viaje de la protagonista.
 4. **Progresión legible:** el jugador entiende su objetivo actual, los caminos disponibles y las consecuencias de sus acciones.
 5. **Desafío justo:** saltos, acertijos y obstáculos se enseñan mediante el propio juego y no dependen de adivinar.
 6. **Mundo diseñado y controlado:** los elementos narrativos y las rutas obligatorias se construyen manualmente; la generación procedural añade variedad secundaria sin comprometer la jugabilidad.
@@ -75,15 +76,17 @@ La escala de la transformación depende de la importancia de la acción. Algunas
 
 ### 4.1 Premisa
 
-El protagonista ha perdido a su perro, un compañero muy importante en su vida. La pérdida lo deja emocionalmente devastado. Después de su muerte, despierta en un reino oscuro y desconocido. Interpreta ese lugar como el infierno, pero un guardián le explica que se encuentra en uno de los niveles de ese mundo.
+La protagonista ha perdido a su perrita, una compañera muy importante en su vida. La pérdida la deja emocionalmente devastada. Después de su muerte, despierta en un reino oscuro y desconocido. Interpreta ese lugar como el infierno, pero un guardián le explica que se encuentra en uno de los niveles de ese mundo.
 
-Más adelante descubre que su perro está en un reino celestial. Decide emprender el camino para encontrarlo. El viaje no consiste únicamente en avanzar físicamente: también le permite conocer las historias de otras almas animales, comprender el valor de los vínculos y atravesar un proceso emocional.
+Más adelante descubre que su perrita está en un reino celestial. Decide emprender el camino para encontrarla. El viaje no consiste únicamente en avanzar físicamente: también le permite conocer las historias de otras almas, comprender el valor de los vínculos y atravesar un proceso emocional.
 
 ### 4.2 Desarrollo del viaje
 
 La historia se presenta mediante escenas, diálogos breves, encuentros, objetos del entorno y cambios en los lugares. No es necesario explicar todo mediante largas conversaciones. El escenario debe aportar información narrativa.
 
-El guardián introduce las reglas generales del mundo y orienta al protagonista. Las almas animales tienen historias y necesidades propias. Algunas pueden necesitar recuperar un objeto significativo, encontrar algo perdido, llegar a un lugar o completar una pequeña tarea.
+El guardián introduce las reglas generales del mundo y orienta a la protagonista. Las almas humanas tienen historias y necesidades propias. Algunas pueden necesitar recuperar un objeto significativo, encontrar algo perdido, llegar a un lugar o completar una pequeña tarea.
+
+**Regla del universo:** en el inframundo solo existen almas humanas. Los animales amaron sin condiciones y no pasan por estos niveles: pertenecen a los reinos superiores y empiezan allí. Por eso la perrita de la protagonista no está abajo: está en el reino celestial desde el principio, porque no tuvo nada que aprender en los niveles bajos. El guardián lo insinúa al final del primer mundo, y el viaje entero sube hacia ella.
 
 La historia concreta de cada alma, sus diálogos, nombres y encargos se definirán durante el diseño de cada región. No se deben inventar como contenido definitivo sin validación de diseño.
 
@@ -93,7 +96,7 @@ El duelo debe tratarse con sensibilidad. El juego no debe presentar el suicidio 
 
 ### 4.4 Final
 
-El viaje culmina al llegar al reino celestial y reencontrarse con el perro. El cierre debe sentirse merecido y emotivo, apoyado por el recorrido y por las transformaciones que el jugador ayudó a producir. Los detalles de la escena final, su duración y la forma exacta del reencuentro quedan por definir durante la producción narrativa.
+El viaje culmina al llegar al reino celestial y reencontrarse con su perrita. El cierre debe sentirse merecido y emotivo, apoyado por el recorrido y por las transformaciones que el jugador ayudó a producir. Los detalles de la escena final, su duración y la forma exacta del reencuentro quedan por definir durante la producción narrativa.
 
 ---
 
@@ -103,9 +106,9 @@ El mundo está compuesto por regiones conectadas mediante caminos, ruinas, plata
 
 | Región | Función narrativa y jugable | Transformación característica |
 |---|---|---|
-| El despertar | Presentar al protagonista, el movimiento, la cámara y la sensación del reino oscuro. | Pequeñas luces o señales orientan hacia la salida. |
+| El despertar | Presentar a la protagonista, el movimiento, la cámara y la sensación del reino oscuro. | Pequeñas luces o señales orientan hacia la salida. |
 | Ruinas olvidadas | Introducir exploración, interacción y primeros acertijos. | Mecanismos antiguos vuelven a funcionar y habilitan caminos. |
-| Camino de las almas | Presentar varias almas animales y sus encargos. | Regresan colores, vegetación y luces a zonas apagadas. |
+| Camino de las almas | Presentar varias almas humanas y sus encargos. | Regresan colores, vegetación y luces a zonas apagadas. |
 | Umbral celestial | Elevar el desafío de plataformas y conectar rutas entre islas. | Puentes, mecanismos o islas se activan. |
 | Reino de los perritos | Acercar al jugador al destino y ofrecer un entorno más cálido. | El paisaje alcanza un estado más vivo y luminoso. |
 | Reencuentro | Resolver el arco emocional y cerrar el viaje. | El entorno transmite calma, calidez y cierre. |
@@ -124,9 +127,9 @@ Esta tabla expresa una estructura conceptual. La cantidad final de niveles, su t
 
 ## 6. Mecánicas de juego
 
-### 6.1 Movimiento del protagonista
+### 6.1 Movimiento de la protagonista
 
-El jugador controla al protagonista desde una cámara en tercera persona.
+El jugador controla a la protagonista desde una cámara en tercera persona.
 
 Acciones previstas:
 - Caminar.
@@ -141,7 +144,7 @@ El personaje debe respetar colisiones, no atravesar el suelo y no quedar atrapad
 
 ### 6.2 Cámara
 
-La cámara principal es de tercera persona, situada detrás y ligeramente por encima del protagonista. Debe permitir leer el camino, anticipar saltos y apreciar el paisaje sin ocultar obstáculos importantes.
+La cámara principal es de tercera persona, situada detrás y ligeramente por encima de la protagonista. Debe permitir leer el camino, anticipar saltos y apreciar el paisaje sin ocultar obstáculos importantes.
 
 Se prevén movimientos suaves y ajustes de encuadre para situaciones narrativas. Las cámaras especiales pueden utilizarse en encuentros con el guardián, transformaciones importantes y el reencuentro final. La cámara no debe quitar el control al jugador de forma innecesaria.
 
@@ -157,11 +160,11 @@ Cuando el jugador se encuentre dentro del rango:
 
 Los elementos interactivos pueden ser personajes, objetos narrativos, mecanismos, puertas, palancas, símbolos y puntos de activación.
 
-### 6.4 Encargos de las almas animales
+### 6.4 Encargos de las almas
 
 El ciclo general de un encargo es:
 
-1. El jugador encuentra un alma animal.
+1. El jugador encuentra un alma.
 2. Se presenta su situación mediante diálogo, animación o pistas del entorno.
 3. El jugador recibe un objetivo comprensible.
 4. Explora la zona para localizar un objeto, activar algo o completar una tarea.
@@ -198,7 +201,7 @@ Los obstáculos pueden incluir precipicios, plataformas móviles si se aprueban 
 Las recompensas principales son:
 - Nuevas rutas, atajos y zonas accesibles.
 - Cambios visibles en el mundo.
-- Historias y recuerdos de las almas animales.
+- Historias y recuerdos de las almas.
 - Secretos y objetos opcionales.
 - Progreso hacia el reino celestial.
 - Sensación de haber ayudado y restaurado un lugar.
@@ -215,7 +218,7 @@ Los checkpoints son puntos seguros distribuidos manualmente en las regiones. Su 
 
 - El jugador activa un checkpoint al llegar a él o interactuar con él, según la presentación visual elegida.
 - El juego registra cuál es el último checkpoint activado.
-- Si el protagonista cae al vacío o entra en una situación de fallo, reaparece en el último checkpoint válido.
+- Si la protagonista cae al vacío o entra en una situación de fallo, reaparece en el último checkpoint válido.
 - La reaparición restaura una posición segura y evita que el jugador quede dentro de una pared, fuera del escenario o sobre una plataforma inestable.
 - El checkpoint activado debe conservarse al cerrar y volver a abrir el juego.
 - Los checkpoints deben estar ubicados antes o después de desafíos importantes según el ritmo del nivel.
@@ -255,7 +258,7 @@ Cuando el jugador elige **Salir al escritorio** desde el menú:
 1. El juego solicita guardar los datos pendientes.
 2. Se completa el guardado antes de cerrar, siempre que sea posible.
 3. Al iniciar el juego de nuevo, el menú ofrece **Continuar** si existe una partida válida.
-4. Al seleccionar Continuar, se carga la región, el checkpoint, el estado del protagonista y el progreso persistente.
+4. Al seleccionar Continuar, se carga la región, el checkpoint, el estado de la protagonista y el progreso persistente.
 5. El jugador aparece en una posición segura y con el mundo en el mismo estado de progreso.
 
 También se debe contemplar el cierre inesperado. Por eso, los eventos importantes deben activar guardados automáticos antes de que el jugador dependa únicamente de pulsar Salir.
@@ -313,7 +316,7 @@ La generación procedural aporta variedad y reduce trabajo manual, pero no contr
 
 - Ruta principal.
 - Plataformas obligatorias y conexiones críticas.
-- Personajes y almas animales.
+- Personajes y almas.
 - Objetivos de misión.
 - Acertijos principales.
 - Checkpoints.
@@ -497,7 +500,7 @@ Estas Skills son guías de trabajo para asistentes de IA; no son paquetes de Uni
 La organización exacta debe respetar la estructura existente del repositorio. Como referencia, el proyecto puede separar:
 
 - `Assets/Scenes`: escenas y regiones.
-- `Assets/Scripts/Player`: movimiento y control del protagonista.
+- `Assets/Scripts/Player`: movimiento y control de la protagonista.
 - `Assets/Scripts/Camera`: cámara y encuadres.
 - `Assets/Scripts/Interaction`: interacción con objetos y personajes.
 - `Assets/Scripts/Quests`: encargos y progreso de objetivos.
@@ -519,7 +522,7 @@ Esta estructura es orientativa, no una orden de reorganizar el repositorio. Cual
 La progresión combina avance espacial, narrativo y ambiental.
 
 - El avance espacial se produce al descubrir caminos, superar plataformas y abrir conexiones.
-- El avance narrativo se produce al conocer al guardián y las historias de las almas animales.
+- El avance narrativo se produce al conocer al guardián y las historias de las almas.
 - El avance ambiental se produce al restaurar zonas y observar sus cambios.
 - El avance persistente se conserva mediante misiones, transformaciones, checkpoints y guardado.
 
@@ -535,7 +538,7 @@ Existe un requisito académico expresado como «por lo menos un día jugando», 
 
 El juego debe considerarse funcional cuando, en las partes implementadas:
 
-- El protagonista puede moverse, saltar e interactuar de manera consistente.
+- La protagonista puede moverse, saltar e interactuar de manera consistente.
 - La cámara permite leer el espacio y no interfiere con la jugabilidad.
 - Los recorridos obligatorios se pueden completar.
 - Los saltos y colisiones han sido probados en ejecución.
@@ -557,7 +560,7 @@ El juego debe considerarse funcional cuando, en las partes implementadas:
 |---|---|
 | Duración requerida | Confirmar qué significa exactamente «un día jugando» con el docente. |
 | Cantidad y tamaño de regiones | Se definirá con prototipos y alcance académico. |
-| Historia de cada alma animal | Crear fichas narrativas por personaje y misión. |
+| Historia de cada alma | Crear fichas narrativas por personaje y misión. |
 | Controles definitivos | Verificar sistema de entrada y decidir asignaciones finales. |
 | Sistema de guardado | Definir formato, ubicación local y política de una o varias partidas. |
 | Checkpoints | Determinar distribución por región y comportamiento de acertijos temporales. |

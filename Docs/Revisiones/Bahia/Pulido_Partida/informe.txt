@@ -1,0 +1,119 @@
+[    3,0s] escena lista en (0.00, 1.35, 1.00); hud True, interactor True, regreso True
+[    3,0s]     rápido: 60,4 m/s en (0.00, 1.35, 1.00), desde (0.00, 0.00, 0.00), dt 16,6 ms, fotograma 85, suelo True, guiada False, vel cc (0.00, 0.00, 0.00), mover (0.00, 0.00), regresos 0
+[    3,9s]     rápido: 35760,9 m/s en (494.00, 106.30, 345.00), desde (0.00, 1.35, 1.00), dt 16,8 ms, fotograma 132, suelo True, guiada False, vel cc (0.00, 0.00, 0.00), mover (0.00, 0.00), regresos 0
+[    4,3s] --- Campanario
+[   29,3s] Vuelta a la ronda: recorrido en (424.23, 88.13, 254.11), saltos por atasco 0, regresos 0
+[   33,6s] Escala de Noa: recorrido en (440.93, 96.05, 239.95), saltos por atasco 0, regresos 0
+[   35,2s] A Noa: recorrido en (449.42, 96.05, 232.79), saltos por atasco 0, regresos 0
+[   37,2s] ok: habla con Noa
+[   39,8s] Hacia el peñasco uno: recorrido en (461.65, 96.05, 244.37), saltos por atasco 0, regresos 0
+[   41,2s]     rápido: 314,0 m/s en (459.90, 96.25, 242.85), desde (464.17, 66.51, 245.97), dt 16,8 ms, fotograma 2333, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.78, 0.63), regresos 1
+[   48,6s] Peñascos de la campana 1: 6 saltos, reintentos 1
+[   50,5s] Campana 1: 1 saltos, reintentos 1
+[   58,6s] Vuelta de la campana 1: 6 saltos, reintentos 1
+[   59,7s] De vuelta en la isla: 1 saltos, reintentos 0
+[   63,1s] Hacia el peñasco dos: recorrido en (457.39, 96.05, 225.11), saltos por atasco 0, regresos 1
+[   69,4s] Peñascos de la campana 2: 7 saltos, reintentos 0
+[   71,4s] Campana 2: 1 saltos, reintentos 1
+[   72,8s] Al borde 2: recorrido en (480.29, 102.91, 199.30), saltos por atasco 0, regresos 1
+[   74,1s]     rápido: 125,3 m/s en (479.36, 103.25, 199.16), desde (481.44, 73.02, 199.48), dt 16,8 ms, fotograma 4285, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.00, 0.00), regresos 2
+[   81,4s] Peñascos de la campana 3: 8 saltos, reintentos 0
+[   83,4s] Campana 3: 1 saltos, reintentos 1
+[   85,1s] Al borde 3: recorrido en (520.14, 110.95, 208.85), saltos por atasco 0, regresos 2
+[   86,5s]     rápido: 257,3 m/s en (519.18, 111.25, 207.85), desde (521.64, 81.49, 211.38), dt 16,7 ms, fotograma 5028, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.60, 0.80), regresos 3
+[   90,5s]     rápido: 250,7 m/s en (519.24, 111.25, 207.83), desde (521.90, 83.03, 211.08), dt 16,8 ms, fotograma 5268, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.59, 0.81), regresos 4
+[   94,5s]     rápido: 253,0 m/s en (519.31, 111.25, 207.80), desde (521.93, 82.53, 211.12), dt 16,7 ms, fotograma 5509, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.58, 0.82), regresos 5
+[   98,5s]     rápido: 252,8 m/s en (519.37, 111.25, 207.77), desde (521.83, 83.03, 211.17), dt 16,6 ms, fotograma 5749, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.56, 0.83), regresos 6
+[  102,5s]     rápido: 245,6 m/s en (519.44, 111.25, 207.75), desde (521.83, 82.71, 211.08), dt 16,7 ms, fotograma 5987, suelo False, guiada False, vel cc (0.00, -30.00, 0.00), mover (0.55, 0.83), regresos 7
+[  113,5s] Peñascos de la campana 4: 10 saltos, reintentos 5
+[  115,4s] Campana 4: 1 saltos, reintentos 1
+[  116,2s] A la página: recorrido en (546.64, 121.05, 241.63), saltos por atasco 0, regresos 7
+[  117,1s] ok: suelta las cuatro campanas y encuentra la página
+[  129,3s] Vuelta de la campana 4: 10 saltos, reintentos 1
+[  131,5s] De nuevo en la campana 3: 1 saltos, reintentos 1
+[  141,5s] Vuelta de la campana 3: 8 saltos, reintentos 1
+[  143,6s] De nuevo en la campana 2: 1 saltos, reintentos 1
+[  152,5s] Vuelta de la campana 2: 7 saltos, reintentos 1
+[  153,6s] De vuelta en la isla: 1 saltos, reintentos 0
+[  153,6s] ok: objetivo con las cuerdas de vuelta: «Campanario: toca la canción entera con las cuerdas de Noa (1/2)»
+[  156,1s] Al puesto de Noa: recorrido en (449.99, 96.05, 241.77), saltos por atasco 0, regresos 7
+[  156,1s] ok: las cuatro cuerdas han vuelto
+[  157,3s] A la cuerda: recorrido en (454.17, 96.05, 246.09), saltos por atasco 0, regresos 7
+[  158,4s] A la cuerda: recorrido en (453.36, 96.05, 246.01), saltos por atasco 0, regresos 7
+[  159,2s] ok: una melodía equivocada no resuelve
+[  159,7s] A la cuerda: recorrido en (449.93, 96.05, 245.20), saltos por atasco 0, regresos 7
+[  160,8s] A la cuerda: recorrido en (450.80, 96.05, 245.41), saltos por atasco 0, regresos 7
+[  161,8s] A la cuerda: recorrido en (452.42, 96.05, 245.79), saltos por atasco 0, regresos 7
+[  162,9s] A la cuerda: recorrido en (454.16, 96.05, 246.20), saltos por atasco 0, regresos 7
+[  164,5s] A la cuerda: recorrido en (449.92, 96.05, 245.20), saltos por atasco 0, regresos 7
+[  165,6s] A la cuerda: recorrido en (450.80, 96.05, 245.41), saltos por atasco 0, regresos 7
+[  168,4s] ok: la canción completa devuelve el viento
+[  169,4s] Rodeando la partitura: recorrido en (454.73, 96.05, 243.83), saltos por atasco 0, regresos 7
+[  171,1s] A Noa: recorrido en (451.17, 96.05, 233.28), saltos por atasco 0, regresos 7
+[  172,8s] ok: Noa se despide
+[  191,8s] ok: Noa ha subido
+[  191,8s] --- Reloj
+[  191,8s] ok: tras ayudar a las dos, el objetivo lleva a Eloy: «Vuelve con Eloy, a los pies del reloj»
+[  196,1s] Bajada de la escala de Noa: recorrido en (428.54, 89.29, 251.59), saltos por atasco 0, regresos 7
+[  209,7s] Ronda sur hacia la plaza: recorrido en (345.88, 88.04, 239.01), saltos por atasco 0, regresos 7
+[  217,2s] A Eloy: recorrido en (311.42, 88.03, 279.21), saltos por atasco 0, regresos 7
+[  219,2s] ok: Eloy cede la llave
+[  220,9s] A la cerradura: recorrido en (319.70, 88.00, 286.88), saltos por atasco 0, regresos 7
+[  222,3s] ok: el reloj vuelve a andar
+[  222,3s] ok: la marea está en marcha
+[  222,3s] --- Guardado
+[  222,3s] ok: el guardado automático tiene el progreso (32 de 32 banderas)
+[  222,3s] ok: el guardado tiene checkpoint: «villa»
+[  222,3s] ok: se carga la partida guardada
+[  226,1s] ok: tras cargar siguen las banderas (32)
+[  226,1s] ok: tras cargar la marea sigue en marcha
+[  226,1s] ok: tras cargar aparece en su checkpoint «villa» (está en (294.36, 88.00, 285.58))
+[  226,1s] ok: tras cargar el objetivo es el mismo: «Baja al puerto por la Puerta del Viento, al sur de la plaza»
+[  226,1s] ok: tras dar cuerda al reloj se retoma en la Piedra de la Villa
+[  226,1s] ok: la Llamada indica el camino a la Puerta del Viento (5 puntos)
+[  232,4s]     resbala True, suelo True, entrada True, mover (-0.30, -0.95), vel (0.57, 0.00, 1.27), regresos 0
+[  232,4s]   atasco en (307.12, 88.05, 265.58) hacia (306.00, 88.00, 262.00): Zona_Villa a 0,6 m, normal (0.34, 0.00, 0.94)
+[  234,7s]     resbala False, suelo True, entrada True, mover (0.81, -0.59), vel (3.20, 0.00, -2.45), regresos 0
+[  234,7s]   atasco en (307.90, 88.15, 260.48) hacia (336.00, 88.00, 240.00): Zona_Villa a 0,5 m, normal (-0.79, 0.40, 0.46)
+[  240,0s]     resbala False, suelo True, entrada True, mover (0.81, -0.59), vel (0.00, 0.00, 0.00), regresos 0
+[  240,0s]   atasco en (329.26, 87.66, 244.92) hacia (336.00, 88.00, 240.00): nada
+[  241,8s]     resbala False, suelo True, entrada True, mover (0.81, -0.59), vel (0.00, 0.00, 0.00), regresos 0
+[  241,8s]   atasco en (331.48, 87.19, 243.31) hacia (336.00, 88.00, 240.00): nada
+[  242,8s] Siguiendo la Llamada a la Puerta: recorrido en (334.23, 87.53, 241.13), saltos por atasco 4, regresos 0
+[  242,8s] --- Puerto
+[  242,8s] ok: con el reloj en marcha, el objetivo lleva a la Puerta del Viento: «Baja al puerto por la Puerta del Viento, al sur de la plaza»
+[  243,1s] A la Puerta del Viento: recorrido en (336.48, 88.04, 241.39), saltos por atasco 0, regresos 0
+[  244,1s] ok: al cruzar la Puerta del Viento el descenso empieza solo (en (334.96, 87.26, 239.38))
+[  244,1s]     rápido: 32,9 m/s en (334.96, 87.26, 239.38), desde (335.33, 87.68, 239.78), dt 16,8 ms, fotograma 14328, suelo True, guiada True, vel cc (-3.00, -2.53, -2.65), mover (0.00, 0.00), regresos 0
+[  262,6s] ok: el descenso lleva al puerto en 17,7 s y devuelve el control
+[  262,6s] ok: llega al puerto
+[  266,5s]     rápido: 16,0 m/s en (374.70, 4.36, 201.26), desde (374.43, 4.46, 201.26), dt 16,7 ms, fotograma 15657, suelo True, guiada False, vel cc (15.99, -6.18, -0.09), mover (-1.00, 0.09), regresos 0
+[  267,5s]     resbala False, suelo True, entrada True, mover (-1.00, 0.03), vel (-7.00, -0.06, 0.19), regresos 0
+[  267,5s]   atasco en (375.92, 4.09, 201.39) hacia (372.00, 4.50, 201.50): Loseta_023 a 1,7 m, normal (0.34, 0.88, -0.34)
+[  267,9s] Al mural: recorrido en (373.13, 5.42, 201.46), saltos por atasco 1, regresos 0
+[  268,1s]     rápido: 15,7 m/s en (374.26, 4.52, 201.26), desde (374.00, 4.60, 201.26), dt 16,6 ms, fotograma 15754, suelo True, guiada False, vel cc (15.69, -4.64, -0.09), mover (0.00, 0.00), regresos 0
+[  273,4s] Al eco de los estibadores: recorrido en (406.48, 4.05, 201.04), saltos por atasco 0, regresos 0
+[  274,6s] ok: lee el mural y escucha el eco
+[  274,6s] ok: Bajamar: la marea llega a la hora 0, nivel -20,0
+[  286,0s] Muelle hundido: recorrido en (398.00, -15.22, 126.29), saltos por atasco 0, regresos 0
+[  287,2s] ok: encuentra la carta en el muelle hundido
+[  298,5s] Vuelta del muelle: recorrido en (398.00, 4.07, 189.21), saltos por atasco 0, regresos 0
+[  300,9s] Al puerto: recorrido en (411.26, 4.05, 198.83), saltos por atasco 0, regresos 0
+[  300,9s] ok: Marea alta: la marea llega a la hora 2, nivel 0,8
+[  301,4s] Al borde del muelle: recorrido en (414.08, 4.05, 199.86), saltos por atasco 0, regresos 0
+[  304,6s] A la barca: 3 saltos, reintentos 0
+[  305,0s] ok: amarra la barca a la argolla
+[  314,0s] FALLO: No se puede interactuar con «escala» en (426.48, -7.05, 200.00); enfocado: nada
+[  314,5s] FALLO: con la marea bajando se sube al muelle por la escala (está en (426.48, -7.05, 200.00))
+[  325,0s] ok: Marea baja: la marea llega a la hora 0, nivel -20,0
+[  326,0s] ok: al bajar la marea, la cadena levanta la reja
+[  326,0s] Se detiene tras la etapa 6: 2 fallos
+[  326,0s] Rendimiento: media 56,3 FPS, 1 % peor 56,6 FPS, resolución 640x480
+[  326,0s]   inicio: 8,3 FPS
+[  326,0s]   Campanario: 59,3 FPS
+[  326,0s]   Reloj: 59,3 FPS
+[  326,0s]   Guardado: 56,9 FPS
+[  326,0s]   Puerto: 59,0 FPS
+[  326,0s] RESULTADO: 2 fallos
+[  326,0s]  - No se puede interactuar con «escala» en (426.48, -7.05, 200.00); enfocado: nada
+[  326,0s]  - con la marea bajando se sube al muelle por la escala (está en (426.48, -7.05, 200.00))

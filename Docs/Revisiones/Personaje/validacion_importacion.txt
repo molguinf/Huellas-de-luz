@@ -1,0 +1,38 @@
+Modelo: Assets/Personaje/Unity/Personaje_Etapa03.fbx
+Tipo de animación: Human; avatar válido: True; humanoide: True
+Huesos humanoides asignados: 22; obligatorios sin asignar: ninguno
+  Chest = Spine1
+  Head = Head
+  Hips = Hips
+  LeftFoot = LeftFoot
+  LeftHand = LeftHand
+  LeftLowerArm = LeftForeArm
+  LeftLowerLeg = LeftLeg
+  LeftShoulder = LeftShoulder
+  LeftToes = LeftToeBase
+  LeftUpperArm = LeftArm
+  LeftUpperLeg = LeftUpLeg
+  Neck = Neck
+  RightFoot = RightFoot
+  RightHand = RightHand
+  RightLowerArm = RightForeArm
+  RightLowerLeg = RightLeg
+  RightShoulder = RightShoulder
+  RightToes = RightToeBase
+  RightUpperArm = RightArm
+  RightUpperLeg = RightUpLeg
+  Spine = Spine
+  UpperChest = Spine2
+Clip Saltar_Aire: 0,542 s, bucle False, humano True, avance medio 0,257 m/s
+Clip Correr_Original: 0,667 s, bucle True, humano True, avance medio 0,000 m/s
+Clip Caminar_Original: 1,000 s, bucle True, humano True, avance medio 0,000 m/s
+Clip Idle: 5,000 s, bucle True, humano True, avance medio 0,000 m/s
+Clip Saltar: 1,708 s, bucle False, humano True, avance medio 0,000 m/s
+Clip Saltar_Aterrizar: 0,625 s, bucle False, humano True, avance medio 0,118 m/s
+Clip Correr: 0,450 s, bucle True, humano True, avance medio 0,000 m/s
+Clip Caminar: 0,633 s, bucle True, humano True, avance medio 0,000 m/s
+Prefab: Assets/Personaje/Prefabs/Protagonista.prefab; escala del modelo 1,540 (altura 1,7 m)
+Material: Universal Render Pipeline/Lit; base T_Personaje_BaseColor; normal T_Personaje_Normal; metálico/suavidad T_Personaje_MetallicSmoothness
+  Malla Brazo_L: M_Personaje
+  Malla Brazo_R: M_Personaje
+  Malla Personaje_Cuerpo: M_Personaje

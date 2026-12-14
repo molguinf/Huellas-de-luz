@@ -1,0 +1,953 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.5/staging' branch; Version is '6000.5.5f1 (d16e074b49fd) revision 13725191'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 10  (10.0.19045) 64bit Professional' Language: 'es' Physical Memory: 15573 MB
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Constanza" at "2026-11-23T18:06:54.5337096Z"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-11-23T18:06:54Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 18716, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.1.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              3796bc33350d4359a9ec27405e46a65f
+  Correlation Id:          df8194e6ec0d714c839e0667797da90f
+  External correlation Id: 8114893989370940507
+  Machine Id:              zHYJExJHtuMEYUU3QrcJgnxpwcM=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Constanza" (connect: 0.00s, validation: 0.00s, handshake: 0.36s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Constanza-notifications" at "2026-11-23T18:06:54.8936711Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4674238803063-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.37s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+-executeMethod
+HuellasDeLuz.EditorTools.RescoldoCapturas.Capturar
+-out
+Docs/Revisiones/Rescoldo/E0_2026-11-23/capturas_antes
+-logFile
+Docs/Revisiones/Rescoldo/E0_2026-11-23/log_capturas_antes.txt
+Successfully changed project path to: C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=0"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.Player connection [13236]  Target information:
+
+Player connection [13236]  * "[IP] 192.168.179.1 [Port] 55504 [Flags] 2 [Guid] 3637654292 [EditorId] 3637654292 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [13236]  * "[IP] 192.168.216.1 [Port] 55504 [Flags] 2 [Guid] 3637654292 [EditorId] 3637654292 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [13236]  * "[IP] 192.168.56.1 [Port] 55504 [Flags] 2 [Guid] 3637654292 [EditorId] 3637654292 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [13236]  * "[IP] 10.254.13.166 [Port] 55504 [Flags] 2 [Guid] 3637654292 [EditorId] 3637654292 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [13236] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [13236] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-27484" after 1.0 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Refreshing native plugins compatible for Editor in 2.48 ms, found 0 plugins.
+Initialize engine version: 6000.5.5f1 (d16e074b49fd)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.1]
+    Renderer:        Intel(R) UHD Graphics 620 (ID=0x3ea0)
+    Vendor:          Intel
+    VRAM:            7786 MB
+    App VRAM Budget: 7141 MB
+    Driver:          30.0.101.1338
+    Unified Memory Architecture
+    Cache Coherent UMA
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56484
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.008224 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.453 seconds
+Domain Reload Profiling: 3681ms
+	BeginReloadAssembly (761ms)
+		CreateAndSetChildDomain (15ms)
+	RebuildCommonClasses (21ms)
+	RebuildNativeTypeToScriptingClass (74ms)
+	initialDomainReloadingComplete (272ms)
+	LoadAllAssembliesAndSetupDomain (1089ms)
+		LoadAssemblies (727ms)
+		AnalyzeDomain (806ms)
+			TypeCache.Refresh (802ms)
+				TypeCache.ScanAssembly (749ms)
+	FinalizeReload (1463ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (7ms)
+			BeforeProcessingInitializeOnLoad (333ms)
+			ProcessInitializeOnLoadAttributes (322ms)
+			ProcessInitializeOnLoadMethodAttributes (537ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 62 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.navigation@2.0.14 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b)
+    com.unity.cinemachine@3.1.7 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.cinemachine@f3f96bcb59af)
+    com.unity.collab-proxy@2.13.3 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.collab-proxy@4f3be89e8675)
+    com.unity.ide.rider@3.0.38 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.19.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.inputsystem@21a28c3a6c83)
+    com.unity.probuilder@6.1.4 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.probuilder@7ffe746297d0)
+    com.unity.terrain-tools@5.3.3 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.terrain-tools@7c2b357ea7bd)
+    com.unity.timeline@1.8.12 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.timeline@8cd8509afae5)
+    com.unity.visualscripting@1.9.11 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.visualscripting@8bed5ad90189)
+    com.unity.settings-manager@2.1.1 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+    com.unity.splines@2.9.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.splines@e6e1d5900acc)
+    com.unity.searcher@4.9.4 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.searcher@d45a78918735)
+    com.unity.burst@1.8.29 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.burst@6bb9aca3ef38)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.test-framework.performance@3.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.test-framework.performance@8b56083ec0f0)
+  Built-in packages:
+    com.unity.multiplayer.center@1.0.1 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.multiplayer.center@b860850997d0)
+    com.unity.render-pipelines.universal@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.render-pipelines.universal@040461d037aa)
+    com.unity.test-framework@1.7.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.test-framework@1405238725ab)
+    com.unity.ugui@2.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ugui@f2d87ebaaa32)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ext.nunit@44f7d31723bd)
+    com.unity.render-pipelines.core@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.render-pipelines.core@b19a46951e65)
+    com.unity.shadergraph@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.shadergraph@8d7376ec43ee)
+    com.unity.render-pipelines.universal-config@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.render-pipelines.universal-config@fdda01c80fe3)
+    com.unity.collections@6.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.collections@a43cabe808ca)
+    com.unity.mathematics@1.4.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.mathematics@981956d94fb6)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.05 seconds
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:80
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping - 200 - application/grpc 1089.8442ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+DisplayProgressbar: Compiling Scripts
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll" in favor of "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll"
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil, Version=0.11.6.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst@6bb9aca3ef38\Unity.Burst.CodeGen\Unity.Burst.Cecil.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Mono.Cecil, Version=0.11.5.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors - 200 - application/grpc 715.9841ms
+ExitCode: 4 Duration: 4s216ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aE-inputdata.json
+[ 849/1090  2s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (3.97 seconds), 1 items updated, 848 evaluated
+Starting: C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\netcorerun\netcorerun.exe "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aE.dag.json" "Library/Bee/1900b0aE-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+ExitCode: 0 Duration: 6s951ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Current configuration matches the requested one, skipping
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors - 200 - application/grpc 7.1935ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll, with 142 defines and 349 references
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 140 defines and 371 references
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Jobs.CodeGen.JobsILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Jobs.CodeGen.JobsILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Collections, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with Library\Bee\artifacts\1900b0aE.dag\Unity.Collections.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved UnityEditor.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Managed\UnityEngine\UnityEditor.CoreModule.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Managed\UnityEngine\UnityEngine.CoreModule.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Scripting, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Managed\UnityEngine\Unity.Scripting.dll
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil.Rocks, Version=0.11.6.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst@6bb9aca3ef38\Unity.Burst.CodeGen\Unity.Burst.Cecil.Rocks.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly - 200 - application/grpc 2730.1772ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly - 200 - application/grpc 3018.3199ms
+ExitCode: 0 Duration: 6s612ms
+Finished compiling graph: 1094 nodes, 21680 flattened edges (17986 ToBuild, 172 ToUse), maximum node priority 1195
+[ 849/1090  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[1084/1090  3s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 140 defines and 371 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[1086/1090  4s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll, with 142 defines and 349 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[1088/1090  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[1089/1090  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+*** Tundra build success (6.52 seconds), 5 items updated, 1090 evaluated
+AssetDatabase: script compilation time: 23.109037s
+Begin MonoManager ReloadAssembly
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 4.14 ms, found 4 plugins.
+Native extension for WindowsStandalone target not found
+Refreshing native plugins compatible for Editor in 5.53 ms, found 4 plugins.
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Huellas de luz
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in 12.097 seconds
+Domain Reload Profiling: 17218ms
+	BeginReloadAssembly (1421ms)
+		DisableScriptedObjects (165ms)
+		CreateAndSetChildDomain (279ms)
+	RebuildCommonClasses (80ms)
+	RebuildNativeTypeToScriptingClass (160ms)
+	initialDomainReloadingComplete (465ms)
+	LoadAllAssembliesAndSetupDomain (2993ms)
+		LoadAssemblies (2265ms)
+		AnalyzeDomain (1003ms)
+			TypeCache.Refresh (668ms)
+				TypeCache.ScanAssembly (631ms)
+			BuildScriptInfoCaches (296ms)
+			ResolveRequiredComponents (31ms)
+	FinalizeReload (12100ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (6ms)
+			BeforeProcessingInitializeOnLoad (421ms)
+			ProcessInitializeOnLoadAttributes (8189ms)
+			ProcessInitializeOnLoadMethodAttributes (1831ms)
+			AfterProcessingInitializeOnLoad (29ms)
+		AwakeInstancesAfterBackupRestoration (277ms)
+Importing 'GUID: 1142bbad8b9e8c44c83a9775ff120d37 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceRays.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.05 seconds
+
+Compiling Ray Tracing Shader "TraceRays.urtshader", keywords = <no keywords>
+    finished in 0.04 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1142bbad8b9e8c44c83a9775ff120d37' -> (Import Result ID: '2d1f910dc27af3565eaaf3cd5a801b61') in 0.307 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c58909d2322aecc6d3fd27d248db8548 DependenciesID=c4b135e149f54114cfabd7dba00ebfcc StaticDependenciesID=83382896bf2194e2afb7a814a9f914cd 
+Importing 'GUID: d19f4f8a13b6edb48b986a47ec96402e - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapShadowMaskIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapShadowMaskIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: d19f4f8a13b6edb48b986a47ec96402e' -> (Import Result ID: '63a4d35e2925525044adc19ccb6cf00c') in 0.094 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=91839dffe84122f474848dca634c7389 DependenciesID=ddcce9c6028b7794d18daf0ef407ba43 StaticDependenciesID=14c19d6e640993fbe77b1f068828bf12 
+Importing 'GUID: 737a1597422c12547a8714d76a9406ec - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferDebug.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapGBufferDebug.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 737a1597422c12547a8714d76a9406ec' -> (Import Result ID: 'e930bde4d0ad5af7a8175ff424de52e6') in 0.054 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b43c1b97a43ed0b7a8857db2f4b7f6bf DependenciesID=29e3210783f8a5553054f326e0cbe322 StaticDependenciesID=8d11f009385b3a4cea3b53c3339efefb 
+Importing 'GUID: f32463968f29423cad25aee15a14b9f1 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/PunctualLightSampling.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "PunctualLightSampling.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: f32463968f29423cad25aee15a14b9f1' -> (Import Result ID: '0ad2730c83f936fe4447b0913b9653bd') in 0.065 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=643828bc328644da2c4d91bd3fad835c DependenciesID=e03618ffd24ba3b2b91bc5a6c05ca4a6 StaticDependenciesID=fae2d39a41418b21bab2b70cd0d272f0 
+Importing 'GUID: 1451d029813b192429211be28181beab - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapNormalIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapNormalIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1451d029813b192429211be28181beab' -> (Import Result ID: 'c000ba0f3db47e6a7be47ad02ac40dbc') in 0.054 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5ec2949dbec75e057090cfee5077c931 DependenciesID=e677518bb56d34754ba1f49e0c386d25 StaticDependenciesID=6695b2a8ac591a9580bdd3907887ec37 
+Importing 'GUID: 94a070d33e408384bafc1dea4a565df9 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/RenderingLayerMask/TraceRenderingLayerMask.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceRenderingLayerMask.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 94a070d33e408384bafc1dea4a565df9' -> (Import Result ID: 'c2869d0e8bea8cc8a66f23bd82924949') in 0.041 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6eddd7a0e0244cc86ce371c0eceefbe9 DependenciesID=a5eba32b26b7cab61fe596d0ebe96d29 StaticDependenciesID=76c56abbfe1dea1698b482e1c311a1b3 
+Importing 'GUID: 94a39d12848d8d64ca962a72b74e7c50 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/Estimation.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "Estimation.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 94a39d12848d8d64ca962a72b74e7c50' -> (Import Result ID: '1d6d44239d0d1ade2482edee4d76172c') in 0.034 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b8a59235e70973d1d42af4f76d2fbbcf DependenciesID=885d2fc202075a6125cbaefe97334e65 StaticDependenciesID=3d83c90598d39b20511fc2d468edef81 
+Importing 'GUID: 6513c3b892e933c4f8d00c19d5c47532 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceTransparentRays.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceTransparentRays.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 6513c3b892e933c4f8d00c19d5c47532' -> (Import Result ID: '4be709d94377a230ef388df3d8443a15') in 0.018 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5063fcd4913fb6e33e983eac1749e2b7 DependenciesID=b0d002937add1115932eeb2778399c66 StaticDependenciesID=8372fb0bb36e1468fa9601c49a86d0e6 
+Importing 'GUID: 7624adbeb148b5c48ab5ab660cc2602a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapIndirectIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapIndirectIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 7624adbeb148b5c48ab5ab660cc2602a' -> (Import Result ID: 'b06363f92af6951a1a1d0b69012d599a') in 0.053 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c6c3285be54a0d8443a40bf62a2d0d1b DependenciesID=883f6c63a7187486175627f4da776f5c StaticDependenciesID=67a45332e0f51102f9bb9c93a750d036 
+Importing 'GUID: e9f4de6d1e07fb94f9a60d35b618f724 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapGBufferIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: e9f4de6d1e07fb94f9a60d35b618f724' -> (Import Result ID: '7a1ed478832dad27d67d6bfc297e1ea9') in 0.033 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=48b210df0b08077cefae766cae973c0d DependenciesID=1b37867077b6fa3482cd9ac07f165073 StaticDependenciesID=8b26c93a6e3373b36ba430a420b17d9a 
+Importing 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/DynamicGI/DynamicGISkyOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "DynamicGISkyOcclusion.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d' -> (Import Result ID: '8a6c20e4a2bab15df198abdae9e65509') in 0.031 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1fb8875f1c0571e2c0780816229285ca DependenciesID=1125bd498f74120485c7d0f6c2f34425 StaticDependenciesID=41b936436a30154af8a3b61f441fd564 
+Importing 'GUID: 5bbebdef5916845478fcef13fa10d89f - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapDirectIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5bbebdef5916845478fcef13fa10d89f' -> (Import Result ID: '75e79f281570e80313c7618d21f1d18c') in 0.047 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6b6d51fdf9e7e54ea3e63b7c6339465e DependenciesID=7a0b16968bc5d12d2dc47945b76e7c27 StaticDependenciesID=49e7ce722dcdec23942b360d8297bad5 
+Importing 'GUID: fbc59f55df2416344b008dc23753cae2 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceRaysAndFetchAttributes.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceRaysAndFetchAttributes.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: fbc59f55df2416344b008dc23753cae2' -> (Import Result ID: '2fddab8130112cf335624a254980b95a') in 0.027 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2ff13821d4009d8ce6893c976adfd007 DependenciesID=9a11e2c7b0df8019ef578e1efdf686fa StaticDependenciesID=8530ce6573ae9a6cd0b7e3b83f0a29ad 
+Importing 'GUID: 1c410815c01ce1d4d82c645c0cd45747 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapAOIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapAOIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1c410815c01ce1d4d82c645c0cd45747' -> (Import Result ID: '0a1dda2ce8a93048da26e1aceee07c31') in 0.057 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0b5ea4792acbd0c37bfd389e8c199852 DependenciesID=b12229389c1df8b4b4ee27a187ec0f0c StaticDependenciesID=750dfd3ce8976c275bbe79cdc0d3127f 
+Importing 'GUID: 2c32233d92a2d0745930664c087c5c9a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationValidity.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationValidity.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 2c32233d92a2d0745930664c087c5c9a' -> (Import Result ID: '784f4a4470a17c87c4af716382b2c3e4') in 0.043 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7ebe089d0ffcd4be9252d34d1968a5e4 DependenciesID=99ea0385bc832056fdb17920c3a2c68a StaticDependenciesID=29b4a31e24ae88c796e0b3135dc8eb9b 
+Importing 'GUID: ace95ac84e213794891b4bd7c9b3c158 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapValidityIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapValidityIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: ace95ac84e213794891b4bd7c9b3c158' -> (Import Result ID: '57a0f63e8732a364c410977a0aeeb526') in 0.055 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9a99d1064b652867682ed6c59e0776bf DependenciesID=9db3a960788b896f7462dfc1da6002d3 StaticDependenciesID=ba52e4c5fecd98843b40eedfc4866f08 
+Importing 'GUID: 5ecdabd800f05984696f22ba95284516 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationIndirect.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationIndirect.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5ecdabd800f05984696f22ba95284516' -> (Import Result ID: 'd4c91d112308d7bda3f413dca62f2b3c') in 0.067 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=10fea30c0b44ef6b3386df86257a0f19 DependenciesID=d6090ad024cfa4cdbccd01aa832acdd5 StaticDependenciesID=e2c127f94ccdcb83ca23463fb1f2a2e5 
+Importing 'GUID: 6e0b547bab30a804c8123974120d583f - Path: Packages/com.unity.render-pipelines.core/Tests/Runtime/PathTracing/PathIteratorTest.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "PathIteratorTest.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 6e0b547bab30a804c8123974120d583f' -> (Import Result ID: 'd4eef331d284e2f16e34c4022bd1e92f') in 0.069 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ffead2321e6d3a44731664783b82b74b DependenciesID=78ff7a46d2dbc60c83662701dc01e1da StaticDependenciesID=109768bf87f2aa9106ce5a61082f1a11 
+Importing 'GUID: de3013e16d99f2746ab1735ec06a660b - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationOcclusion.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: de3013e16d99f2746ab1735ec06a660b' -> (Import Result ID: '03a91d64ea9cc8878b06e0cab838237d') in 0.061 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5069af5c5ba5b24094fe56a0b9b30d4c DependenciesID=63f8b477464dc787ece362c1582a8d2e StaticDependenciesID=b27c26bc9001d433eb4742192dec8cdb 
+Importing 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationDirect.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationDirect.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c' -> (Import Result ID: '236987c13017ddc2bac180f2bdc7b6fc') in 0.063 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4fbd4217c4c2720aab831197e9b3e14a DependenciesID=7e64ba1dfb7ec67d25ed3285102e1c41 StaticDependenciesID=9976b23c91526db98b62402ee2637b09 
+Importing 'GUID: ff2cbab5da58bf04d82c5f34037ed123 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/VirtualOffset/TraceVirtualOffset.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceVirtualOffset.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: ff2cbab5da58bf04d82c5f34037ed123' -> (Import Result ID: '585faaeb885eca94e2938f42dde047b1') in 0.046 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6689179ce6f027668135ceed2a1c40d3 DependenciesID=44da1f771f791c20db9f3a3afc2034b1 StaticDependenciesID=bb01cef5f5bbfce7bb5614b4f3a2af7b 
+Starting new worker id: 0 with log in C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz/Logs/AssetImportWorkerHW0.log
+Refreshing native plugins compatible for Editor in 16.49 ms, found 4 plugins.
+
+Asset Pipeline Refresh (id=407eb8463443af34fa3d7c7fe9370925): Total: 47.336 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=21 (actual=21, local cache=0, cache server=0)
+		Asset DB Process Time: managed=10 ms, native=15719 ms
+		Asset DB Callback time: managed=1537 ms, native=857 ms
+		Scripting: domain reloads=1, domain reload time=5580 ms, compile time=23116 ms, other=514 ms
+		Project Asset Count: scripts=1561, non-scripts=3558
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 71.091ms
+	ApplyChangesToAssetFolders: 2.440ms
+	Scan: 526.214ms
+	Collect global state as custom dependencies: 10.992ms
+	CategorizeScriptCompilationAssets: 246.934ms
+	ProcessAssetsWithTransientArtifactChanges: 270.115ms
+	CategorizeAssets: 192.048ms
+	CompileScripts: 23115.774ms
+	ImportOutOfDateAssets: 13751.587ms (12155.651ms without children)
+		ImportManagerImport: 1361.818ms (4.775ms without children)
+			UpdateCategorizedAssets: 7.877ms
+		ReloadNativeAssets: 0.073ms
+		UnloadImportedAssets: 2.330ms
+		ReloadImportedAssets: 6.668ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.249ms
+		ImportSchedulerStart: 229.444ms
+	PostProcessAllAssets: 2303.980ms
+		RaytracingShaderImportPostprocess 378.863ms
+		ComputeShaderImportPostprocess 370.393ms
+		VCAutoAddAssetPostprocess 6.818ms
+		XRBuildSystem.XRAssetImported 3.148ms
+		ShaderAssetModifiedCallback 0.223ms
+		PostProcessCallbackCreateDeferredMaterials 0.171ms
+		SpeedTreeImporter.PostprocessAllAssets 0.157ms
+		AssemblyValidation.PostprocessAllAssets 0.103ms
+		BlockShaderImporter.PostprocessAllAssets 0.094ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.082ms
+		MonoPostProcessAllAssets: 1537.982ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 597.604ms
+			AssetPostprocessor.OnPostprocessAllAssets 501.919ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 75.297ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 68.447ms
+			SyncVS.PostprocessSyncProject 26.213ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 15.641ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 13.472ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 10.807ms
+			AssetChangedListener.OnPostprocessAllAssets 9.648ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 8.675ms
+			MaterialPostprocessor.OnPostprocessAllAssets 6.034ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 5.355ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 5.276ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 4.814ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 4.253ms
+			PostProcessor.OnPostprocessAllAssets 4.072ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 3.694ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 3.062ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 3.040ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 2.505ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 2.406ms
+			SamplePostprocessor.OnPostprocessAllAssets 2.161ms
+			TerrainToolsPostprocessor.OnPostprocessAllAssets 2.104ms
+			AssetEvents.OnPostprocessAllAssets 2.095ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 2.083ms
+			CinemachineSettings.OnPostprocessAllAssets 2.020ms
+			SampleDependencyImporterPostProcessor.OnPostprocessAllAssets 1.992ms
+			AssetReloadNotifier.OnPostprocessAllAssets 1.856ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 1.841ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 1.727ms
+			DomainReloadProcessor.OnPostprocessAllAssets 1.407ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 1.229ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 1.221ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.990ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.905ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.705ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.703ms
+	PostAssetChangesProfiler: 27.792ms
+	UnloadStreamsBegin: 10.514ms
+	PersistCurrentRevisions: 1.748ms
+	GenerateScriptTypeHashes: 5.013ms
+	GenerateScriptTypeSerializationHashes: 8.710ms
+	Untracked: 6784.703ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 9.983ms
+Initializing Unity extensions:
+Unloading 58 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 7689 unused Assets / (11.6 MB). Loaded Objects now: 8628.
+Memory consumption went from 465.2 MB to 453.6 MB.
+Total: 76.093200 ms (FindLiveObjects: 2.982300 ms CreateObjectMapping: 15.751000 ms MarkObjects: 31.356500 ms  DeleteObjects: 25.994900 ms)
+
+Opening scene 'Assets/00_Scenes/Mundo2_Rescoldo.unity'
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/00_Scenes/Mundo2_Rescoldo.unity'
+	Deserialize:            66.811 ms
+	Integration:            2149.287 ms
+	Integration of assets:  0.449 ms
+	Thread Wait Time:       0.021 ms
+	Total Operation Time:   2216.569 ms
+[Licensing::Client] Successfully resolved entitlement details
+Unloading 3 unused Assets / (2.9 KB). Loaded Objects now: 9211.
+Memory consumption went from 485.3 MB to 485.3 MB.
+Total: 33.494300 ms (FindLiveObjects: 1.438700 ms CreateObjectMapping: 4.997100 ms MarkObjects: 26.955600 ms  DeleteObjects: 0.100300 ms)
+
+Captura: Docs/Revisiones/Rescoldo/E0_2026-11-23/capturas_antes\01_llegada.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.CaptureTools:Render (UnityEngine.Camera,string,int,int) (at Assets/01_Scripts/Editor/CaptureTools.cs:108)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Foto (UnityEngine.Camera,string,string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:79)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Capturar () (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:58)
+
+(Filename: Assets/01_Scripts/Editor/CaptureTools.cs Line: 108)
+
+Captura: Docs/Revisiones/Rescoldo/E0_2026-11-23/capturas_antes\02_ojos_hacia_la_fragua.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.CaptureTools:Render (UnityEngine.Camera,string,int,int) (at Assets/01_Scripts/Editor/CaptureTools.cs:108)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Foto (UnityEngine.Camera,string,string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:79)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Capturar () (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:60)
+
+(Filename: Assets/01_Scripts/Editor/CaptureTools.cs Line: 108)
+
+Captura: Docs/Revisiones/Rescoldo/E0_2026-11-23/capturas_antes\03_ojos_hacia_la_escala.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.CaptureTools:Render (UnityEngine.Camera,string,int,int) (at Assets/01_Scripts/Editor/CaptureTools.cs:108)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Foto (UnityEngine.Camera,string,string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:79)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Capturar () (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:61)
+
+(Filename: Assets/01_Scripts/Editor/CaptureTools.cs Line: 108)
+
+Captura: Docs/Revisiones/Rescoldo/E0_2026-11-23/capturas_antes\04_tele_escala_rota.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.CaptureTools:Render (UnityEngine.Camera,string,int,int) (at Assets/01_Scripts/Editor/CaptureTools.cs:108)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Foto (UnityEngine.Camera,string,string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:79)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Capturar () (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:62)
+
+(Filename: Assets/01_Scripts/Editor/CaptureTools.cs Line: 108)
+
+Captura: Docs/Revisiones/Rescoldo/E0_2026-11-23/capturas_antes\05_tele_puerta.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.CaptureTools:Render (UnityEngine.Camera,string,int,int) (at Assets/01_Scripts/Editor/CaptureTools.cs:108)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Foto (UnityEngine.Camera,string,string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:79)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Capturar () (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:63)
+
+(Filename: Assets/01_Scripts/Editor/CaptureTools.cs Line: 108)
+
+Captura: Docs/Revisiones/Rescoldo/E0_2026-11-23/capturas_antes\06_guardian.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.CaptureTools:Render (UnityEngine.Camera,string,int,int) (at Assets/01_Scripts/Editor/CaptureTools.cs:108)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Foto (UnityEngine.Camera,string,string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:79)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Capturar () (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:64)
+
+(Filename: Assets/01_Scripts/Editor/CaptureTools.cs Line: 108)
+
+Captura: Docs/Revisiones/Rescoldo/E0_2026-11-23/capturas_antes\07_llano_y_sentados.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.CaptureTools:Render (UnityEngine.Camera,string,int,int) (at Assets/01_Scripts/Editor/CaptureTools.cs:108)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Foto (UnityEngine.Camera,string,string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:79)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Capturar () (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:65)
+
+(Filename: Assets/01_Scripts/Editor/CaptureTools.cs Line: 108)
+
+Captura: Docs/Revisiones/Rescoldo/E0_2026-11-23/capturas_antes\08_hacia_el_sur_brecha.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.CaptureTools:Render (UnityEngine.Camera,string,int,int) (at Assets/01_Scripts/Editor/CaptureTools.cs:108)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Foto (UnityEngine.Camera,string,string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:79)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Capturar () (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:66)
+
+(Filename: Assets/01_Scripts/Editor/CaptureTools.cs Line: 108)
+
+Captura: Docs/Revisiones/Rescoldo/E0_2026-11-23/capturas_antes\09_escala_general.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.CaptureTools:Render (UnityEngine.Camera,string,int,int) (at Assets/01_Scripts/Editor/CaptureTools.cs:108)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Foto (UnityEngine.Camera,string,string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:79)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Capturar () (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:67)
+
+(Filename: Assets/01_Scripts/Editor/CaptureTools.cs Line: 108)
+
+Worker ready: AssetImportWorkerHW0 0
+Captura: Docs/Revisiones/Rescoldo/E0_2026-11-23/capturas_antes\10_ojo_cerca.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.CaptureTools:Render (UnityEngine.Camera,string,int,int) (at Assets/01_Scripts/Editor/CaptureTools.cs:108)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Foto (UnityEngine.Camera,string,string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:79)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Capturar () (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:68)
+
+(Filename: Assets/01_Scripts/Editor/CaptureTools.cs Line: 108)
+
+RESCOLDO capturas en C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Docs\Revisiones\Rescoldo\E0_2026-11-23\capturas_antes
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoCapturas:Capturar () (at Assets/01_Scripts/Editor/RescoldoCapturas.cs:70)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoCapturas.cs Line: 70)
+
+MonoPathRemapper: Attempts to remap: 25593; Successful remaps: 210
+Serialized file version minimum: 23, current 23
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Constanza-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Constanza channel disconnected successfully.
+Worker process still running after shutdown timeout - Worker ID: 0, Name: AssetImportWorkerHW0
+Waited for 1 workers to exit gracefully, force killed 1 workers
+WorkerManagerASIO did not receive session closed signal from shut down worker (0/1 closed)
+Lingering sessions upon destruction of worker manager
+
+=================================================================
+	Native Crash Reporting
+=================================================================
+Got a UNKNOWN while executing native code. This usually indicates
+a fatal error in the mono runtime or one of the native libraries 
+used by your application.
+=================================================================
+
+=================================================================
+	Managed Stacktrace:
+=================================================================
+	  at <unknown> <0xffffffff>
+	  at UnityEditor.EditorApplication:Exit <0x00069>
+	  at HuellasDeLuz.EditorTools.RescoldoCapturas:Capturar <0x027e2>
+	  at System.Object:runtime_invoke_void <0x00084>
+=================================================================
+Crash!!!
+SymInit: Symbol-SearchPath: 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/Mono;.;C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz;C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\BurstCache\JIT;C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor;C:\Windows;C:\Windows\system32;', symOptions: 534, UserName: 'Constanza'
+OS-Version: 10.0.0
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Unity.exe:Unity.exe (00007FF679270000), size: 290816 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6000.5.5.28167
+C:\Windows\SYSTEM32\ntdll.dll:ntdll.dll (00007FFFCD0D0000), size: 2064384 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Program Files\AVG\Antivirus\aswhook.dll:aswhook.dll (00007FFFB3DE0000), size: 135168 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 26.11.11250.0
+C:\Windows\System32\KERNEL32.DLL:KERNEL32.DLL (00007FFFCC430000), size: 794624 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5915
+C:\Windows\System32\KERNELBASE.dll:KERNELBASE.dll (00007FFFCAB00000), size: 3104768 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6280
+C:\Windows\System32\USER32.dll:USER32.dll (00007FFFCBF30000), size: 1708032 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Windows\System32\win32u.dll:win32u.dll (00007FFFCAE00000), size: 139264 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Windows\System32\GDI32.dll:GDI32.dll (00007FFFCCFC0000), size: 176128 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6157
+C:\Windows\System32\gdi32full.dll:gdi32full.dll (00007FFFCA7E0000), size: 1150976 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6157
+C:\Windows\System32\msvcp_win.dll:msvcp_win.dll (00007FFFCAE30000), size: 643072 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\System32\ucrtbase.dll:ucrtbase.dll (00007FFFCAA00000), size: 1048576 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\System32\IMM32.DLL:IMM32.DLL (00007FFFCCD20000), size: 192512 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6157
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Unity.dll:Unity.dll (00007FFEC3810000), size: 98902016 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6000.5.5.28167
+C:\Windows\System32\ADVAPI32.dll:ADVAPI32.dll (00007FFFCC970000), size: 724992 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6328
+C:\Windows\System32\msvcrt.dll:msvcrt.dll (00007FFFCCFF0000), size: 647168 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 7.0.19041.3636
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\OpenRL.dll:OpenRL.dll (0000000180000000), size: 12779520 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.5.0.2907
+C:\Windows\System32\sechost.dll:sechost.dll (00007FFFCCE60000), size: 651264 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6328
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\libfbxsdk.dll:libfbxsdk.dll (00007FFEF3890000), size: 8019968 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 2020.3.7.0
+C:\Windows\System32\RPCRT4.dll:RPCRT4.dll (00007FFFCBC90000), size: 1179648 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6280
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\SketchUpAPI.dll:SketchUpAPI.dll (00007FFEE46C0000), size: 24559616 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 26.0.0.0
+C:\Windows\System32\bcrypt.dll:bcrypt.dll (00007FFFCB0C0000), size: 159744 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5369
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\s3tcompress.dll:s3tcompress.dll (00007FFF8BD10000), size: 180224 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\System32\SETUPAPI.dll:SETUPAPI.dll (00007FFFCC500000), size: 4653056 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\System32\ole32.dll:ole32.dll (00007FFFCC290000), size: 1224704 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5915
+C:\Windows\System32\cfgmgr32.dll:cfgmgr32.dll (00007FFFCA900000), size: 319488 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3996
+C:\Windows\System32\SHELL32.dll:SHELL32.dll (00007FFFCB510000), size: 7798784 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Windows\System32\combase.dll:combase.dll (00007FFFCB100000), size: 3489792 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\etccompress.dll:etccompress.dll (00007FFEF51A0000), size: 5070848 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\System32\shcore.dll:shcore.dll (00007FFFCCDB0000), size: 708608 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\ispc_texcomp.dll:ispc_texcomp.dll (00007FFF62D80000), size: 1826816 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\System32\SHLWAPI.dll:SHLWAPI.dll (00007FFFCCF00000), size: 372736 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6392
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\compress_bc7e.dll:compress_bc7e.dll (00007FFF60630000), size: 1433600 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\System32\CRYPT32.dll:CRYPT32.dll (00007FFFCAED0000), size: 1429504 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6157
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\WinPixEventRuntime.dll:WinPixEventRuntime.dll (00007FFFAE7C0000), size: 57344 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.0.2403.8001
+C:\Windows\System32\WS2_32.dll:WS2_32.dll (00007FFFCC3C0000), size: 438272 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\umbraoptimizer64.dll:umbraoptimizer64.dll (00007FFF5EBC0000), size: 1187840 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\SYSTEM32\MSVCP140.dll:MSVCP140.dll (00007FFFA91F0000), size: 643072 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 14.51.36247.0
+C:\Windows\System32\WINTRUST.dll:WINTRUST.dll (00007FFFCA760000), size: 471040 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Windows\System32\OLEAUT32.dll:OLEAUT32.dll (00007FFFCBE60000), size: 839680 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\VCRUNTIME140.dll:VCRUNTIME140.dll (00007FFFAAD10000), size: 180224 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 14.51.36247.0
+C:\Windows\SYSTEM32\VCRUNTIME140_1.dll:VCRUNTIME140_1.dll (00007FFFA91E0000), size: 49152 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 14.51.36247.0
+C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.6456_none_60b8a6cb71f64256\COMCTL32.dll:COMCTL32.dll (00007FFFB7E70000), size: 2732032 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.10.19041.6456
+C:\Windows\SYSTEM32\d3d12.dll:d3d12.dll (00007FFFC1B20000), size: 151552 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\dwmapi.dll:dwmapi.dll (00007FFFC8170000), size: 188416 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6157
+C:\Windows\SYSTEM32\d3d11.dll:d3d11.dll (00007FFFC32B0000), size: 2506752 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\dxgi.dll:dxgi.dll (00007FFFC8FA0000), size: 1007616 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\HID.DLL:HID.DLL (00007FFFC8F40000), size: 53248 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\SketchUpCommonPreferences.dll:SketchUpCommonPreferences.dll (00007FFF8A1E0000), size: 708608 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 26.0.0.0
+C:\Windows\SYSTEM32\IPHLPAPI.DLL:IPHLPAPI.DLL (00007FFFC9B40000), size: 241664 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\VERSION.dll:VERSION.dll (00007FFFC62A0000), size: 40960 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\MSVCP100.dll:MSVCP100.dll (0000000060CB0000), size: 622592 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.40219.325
+C:\Windows\SYSTEM32\MSVCR100.dll:MSVCR100.dll (0000000060BD0000), size: 860160 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.40219.325
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\embree.dll:embree.dll (00007FFEE36D0000), size: 16711680 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 2.14.0.0
+C:\Windows\SYSTEM32\dbghelp.dll:dbghelp.dll (00007FFFBEE90000), size: 2101248 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5848
+C:\Windows\SYSTEM32\OPENGL32.dll:OPENGL32.dll (00007FFF71FE0000), size: 1212416 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\MSVCP140_CODECVT_IDS.dll:MSVCP140_CODECVT_IDS.dll (00007FFFAE6B0000), size: 28672 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 14.51.36247.0
+C:\Windows\SYSTEM32\WINMM.dll:WINMM.dll (00007FFFABE10000), size: 159744 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\WINHTTP.dll:WINHTTP.dll (00007FFFC6EC0000), size: 1089536 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\GLU32.dll:GLU32.dll (00007FFF71F70000), size: 180224 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\NativeProxyHelper.dll:NativeProxyHelper.dll (00007FFF5D1B0000), size: 1789952 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\SYSTEM32\WSOCK32.dll:WSOCK32.dll (00007FFFB4300000), size: 36864 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.1
+C:\Windows\SYSTEM32\kernel.appcore.dll:kernel.appcore.dll (00007FFFC8570000), size: 73728 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3758
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\tbb.dll:tbb.dll (00007FFF8AC90000), size: 303104 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 2020.3.2022.1111
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\FreeImage.dll:FreeImage.dll (0000020E50330000), size: 5332992 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 3.18.0.0
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\OpenRL_pthread.dll:OpenRL_pthread.dll (0000020E50850000), size: 61440 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 2.9.0.0
+C:\Windows\SYSTEM32\MSWSOCK.DLL:MSWSOCK.DLL (00007FFFC9E90000), size: 434176 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5915
+C:\Windows\SYSTEM32\MSASN1.dll:MSASN1.dll (00007FFFCA4B0000), size: 73728 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\System32\bcryptprimitives.dll:bcryptprimitives.dll (00007FFFCB030000), size: 532480 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5007
+C:\Windows\system32\uxtheme.dll:uxtheme.dll (00007FFFC7F90000), size: 647168 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\windows.storage.dll:windows.storage.dll (00007FFFC8790000), size: 8015872 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Windows\SYSTEM32\Wldp.dll:Wldp.dll (00007FFFCA0B0000), size: 176128 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\profapi.dll:profapi.dll (00007FFFCA690000), size: 147456 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6033
+C:\Windows\System32\clbcatq.dll:clbcatq.dll (00007FFFCBDB0000), size: 692224 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 2001.12.10941.16384
+C:\Windows\SYSTEM32\CRYPTSP.dll:CRYPTSP.dll (00007FFFCA410000), size: 98304 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5856
+C:\Windows\system32\rsaenh.dll:rsaenh.dll (00007FFFC9760000), size: 229376 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6093
+C:\Windows\system32\IconCodecService.dll:IconCodecService.dll (00007FFF8D3A0000), size: 36864 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.1
+C:\Windows\SYSTEM32\CRYPTBASE.dll:CRYPTBASE.dll (00007FFFCA020000), size: 49152 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\WindowsCodecs.dll:WindowsCodecs.dll (00007FFFC7D90000), size: 1794048 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Windows\system32\wbem\wbemprox.dll:wbemprox.dll (00007FFF99A80000), size: 69632 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4474
+C:\Windows\SYSTEM32\wbemcomn.dll:wbemcomn.dll (00007FFF9E950000), size: 589824 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\System32\imagehlp.dll:imagehlp.dll (00007FFFCB460000), size: 118784 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\System32\netprofm.dll:netprofm.dll (00007FFFC7100000), size: 258048 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4355
+C:\Windows\System32\npmproxy.dll:npmproxy.dll (00007FFFB81A0000), size: 65536 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4239
+C:\Windows\system32\wbem\wbemsvc.dll:wbemsvc.dll (00007FFF98B90000), size: 81920 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4474
+C:\Windows\system32\wbem\fastprox.dll:fastprox.dll (00007FFF98BB0000), size: 1097728 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\amsi.dll:amsi.dll (00007FFF98350000), size: 126976 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4355
+C:\Windows\SYSTEM32\USERENV.dll:USERENV.dll (00007FFFCA650000), size: 188416 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Program Files\AVG\Antivirus\aswAMSI.dll:aswAMSI.dll (00007FFF98000000), size: 1048576 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 26.11.11250.0
+C:\Windows\SYSTEM32\gpapi.dll:gpapi.dll (00007FFFC8F50000), size: 143360 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4355
+C:\Windows\System32\cryptnet.dll:cryptnet.dll (00007FFFB4080000), size: 200704 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\WINNSI.DLL:WINNSI.DLL (00007FFFC6FD0000), size: 45056 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\System32\NSI.dll:NSI.dll (00007FFFCB0F0000), size: 32768 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\dhcpcsvc6.DLL:dhcpcsvc6.DLL (00007FFFC5E00000), size: 94208 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\dhcpcsvc.DLL:dhcpcsvc.DLL (00007FFFC5DE0000), size: 118784 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\DNSAPI.dll:DNSAPI.dll (00007FFFC9B90000), size: 827392 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5369
+C:\Windows\system32\napinsp.dll:napinsp.dll (00007FFF9AF50000), size: 94208 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\system32\pnrpnsp.dll:pnrpnsp.dll (00007FFF9AF30000), size: 110592 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\system32\wshbth.dll:wshbth.dll (00007FFF9AF10000), size: 118784 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5848
+C:\Windows\system32\NLAapi.dll:NLAapi.dll (00007FFFC6FE0000), size: 118784 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Windows\System32\winrnr.dll:winrnr.dll (00007FFF9AEF0000), size: 73728 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\System32\fwpuclnt.dll:fwpuclnt.dll (00007FFFBF960000), size: 524288 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6328
+C:\Windows\System32\rasadhlp.dll:rasadhlp.dll (00007FFFC2F80000), size: 40960 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6328
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\AMDUnityPlugin.DLL:AMDUnityPlugin.DLL (00007FFEE7B80000), size: 8843264 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\NVUnityPlugin.DLL:NVUnityPlugin.DLL (00007FFF5C520000), size: 1646592 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Tools\astcenc-avx2.dll:astcenc-avx2.dll (00007FFF8AA40000), size: 352256 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\SYSTEM32\mfplat.dll:mfplat.dll (00007FFFC6400000), size: 1818624 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6280
+C:\Windows\SYSTEM32\RTWorkQ.DLL:RTWorkQ.DLL (00007FFFC63C0000), size: 212992 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4842
+C:\Windows\SYSTEM32\mfreadwrite.dll:mfreadwrite.dll (00007FFF808D0000), size: 1085440 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6033
+C:\Windows\SYSTEM32\Mf.dll:Mf.dll (00007FFFC6CB0000), size: 544768 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6033
+C:\Windows\SYSTEM32\MFCORE.DLL:MFCORE.DLL (00007FFFC65D0000), size: 4775936 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Windows\SYSTEM32\powrprof.dll:powrprof.dll (00007FFFC9CB0000), size: 307200 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\ksuser.dll:ksuser.dll (00007FFFC65C0000), size: 36864 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.1
+C:\Windows\SYSTEM32\UMPDC.dll:UMPDC.dll (00007FFFC9B20000), size: 73728 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\SYSTEM32\CompPkgSup.DLL:CompPkgSup.DLL (00007FFFC5DA0000), size: 225280 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4355
+C:\Windows\System32\Windows.Media.dll:Windows.Media.dll (00007FFFC5670000), size: 7495680 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\System32\Windows.ApplicationModel.dll:Windows.ApplicationModel.dll (00007FFFC5580000), size: 954368 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6216
+C:\Windows\System32\twinapi.appcore.dll:twinapi.appcore.dll (00007FFFC5320000), size: 2109440 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5848
+C:\Windows\System32\AppXDeploymentClient.dll:AppXDeploymentClient.dll (00007FFFC5130000), size: 1073152 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Windows\System32\Windows.StateRepositoryPS.dll:Windows.StateRepositoryPS.dll (00007FFF9D590000), size: 1335296 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Windows\System32\WinTypes.dll:WinTypes.dll (00007FFFC7270000), size: 1404928 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Windows\System32\MMDevApi.dll:MMDevApi.dll (00007FFFC1120000), size: 544768 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5915
+C:\Windows\System32\DEVOBJ.dll:DEVOBJ.dll (00007FFFCA4F0000), size: 208896 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\AUDIOSES.DLL:AUDIOSES.DLL (00007FFFC11B0000), size: 1576960 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\resourcepolicyclient.dll:resourcepolicyclient.dll (00007FFFC81A0000), size: 81920 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4355
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\D3D12\D3D12Core.dll:D3D12Core.dll (00007FFEF4AE0000), size: 4780032 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.618.1.0
+C:\Windows\SYSTEM32\dxcore.dll:dxcore.dll (00007FFFBF0B0000), size: 241664 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_52ad2da9d64c0488\igd12umd64.dll:igd12umd64.dll (00007FFF80AE0000), size: 143360 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 30.0.101.1338
+C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_52ad2da9d64c0488\igd12um64kbl.dll:igd12um64kbl.dll (00007FFEECC40000), size: 10108928 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_52ad2da9d64c0488\igdgmm64.dll:igdgmm64.dll (00007FFFBCA40000), size: 3960832 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 30.0.101.1338
+C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_52ad2da9d64c0488\igc64.dll:igc64.dll (00007FFFB9480000), size: 56303616 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 30.0.101.1338
+C:\Windows\SYSTEM32\D3DSCache.dll:D3DSCache.dll (00007FFF80AB0000), size: 176128 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_52ad2da9d64c0488\igd12dxva64.dll:igd12dxva64.dll (00007FFEE83F0000), size: 75812864 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 30.0.101.1338
+C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_52ad2da9d64c0488\igdinfo64.dll:igdinfo64.dll (00007FFF47AF0000), size: 159744 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\DirectML.dll:DirectML.dll (00007FFEE2960000), size: 14061568 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.13.1.0
+C:\Windows\SYSTEM32\DXGIDebug.dll:DXGIDebug.dll (00007FFF8A710000), size: 356352 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.1
+C:\Windows\SYSTEM32\d3d11on12.dll:d3d11on12.dll (00007FFF80C40000), size: 618496 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\dxilconv.dll:dxilconv.dll (00007FFF5D780000), size: 1282048 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.1
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\MonoBleedingEdge\EmbedRuntime\mono-2.0-bdwgc.dll:mono-2.0-bdwgc.dll (00007FFEDD5C0000), size: 10760192 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.burst@6bb9aca3ef38\.Runtime\MonoDebuggerHandling.dll:MonoDebuggerHandling.dll (00007FFF6C530000), size: 368640 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\system32\apphelp.dll:apphelp.dll (00007FFFC4ED0000), size: 606208 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6157
+C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.burst@6bb9aca3ef38\.Runtime\burst-llvm-19.dll:burst-llvm-19.dll (00007FFEAB400000), size: 59863040 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\BurstCache\JIT\f731fda23906a66aabb4a6cfe80eae9d.dll:f731fda23906a66aabb4a6cfe80eae9d.dll (00007FFF74590000), size: 32768 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\BurstCache\JIT\0fcf0c804d94b52a5f55ad8333a036ec.dll:0fcf0c804d94b52a5f55ad8333a036ec.dll (00007FFF73EE0000), size: 53248 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\BurstCache\JIT\b2375e4f1b929f76cb2be43b5d07e0eb.dll:b2375e4f1b929f76cb2be43b5d07e0eb.dll (00007FFF70730000), size: 53248 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\BurstCache\JIT\f7862583453c8cb90e3938f8af9e2687.dll:f7862583453c8cb90e3938f8af9e2687.dll (00007FFF70630000), size: 57344 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\BurstCache\JIT\e64441e7ab521d54d183d29df3069846.dll:e64441e7ab521d54d183d29df3069846.dll (00007FFF705B0000), size: 57344 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\BurstCache\JIT\bd27f3156a6d2c6f3feaf5b7811c72df.dll:bd27f3156a6d2c6f3feaf5b7811c72df.dll (00007FFF6FDC0000), size: 20480 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\BurstCache\JIT\a9d9b787bc4db6293d8f2a4951b92198.dll:a9d9b787bc4db6293d8f2a4951b92198.dll (00007FFF6FD90000), size: 192512 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\BurstCache\JIT\19b169b54967e8e30e3238659b097b1d.dll:19b169b54967e8e30e3238659b097b1d.dll (00007FFF6FD80000), size: 49152 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\BurstCache\JIT\c95ef88cc9bb704ccd70053416900753.dll:c95ef88cc9bb704ccd70053416900753.dll (00007FFF6FD40000), size: 32768 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\BurstCache\JIT\be05f6f78695ca9cfd67dcc27b9eabc8.dll:be05f6f78695ca9cfd67dcc27b9eabc8.dll (00007FFF6FAE0000), size: 24576 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\SYSTEM32\SspiCli.dll:SspiCli.dll (00007FFFCA610000), size: 204800 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6328
+
+========== OUTPUTTING STACK TRACE ==================
+
+0x00007FFEC6F3E589 (Unity) tlsf_free
+0x00007FFEC6F6E86B (Unity) DynamicHeapAllocator::Deallocate
+0x00007FFEC6F77136 (Unity) DynamicHeapAllocator::TryDeallocate
+0x00007FFEC6F77A38 (Unity) MemoryManager::TryDeallocateWithLabel
+0x00007FFEC6F79453 (Unity) free_alloc_internal
+0x00007FFEC4040DA2 (Unity) WorkerManagerASIO::~WorkerManagerASIO
+0x00007FFEC4042694 (Unity) WorkerManagerASIO::`vector deleting destructor'
+0x00007FFEC415051B (Unity) CleanUpAssetDatabaseV2
+0x00007FFEC41A6B69 (Unity) AssetDatabase::CleanupAssetDatabase
+0x00007FFEC4E37BB4 (Unity) Application::CoreShutdown
+0x00007FFEC4E4ABDD (Unity) Application::Terminate
+0x00007FFEC4E3955B (Unity) Application::Exit
+0x00007FFEC45E5D6E (Unity) EditorApplication_CUSTOM_Exit
+0x0000021198E8556A (Mono JIT Code) (wrapper managed-to-native) UnityEditor.EditorApplication:Exit (int)
+0x00000210E63AC2D3 (Mono JIT Code) [C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Assets\01_Scripts\Editor\RescoldoCapturas.cs:73] HuellasDeLuz.EditorTools.RescoldoCapturas:Capturar () 
+0x00000210AD03E185 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
+0x00007FFEDD84755E (mono-2.0-bdwgc) [C:\build\output\Unity-Technologies\mono\mono\mini\mini-runtime.c:3445] mono_jit_runtime_invoke 
+0x00007FFEDD7891D4 (mono-2.0-bdwgc) [C:\build\output\Unity-Technologies\mono\mono\metadata\object.c:3068] do_runtime_invoke 
+0x00007FFEDD7892C0 (mono-2.0-bdwgc) [C:\build\output\Unity-Technologies\mono\mono\metadata\object.c:3115] mono_runtime_invoke 
+0x00007FFEC677C3B5 (Unity) scripting_method_invoke
+0x00007FFEC67A4AA6 (Unity) ScriptingInvocation::Invoke
+0x00007FFEC4E452D8 (Unity) Application::ParseARGVCommands
+0x00007FFEC4E3AE68 (Unity) Application::FinishLoadingProject
+0x00007FFEC4735D2C (Unity) UnityMain
+0x00007FF679272F2A (Unity) __scrt_common_main_seh
+0x00007FFFCC447374 (KERNEL32) BaseThreadInitThunk
+0x00007FFFCD11CC91 (ntdll) RtlUserThreadStart
+
+========== END OF STACKTRACE ===========
+
+A crash has been intercepted by the crash handler. For call stack and other details, see the latest crash report generated in:
+ * C:/Users/CONSTA~1/AppData/Local/Temp/Unity/Editor/Crashes

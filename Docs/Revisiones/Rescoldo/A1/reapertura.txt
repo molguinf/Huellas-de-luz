@@ -1,0 +1,10 @@
+OK Al reabrir Unity, la partida resuelta reaparece en la galería alta
+OK Los cinco faroles y la salida se restauran
+OK Lía queda al Pie de la Escala
+OK Paso por el mirador desbloqueado
+OK Ascensor 3 llega a 60 m
+OK Una caída devuelve a la galería firme
+OK Ascensor 2 llega a 40 m
+OK Ascensor 2 llega a 22 m
+OK Ascensor 1 llega a 6 m
+OK El atajo permite bajar por los tres ascensores

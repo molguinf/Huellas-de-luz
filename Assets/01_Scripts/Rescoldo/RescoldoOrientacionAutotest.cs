@@ -12,7 +12,7 @@ namespace HuellasDeLuz.Rescoldo
 {
     public class RescoldoOrientacionAutotest : MonoBehaviour
     {
-        const string Carpeta = "Docs/Revisiones/Rescoldo/Orientacion_2026-11-23";
+        const string Carpeta = "Docs/Revisiones/Rescoldo/Mapa_A0";
         readonly StringBuilder informe = new StringBuilder();
         RescoldoSesion sesion;
         Keyboard teclado;
@@ -93,6 +93,9 @@ namespace HuellasDeLuz.Rescoldo
             yield return Tecla(Key.Q); yield return Esperar(0.3f);
             Verificar(guia.SolicitudesAceptadas == 1 && guia.UltimaRuta.Count > 1 && guia.ParticulasEmitidas > 0,
                 "Q real del Input System genera ruta y emite estrellas");
+            var estrellas = guia.GetComponentInChildren<ParticleSystemRenderer>();
+            Verificar(estrellas != null && estrellas.sharedMaterial != null && estrellas.sharedMaterial.name == "M_Particula_Luz",
+                "la estela usa el material original de Bahia");
             Verificar(guia.Camino(sesion.Protagonista.transform.position, RescoldoMapa.Fragua).Count == 0,
                 "no se ofrece un camino hacia la Fragua inaccesible");
             var camino = new List<Vector3>(guia.UltimaRuta);
@@ -110,15 +113,15 @@ namespace HuellasDeLuz.Rescoldo
             int antesQ = guia.SolicitudesAceptadas;
             yield return Tecla(Key.Q); yield return Esperar(0.2f);
             Verificar(guia.SolicitudesAceptadas == antesQ + 1 && guia.UltimaRuta.Count > 1,
-                "la siguiente Q guia al punto cercano de observacion");
+                "la siguiente Q guia hacia Amparo");
             camino = new List<Vector3>(guia.UltimaRuta);
             if (camino.Count > 1) yield return Caminar(camino);
-            Verificar(sesion.Progreso.Tiene(ContenidoRescoldo.Panorama), "llegar al mirador registra el descubrimiento sin implementar un acertijo");
+            Verificar(sesion.Progreso.Tiene(ContenidoRescoldo.AmparoDescubierta), "al seguir Q se descubre a Amparo");
             yield return Tecla(Key.M);
             Verificar(sesion.Hud.MapaAbierto && Time.timeScale == 0, "M abre el mapa integrado y pausa el mundo");
             bool hayPosicion = false, aclaraZonas = false;
             foreach (RectTransform r in sesion.Hud.Canvas.GetComponentsInChildren<RectTransform>()) if (r.name == "Tu_posicion")
-                hayPosicion = Vector2.Distance(r.anchoredPosition, new Vector2(sesion.Protagonista.transform.position.x, sesion.Protagonista.transform.position.z) * 0.78f) < 0.1f;
+                hayPosicion = Vector2.Distance(r.anchoredPosition, MapaRescoldoUI.Proyectar(sesion.Protagonista.transform.position)) < 0.1f;
             foreach (Text t in sesion.Hud.Canvas.GetComponentsInChildren<Text>()) if (t.text.Contains("aún inaccesibles")) aclaraZonas = true;
             Verificar(hayPosicion && aclaraZonas, "mapa muestra posicion real y distingue los lugares aun inaccesibles");
             int bloqueado = guia.SolicitudesAceptadas; yield return Tecla(Key.Q);
@@ -128,7 +131,15 @@ namespace HuellasDeLuz.Rescoldo
             Verificar(!sesion.Hud.Modal && Time.timeScale == 1 && sesion.Protagonista.InputEnabled && sesion.Hud.ObjetivoVisible,
                 "M cierra y devuelve controles y objetivo permanente");
             sesion.Progreso.Guardar(); sesion.Progreso.Cargar();
-            Verificar(sesion.Progreso.Tiene(ContenidoRescoldo.Panorama), "el reconocimiento del lugar persiste al cargar");
+            Verificar(sesion.Progreso.Tiene(ContenidoRescoldo.AmparoDescubierta), "el descubrimiento de Amparo persiste al cargar");
+            yield return Tecla(Key.E);
+            Verificar(sesion.Hud.DialogoAbierto && sesion.Hud.HablanteActual == "Amparo",
+                "Amparo conserva su interaccion despues de actualizar el modelo");
+            if (sesion.Hud.DialogoAbierto)
+            {
+                yield return Esperar(1.3f);
+                yield return Foto("03_amparo");
+            }
             InputSystem.RemoveDevice(teclado); Terminar();
         }
         void Terminar()

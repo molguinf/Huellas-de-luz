@@ -1,0 +1,30 @@
+[    4,1s] escena lista en (0.00, 1.35, 1.00); hud True, interactor True, regreso True
+[    4,1s]     rápido: 38,2 m/s en (0.00, 1.35, 1.00), mover (0.00, 0.00), regresos 0
+[    4,5s] --- Sin bancos
+[    4,5s] ok: no queda ningún banco en la escena
+[    4,5s] FALLO: nada ofrece «Sentarte a mirar»
+[    4,6s] --- Cuerdas de las campanas
+[    4,6s] ok: objetivo antes de soltar: «Busca a Alba en los Jardines · Campanario: sube a los peñascos y suelta las campanas (0/4) (0/2)»
+[    4,6s] ok: el medallón señala la primera campana
+[    4,6s] ok: cuatro hilos, ninguno ha llegado
+[    4,6s] ok: la cuerda 0 se llama por su campana: «Tirar de la cuerda de la campana grande»
+[    4,6s] ok: la cuerda 1 se llama por su campana: «Tirar de la cuerda de la campana mediana»
+[    4,6s] ok: la cuerda 2 se llama por su campana: «Tirar de la cuerda de la campana pequeña»
+[    4,6s] ok: la cuerda 3 se llama por su campana: «Tirar de la cuerda de la campana diminuta»
+[    4,6s] ok: las cuatro campanas de los peñascos usan los mismos nombres
+[    4,6s] ok: el cuaderno guarda principio y final con las mismas palabras
+[    4,6s] ok: Noa ya no usa «grave, media, aguda» sin nombrar las campanas
+[    4,6s] ok: las cuatro campanas relucen y suenan mientras esperan (4)
+[    4,6s]     rápido: 5552,5 m/s en (487.60, 102.50, 263.20), mover (0.00, 0.00), regresos 0
+[   19,3s] ok: campana 1: 85 muestras de cámara, 0 dentro de la geometría, 0 planos sin ver su objetivo
+[   19,3s] ok: campana 1: la cuerda llega al puesto de Noa
+[   30,0s] FALLO: campana 2: 78 muestras de cámara, 1 dentro de la geometría, 0 planos sin ver su objetivo
+[   30,0s] ok: campana 2: la cuerda llega al puesto de Noa
+[   41,1s] FALLO: campana 3: 83 muestras de cámara, 1 dentro de la geometría, 0 planos sin ver su objetivo
+[   41,1s] Rendimiento: media 32,2 FPS, 1 % peor 26,2 FPS, resolución 640x480
+[   41,1s]   inicio: 3,5 FPS
+[   41,1s]   Cuerdas de las campanas: 53,3 FPS
+[   41,1s] RESULTADO: 3 fallos
+[   41,1s]  - nada ofrece «Sentarte a mirar»
+[   41,1s]  - campana 2: 78 muestras de cámara, 1 dentro de la geometría, 0 planos sin ver su objetivo
+[   41,1s]  - campana 3: 83 muestras de cámara, 1 dentro de la geometría, 0 planos sin ver su objetivo

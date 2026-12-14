@@ -22,11 +22,13 @@ namespace HuellasDeLuz.Bahia
         {
             dirFotos = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(reportPath ?? "revision.txt")), "fotos");
             Directory.CreateDirectory(dirFotos);
+            if (partes.Contains("protagonista")) yield return RevisarPersonaje();
             if (partes.Contains("personajes")) yield return RevisarPersonajes();
             if (partes.Contains("agua")) yield return RevisarAgua();
-            if (partes.Contains("bancos")) yield return RevisarBancos();
+            if (partes.Contains("bancos")) yield return RevisarSinBancos();
             if (partes.Contains("campanas")) yield return RevisarCampanas();
             if (partes.Contains("descenso")) yield return RevisarDescenso();
+            if (partes.Contains("interfaz")) yield return RevisarInterfaz();
         }
 
         // ------------------------------------------------------------------ Personajes

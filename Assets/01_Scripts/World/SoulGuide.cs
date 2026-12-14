@@ -17,6 +17,12 @@ namespace HuellasDeLuz.World
         [SerializeField] float hopHeight = 0.9f;
         [SerializeField] SoulMotion motion = null;
 
+        /// <summary>Velocidad de marcha (m/s); se puede ajustar por mundo.</summary>
+        public float Speed { get => speed; set => speed = value; }
+        /// <summary>Distancia a la que el alma echa a andar hacia el siguiente punto.</summary>
+        public float WakeDistance { get => wakeDistance; set => wakeDistance = value; }
+        public string StartFlag => startFlag;
+
         Transform player;
         int index;
         float legProgress;

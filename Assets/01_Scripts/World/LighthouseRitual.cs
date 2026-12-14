@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using HuellasDeLuz.Audio;
+using HuellasDeLuz.Bahia;
 using HuellasDeLuz.Interaction;
 using HuellasDeLuz.Quests;
 using HuellasDeLuz.Save;
@@ -37,6 +38,8 @@ namespace HuellasDeLuz.World
         int failures;
         bool busy;
 
+        internal bool EnBahia => gameObject.scene.name == BahiaGuion.Escena;
+        internal bool EsHuella(RitualMirror mirror) => mirror == fourthMirror;
         public int Failures => failures;
         public bool BraziersUnlocked => !busy && !GameState.Has(Ids.RitoTres);
 
@@ -44,6 +47,8 @@ namespace HuellasDeLuz.World
         {
             if (GameState.Has(Ids.RitoTres))
                 ShowSolvedLights();
+            if (EnBahia && FindAnyObjectByType<RitualLens>() is RitualLens accion)
+                gameObject.AddComponent<IndicacionesFaro>().Preparar(correctOrder, fourthMirror, accion.transform.position);
         }
 
         public bool MirrorsUnlocked(RitualMirror mirror)
@@ -68,7 +73,16 @@ namespace HuellasDeLuz.World
             return "el cielo del " + names[step];
         }
 
-        public void OnMirrorTurned(RitualMirror mirror) { }
+        public void OnMirrorTurned(RitualMirror mirror)
+        {
+            if (!EnBahia || !mirror.Aligned)
+                return;
+            AudioDirector.SfxTono("campana", 1.55f, 0.22f);
+            LightBurst.Spawn(mirror.transform.position + Vector3.up * 1.5f, new Color(1f, 0.81f, 0.46f), particleMaterial,
+                burstCount: 12, speed: 1.35f, size: 0.12f, lifetime: 0.46f);
+            if (EsHuella(mirror))
+                hud.ShowToast("La Huella está alineada. Acércate al pedestal iluminado para encender la lente.", 5f);
+        }
 
         public void OnBrazierLit(RitualBrazier brazier)
         {
@@ -122,7 +136,8 @@ namespace HuellasDeLuz.World
                     return $"La luz del {b.Mirror.DisplayName} se pierde. Ese espejo no mira al hogar de su alma.";
             for (int i = 0; i < correctOrder.Length; i++)
                 if (lit[i] != correctOrder[i])
-                    return "Las tres luces alcanzan su hogar, pero se apagan: la llama no ha seguido a la noche.";
+                    return EnBahia ? "Los espejos están bien orientados. Repite los braseros en el orden de la inscripción." :
+                        "Las tres luces alcanzan su hogar, pero se apagan: la llama no ha seguido a la noche.";
             return null;
         }
 
@@ -134,7 +149,8 @@ namespace HuellasDeLuz.World
             {
                 failures++;
                 AudioDirector.Sfx("error");
-                hud.ShowToast("La lente tiembla, pero no prende. Esa luz busca algo que viste antes de saber dónde estabas.", 4.5f);
+                hud.ShowToast(EnBahia ? "Primero apunta el espejo de la Huella hacia la constelación del este." :
+                    "La lente tiembla, pero no prende. Esa luz busca algo que viste antes de saber dónde estabas.", 4.5f);
                 return;
             }
             fourthMirror.SetStrength(1f);

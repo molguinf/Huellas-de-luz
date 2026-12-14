@@ -41,18 +41,22 @@ namespace HuellasDeLuz.Bahia
         {
             subiendo = true;
             interactor.Suspended = true;
+            jugador.Guiar(true);
+            var levitacion = AnimacionProtagonista.IniciarLevitacion(jugador);
             Vector3 a = jugador.transform.position;
             Color oro = new Color(1f, 0.82f, 0.5f);
             StartCoroutine(hud.FadeTo(1f, duracion * 0.3f, oro));
             for (float t = 0f; t < duracion; t += Time.deltaTime)
             {
                 float k = Mathf.SmoothStep(0f, 1f, t / duracion);
-                jugador.Teleport(Vector3.Lerp(a, destino, k), jugador.transform.rotation);
+                jugador.transform.position = Vector3.Lerp(a, destino, k);
                 yield return null;
             }
-            jugador.Teleport(destino, jugador.transform.rotation);
+            jugador.transform.position = destino;
+            if (levitacion != null) levitacion.TerminarLevitacion();
             yield return new WaitForSeconds(0.4f);
             yield return hud.FadeTo(0f, 1.8f);
+            jugador.Guiar(false);
             interactor.Suspended = false;
             subiendo = false;
         }

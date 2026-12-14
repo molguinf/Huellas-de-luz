@@ -36,6 +36,7 @@ Shader "Huellas/MarNubes"
                 half4 _Valle, _Cresta, _Sol, _Fulgor;
                 float _Velocidad;
             CBUFFER_END
+            float _BahiaBocaSeca;
             struct A { float4 p : POSITION; };
             struct V { float4 cs : SV_POSITION; float3 w : TEXCOORD0; };
 
@@ -75,7 +76,9 @@ Shader "Huellas/MarNubes"
                 float oleada = sin(dot(w.xz, float2(0.0072, 0.0049)) - t * 0.11) * 2.2 + sin(dot(w.xz, float2(-0.0031, 0.0108)) - t * 0.07) * 1.6;
                 // Las olas mueren al llegar a tierra: en la orilla el mar es una lámina que lame la arena.
                 float prof = _OR_Marea.x - Terreno(w.xz);
-                float mar = smoothstep(1.0, 38.0, prof);
+                // La dársena está protegida por el muelle: su lámina coincide con el nivel físico de la barca.
+                float abrigo = smoothstep(12.0, 35.0, distance(w.xz, float2(424.0, 200.0)));
+                float mar = smoothstep(1.0, 38.0, prof) * abrigo;
                 w.y = _OR_Marea.x + ((Bulto(w.xz, t) - 0.52) * amplitud + oleada) * mar;
                 o.w = w;
                 o.cs = TransformWorldToHClip(w);
@@ -117,6 +120,11 @@ Shader "Huellas/MarNubes"
                 half jiron = (a.b - 0.5) * 16.0 + (b.g - 0.5) * 10.0;
                 half alfa = smoothstep(-3.0, 9.0, prof + jiron);
                 alfa *= saturate((d - 1.0) / 8.0);
+                // La bóveda contiene el mar exterior. El corte comienza detrás de la reja.
+                float eje = 630.0 + 0.2 * min(p.y - 258.0, 10.0) + max(p.y - 268.0, 0.0);
+                float boveda = (1.0 - smoothstep(2.8, 4.5, abs(p.x - eje)))
+                    * smoothstep(257.5, 259.0, p.y) * (1.0 - smoothstep(279.0, 283.0, p.y));
+                alfa *= 1.0 - boveda * _BahiaBocaSeca;
                 // Línea de espuma tenue donde la marea toca tierra.
                 half orilla = (1.0 - smoothstep(0.0, 7.0, abs(prof + jiron * 0.5 - 2.0))) * 0.35;
                 color += _Cresta.rgb * orilla + _Fulgor.rgb * orilla * (0.6 + 0.8 * a.g);

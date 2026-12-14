@@ -1,0 +1,694 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.5/staging' branch; Version is '6000.5.5f1 (d16e074b49fd) revision 13725191'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 10  (10.0.19045) 64bit Professional' Language: 'es' Physical Memory: 15573 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Constanza" at "2026-11-25T18:29:52.8396875Z"
+System  architecture: x64
+Process architecture: x64
+Date: 2026-11-25T18:29:52Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 20580, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.1.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              dc435bf8f34342ac926226ac7b5c6fcd
+  Correlation Id:          a8580633534679bdf65b12c973020c1c
+  External correlation Id: 6689189192756371788
+  Machine Id:              zHYJExJHtuMEYUU3QrcJgnxpwcM=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Constanza" (connect: 0.00s, validation: 0.00s, handshake: 0.37s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Constanza-notifications" at "2026-11-25T18:29:53.2106337Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4674238803063-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.38s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+-executeMethod
+HuellasDeLuz.EditorTools.RescoldoArte.AplicarBatch
+-logFile
+Docs/Revisiones/Rescoldo/Arte_2026-11-25/log_aplicar.txt
+Successfully changed project path to: C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=0"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.Player connection [3084]  Target information:
+
+Player connection [3084]  * "[IP] 192.168.179.1 [Port] 55504 [Flags] 2 [Guid] 133062329 [EditorId] 133062329 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [3084]  * "[IP] 192.168.216.1 [Port] 55504 [Flags] 2 [Guid] 133062329 [EditorId] 133062329 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [3084]  * "[IP] 192.168.56.1 [Port] 55504 [Flags] 2 [Guid] 133062329 [EditorId] 133062329 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [3084]  * "[IP] 10.253.10.149 [Port] 55504 [Flags] 2 [Guid] 133062329 [EditorId] 133062329 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [3084] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [3084] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-33084" after 1.0 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.5.5f1 (d16e074b49fd)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.1]
+    Renderer:        Intel(R) UHD Graphics 620 (ID=0x3ea0)
+    Vendor:          Intel
+    VRAM:            7786 MB
+    App VRAM Budget: 7141 MB
+    Driver:          30.0.101.1338
+    Unified Memory Architecture
+    Cache Coherent UMA
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56084
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.004942 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.059 seconds
+Domain Reload Profiling: 2450ms
+	BeginReloadAssembly (358ms)
+		CreateAndSetChildDomain (4ms)
+	RebuildCommonClasses (17ms)
+	RebuildNativeTypeToScriptingClass (51ms)
+	initialDomainReloadingComplete (185ms)
+	LoadAllAssembliesAndSetupDomain (772ms)
+		LoadAssemblies (345ms)
+		AnalyzeDomain (575ms)
+			TypeCache.Refresh (572ms)
+				TypeCache.ScanAssembly (537ms)
+	FinalizeReload (1068ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (5ms)
+			BeforeProcessingInitializeOnLoad (241ms)
+			ProcessInitializeOnLoadAttributes (240ms)
+			ProcessInitializeOnLoadMethodAttributes (363ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 62 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.navigation@2.0.14 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b)
+    com.unity.cinemachine@3.1.7 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.cinemachine@f3f96bcb59af)
+    com.unity.collab-proxy@2.13.3 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.collab-proxy@4f3be89e8675)
+    com.unity.ide.rider@3.0.38 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.19.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.inputsystem@21a28c3a6c83)
+    com.unity.probuilder@6.1.4 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.probuilder@7ffe746297d0)
+    com.unity.terrain-tools@5.3.3 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.terrain-tools@7c2b357ea7bd)
+    com.unity.timeline@1.8.12 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.timeline@8cd8509afae5)
+    com.unity.visualscripting@1.9.11 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.visualscripting@8bed5ad90189)
+    com.unity.settings-manager@2.1.1 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+    com.unity.splines@2.9.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.splines@e6e1d5900acc)
+    com.unity.searcher@4.9.4 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.searcher@d45a78918735)
+    com.unity.burst@1.8.29 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.burst@6bb9aca3ef38)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.test-framework.performance@3.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.test-framework.performance@8b56083ec0f0)
+  Built-in packages:
+    com.unity.multiplayer.center@1.0.1 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.multiplayer.center@b860850997d0)
+    com.unity.render-pipelines.universal@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.render-pipelines.universal@040461d037aa)
+    com.unity.test-framework@1.7.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.test-framework@1405238725ab)
+    com.unity.ugui@2.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ugui@f2d87ebaaa32)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ext.nunit@44f7d31723bd)
+    com.unity.render-pipelines.core@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.render-pipelines.core@b19a46951e65)
+    com.unity.shadergraph@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.shadergraph@8d7376ec43ee)
+    com.unity.render-pipelines.universal-config@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.render-pipelines.universal-config@fdda01c80fe3)
+    com.unity.collections@6.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.collections@a43cabe808ca)
+    com.unity.mathematics@1.4.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.mathematics@981956d94fb6)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.04 seconds
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:80
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping - 200 - application/grpc 166.4480ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll" in favor of "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll"
+DisplayProgressbar: Compiling Scripts
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil, Version=0.11.6.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst@6bb9aca3ef38\Unity.Burst.CodeGen\Unity.Burst.Cecil.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Mono.Cecil, Version=0.11.5.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors - 200 - application/grpc 266.1648ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 140 defines and 371 references
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Jobs.CodeGen.JobsILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Collections, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with Library\Bee\artifacts\1900b0aE.dag\Unity.Collections.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved UnityEditor.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Managed\UnityEngine\UnityEditor.CoreModule.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Managed\UnityEngine\UnityEngine.CoreModule.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Scripting, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Managed\UnityEngine\Unity.Scripting.dll
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil.Rocks, Version=0.11.6.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst@6bb9aca3ef38\Unity.Burst.CodeGen\Unity.Burst.Cecil.Rocks.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly - 200 - application/grpc 1244.9091ms
+ExitCode: 0 Duration: 7s697ms
+[ 848/1090  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[1086/1090  5s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+Assets\01_Scripts\Editor\RescoldoCapturas.cs(35,96): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\01_Scripts\Editor\RescoldoCapturas.cs(35,43): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\01_Scripts\Editor\OrillaBuilder.cs(238,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\01_Scripts\Editor\BahiaCapturas.cs(43,80): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\01_Scripts\Editor\BahiaCapturas.cs(43,41): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\01_Scripts\Editor\BahiaCapturas.cs(54,34): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\01_Scripts\Editor\BahiaCapturas.cs(61,91): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\01_Scripts\Editor\BahiaCapturas.cs(61,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\01_Scripts\Editor\BahiaCapturas.cs(91,29): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\01_Scripts\Editor\RescoldoArte.cs(108,108): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\01_Scripts\Editor\RescoldoArte.cs(108,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\01_Scripts\Editor\RescoldoArte.cs(118,108): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\01_Scripts\Editor\RescoldoArte.cs(118,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\01_Scripts\Editor\RescoldoArte.cs(297,108): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\01_Scripts\Editor\RescoldoArte.cs(297,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\01_Scripts\Editor\RescoldoArte.cs(422,21): warning CS8321: The local function 'S' is declared but never used
+[1087/1090  1s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 140 defines and 371 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[1088/1090  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[1089/1090  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (7.58 seconds), 5 items updated, 1090 evaluated
+Assets\01_Scripts\Editor\RescoldoCapturas.cs(35,96): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\01_Scripts\Editor\RescoldoCapturas.cs(35,43): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\01_Scripts\Editor\OrillaBuilder.cs(238,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\01_Scripts\Editor\BahiaCapturas.cs(43,80): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\01_Scripts\Editor\BahiaCapturas.cs(43,41): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\01_Scripts\Editor\BahiaCapturas.cs(54,34): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\01_Scripts\Editor\BahiaCapturas.cs(61,91): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\01_Scripts\Editor\BahiaCapturas.cs(61,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\01_Scripts\Editor\BahiaCapturas.cs(91,29): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\01_Scripts\Editor\RescoldoArte.cs(108,108): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\01_Scripts\Editor\RescoldoArte.cs(108,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\01_Scripts\Editor\RescoldoArte.cs(118,108): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\01_Scripts\Editor\RescoldoArte.cs(118,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\01_Scripts\Editor\RescoldoArte.cs(297,108): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\01_Scripts\Editor\RescoldoArte.cs(297,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\01_Scripts\Editor\RescoldoArte.cs(422,21): warning CS8321: The local function 'S' is declared but never used
+AssetDatabase: script compilation time: 9.766850s
+Begin MonoManager ReloadAssembly
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 7.66 ms, found 4 plugins.
+Native extension for WindowsStandalone target not found
+Refreshing native plugins compatible for Editor in 7.42 ms, found 4 plugins.
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Huellas de luz
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in 10.462 seconds
+Domain Reload Profiling: 13279ms
+	BeginReloadAssembly (820ms)
+		DisableScriptedObjects (80ms)
+		CreateAndSetChildDomain (237ms)
+	RebuildCommonClasses (22ms)
+	RebuildNativeTypeToScriptingClass (53ms)
+	initialDomainReloadingComplete (159ms)
+	LoadAllAssembliesAndSetupDomain (1760ms)
+		LoadAssemblies (1020ms)
+		AnalyzeDomain (741ms)
+			TypeCache.Refresh (486ms)
+				TypeCache.ScanAssembly (460ms)
+			BuildScriptInfoCaches (230ms)
+			ResolveRequiredComponents (19ms)
+	FinalizeReload (10465ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (278ms)
+			ProcessInitializeOnLoadAttributes (7417ms)
+			ProcessInitializeOnLoadMethodAttributes (1517ms)
+			AfterProcessingInitializeOnLoad (57ms)
+			EditorAssembliesLoaded (6ms)
+		AwakeInstancesAfterBackupRestoration (136ms)
+Importing 'GUID: c1a9235d81f3056418eb744ab9a270b5 - Path: Assets/04_Models/Rescoldo/Arte/Rescoldo_Arte_Fragua.fbx' with importer (FBXImporter)
+Imported 'GUID: c1a9235d81f3056418eb744ab9a270b5' -> (Import Result ID: 'a34211980596dfa923ebdcd5bb548c2d') in 0.337 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2fde803acfd3d835d8d05d6ba302a1c1 DependenciesID=b59d25255960fab8dc125066faaae4dc StaticDependenciesID=3baa514e2a7fcdb5f40c505aa427256e 
+Importing 'GUID: c7837e82ebd47f8489d9992c52f75511 - Path: Assets/04_Models/Rescoldo/Arte/Rescoldo_Arte_Ojo.fbx' with importer (FBXImporter)
+Imported 'GUID: c7837e82ebd47f8489d9992c52f75511' -> (Import Result ID: '5ed624376b244d18c2c419f59ec85948') in 0.160 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ab6333680de03dfc4f9f08c75ffb420e DependenciesID=18daa2b51ea871849d6c7bfd099c2e45 StaticDependenciesID=0cb4bf0c8c7de7fc4fbcfb80b5d232eb 
+Importing 'GUID: a8407ec722677ac49b06cecd35cee63b - Path: Assets/04_Models/Rescoldo/Arte/Rescoldo_Arte_Cantera.fbx' with importer (FBXImporter)
+Imported 'GUID: a8407ec722677ac49b06cecd35cee63b' -> (Import Result ID: 'a5712f447325c12255f8845862bcbef8') in 0.139 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8c1c1c56aff98d59c01c03833acddac4 DependenciesID=2dd8377659c24874f42ba7bebef0e370 StaticDependenciesID=57480259f1d0d0791fb8e44f4198902d 
+Importing 'GUID: 5b74c5320252e5543878d610e20e0532 - Path: Assets/04_Models/Rescoldo/Arte/Rescoldo_Arte_Puentes.fbx' with importer (FBXImporter)
+Imported 'GUID: 5b74c5320252e5543878d610e20e0532' -> (Import Result ID: '083f39ae8d74a206f2fab1bb175a1260') in 0.405 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=bf931794ffcb33a1339cfb190c06b4e5 DependenciesID=5e7d82b3d7d1b9c98fc5eebfcbd73702 StaticDependenciesID=67f54e15cfb6d5ddb0351d3cac5bc6b2 
+Importing 'GUID: 9b78cf4063e0db14aba48c42701b2fc3 - Path: Assets/04_Models/Rescoldo/Arte/Rescoldo_Arte_Llano.fbx' with importer (FBXImporter)
+Imported 'GUID: 9b78cf4063e0db14aba48c42701b2fc3' -> (Import Result ID: 'ed962763eea1551cbbab1c2c7983f20c') in 0.265 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c4bb860a0a30d55317c47dfeea7f7ccc DependenciesID=f50f6dfe9af6dfa91ac622337e07105a StaticDependenciesID=ceaa82ae78cb0cd009f4ad1672b9d567 
+Importing 'GUID: 0cbdd331aa616ea4f8419e4ca7844349 - Path: Assets/04_Models/Rescoldo/Arte/Rescoldo_Arte_Forja.fbx' with importer (FBXImporter)
+Imported 'GUID: 0cbdd331aa616ea4f8419e4ca7844349' -> (Import Result ID: 'aea33b4594870c836ec7a7f394a6d525') in 0.102 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c4d0fe240d1aa3fa792971c63f9650b6 DependenciesID=39531f8f7fdfab6bbf8169f24d5d7afd StaticDependenciesID=d71eb0d34c51dc0493152b126b33769b 
+Importing 'GUID: acc6f49c1c82b9148a324f0a5fb5b640 - Path: Assets/04_Models/Rescoldo/Arte/Rescoldo_Arte_Escala.fbx' with importer (FBXImporter)
+Imported 'GUID: acc6f49c1c82b9148a324f0a5fb5b640' -> (Import Result ID: 'cf249a3130952da6327b6ea4c6367d1b') in 0.495 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=87e50d1952b0b85ec543db9f18f7e6ae DependenciesID=cda8748e81bcc01f747d132ba80bb3fd StaticDependenciesID=5f0b8935045220b1bb9fff9220f7db5d 
+Importing 'GUID: cc62e13ee7523fb47ba1bab00f33c37c - Path: Assets/04_Models/Rescoldo/Arte/Rescoldo_Arte_Vado.fbx' with importer (FBXImporter)
+Imported 'GUID: cc62e13ee7523fb47ba1bab00f33c37c' -> (Import Result ID: 'a89055f2789d4cdd023c50dbcab424a2') in 0.209 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=bb0cb0aab2e6840aa7eccc7a7faf6090 DependenciesID=ee2575305c9b73488f6d515116054e27 StaticDependenciesID=5b8e5eda4245e318ab7c3be4f1fee89a 
+Importing 'GUID: 6de877314b37497469bc7d7d37c94052 - Path: Assets/04_Models/Rescoldo/Arte/Rescoldo_Arte_Fuelles.fbx' with importer (FBXImporter)
+Imported 'GUID: 6de877314b37497469bc7d7d37c94052' -> (Import Result ID: '5db365e6374d8c6c5a4593fb57e17357') in 0.201 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=86c0d94efed11e108ab9bf27b1e68793 DependenciesID=a1f9e77f7e3d13f5872918b8f22ca709 StaticDependenciesID=955c53b1c9695ead723df5256be555bb 
+Importing 'GUID: 0e9469fc1b147774f8511c857c9dbde7 - Path: Assets/04_Models/Rescoldo/Arte/Rescoldo_Arte_Caldera.fbx' with importer (FBXImporter)
+Imported 'GUID: 0e9469fc1b147774f8511c857c9dbde7' -> (Import Result ID: 'bfe75282b844a919f7e93d04aee1c6ad') in 2.064 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8727cf9f644272e54a61bf01d50d8364 DependenciesID=d6c0d10668024176177fd330d52f18bc StaticDependenciesID=1651caaf551dd7bd10b8ffa30bac6d44 
+Importing 'GUID: de5b2ed02e7db8e49b2ff75276af649a - Path: Assets/04_Models/Rescoldo/Arte/Rescoldo_Arte_Celdas.fbx' with importer (FBXImporter)
+Imported 'GUID: de5b2ed02e7db8e49b2ff75276af649a' -> (Import Result ID: 'ff1f022cf941344f48cb3b006e39b4f5') in 0.710 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=41fda7ebc293b37bb8e8f2db6b012bc0 DependenciesID=c39a4edfab6ee58e16b5699dfb65eb5c StaticDependenciesID=79c6d22800286a10713a942c218a1755 
+Importing 'GUID: 4d975727796838f4cb28f99528b3ab2f - Path: Assets/04_Models/Rescoldo/Arte/Rescoldo_Arte_Faroles.json' with importer (TextScriptImporter)
+Imported 'GUID: 4d975727796838f4cb28f99528b3ab2f' -> (Import Result ID: 'bcd7908654d05b225723e6d284a3d011') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=9e1e5910ad673eadf6d45635de8b5bfe DependenciesID=c143cfc7611852eeb36041c53f54c39c StaticDependenciesID=7f9737a44a5124fd67fbee25094d7eea 
+Starting new worker id: 0 with log in C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz/Logs/AssetImportWorkerHW0.log
+Refreshing native plugins compatible for Editor in 17.32 ms, found 4 plugins.
+
+Asset Pipeline Refresh (id=c14ac95f752940e46a84ad386dacbe4c): Total: 36.094 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=12 (actual=12, local cache=0, cache server=0)
+		Asset DB Process Time: managed=151 ms, native=17836 ms
+		Asset DB Callback time: managed=4712 ms, native=332 ms
+		Scripting: domain reloads=1, domain reload time=2995 ms, compile time=9778 ms, other=287 ms
+		Project Asset Count: scripts=1563, non-scripts=3583
+		Asset File Changes: new=0, changed=13, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.099ms
+	InvokePackagesCallback: 57.543ms
+	ApplyChangesToAssetFolders: 2.071ms
+	Scan: 693.650ms
+	Collect global state as custom dependencies: 12.458ms
+	OnSourceAssetsModified: 3.191ms
+	CategorizeScriptCompilationAssets: 215.352ms
+	ProcessAssetsWithTransientArtifactChanges: 244.680ms
+	CategorizeAssets: 260.256ms
+	CompileScripts: 9778.263ms
+	ImportOutOfDateAssets: 15986.021ms (10536.219ms without children)
+		ImportManagerImport: 5122.154ms (6.776ms without children)
+			UpdateCategorizedAssets: 0.347ms
+		ReloadNativeAssets: 0.111ms
+		UnloadImportedAssets: 2.862ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 3.109ms
+		ImportSchedulerStart: 321.535ms
+	PostProcessAllAssets: 4959.900ms
+		VCAutoAddAssetPostprocess 172.113ms
+		XRBuildSystem.XRAssetImported 4.056ms
+		PostProcessCallbackCreateDeferredMaterials 0.274ms
+		RaytracingShaderImportPostprocess 0.185ms
+		ShaderAssetModifiedCallback 0.136ms
+		SpeedTreeImporter.PostprocessAllAssets 0.098ms
+		ComputeShaderImportPostprocess 0.096ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.077ms
+		AssemblyValidation.PostprocessAllAssets 0.073ms
+		BlockShaderImporter.PostprocessAllAssets 0.051ms
+		MonoPostProcessAllAssets: 4709.989ms
+			AssetPostprocessor.OnPostprocessAllAssets 2981.948ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 645.578ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 635.297ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 76.440ms
+			SyncVS.PostprocessSyncProject 22.458ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 15.099ms
+			SampleDependencyImporterPostProcessor.OnPostprocessAllAssets 13.964ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 11.956ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 11.229ms
+			AssetChangedListener.OnPostprocessAllAssets 10.966ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 6.284ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 6.043ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 4.458ms
+			MaterialPostprocessor.OnPostprocessAllAssets 4.273ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 3.234ms
+			CinemachineSettings.OnPostprocessAllAssets 2.692ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 2.657ms
+			DomainReloadProcessor.OnPostprocessAllAssets 2.314ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 2.310ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 2.249ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 2.218ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 2.158ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 2.031ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 1.920ms
+			TerrainToolsPostprocessor.OnPostprocessAllAssets 1.895ms
+			PostProcessor.OnPostprocessAllAssets 1.758ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 1.754ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 1.418ms
+			AssetEvents.OnPostprocessAllAssets 1.324ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 1.135ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 1.126ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 1.054ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 1.026ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.982ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.779ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.669ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.633ms
+	PostAssetChangesProfiler: 31.255ms
+	UnloadStreamsBegin: 8.994ms
+	PersistCurrentRevisions: 1.315ms
+	GenerateScriptTypeHashes: 10.355ms
+	GenerateScriptTypeSerializationHashes: 16.257ms
+	Untracked: 3813.066ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.07 seconds
+Scanning for USB devices : 27.142ms
+Initializing Unity extensions:
+Unloading 52 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 7671 unused Assets / (9.2 MB). Loaded Objects now: 8635.
+Memory consumption went from 457.5 MB to 448.3 MB.
+Total: 70.579600 ms (FindLiveObjects: 2.528100 ms CreateObjectMapping: 13.407000 ms MarkObjects: 31.705200 ms  DeleteObjects: 22.929000 ms)
+
+
+Asset Pipeline Refresh (id=cce49ea982e7e1145a82ea215ad0bbee): Total: 1.124 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=1124 ms
+		Asset DB Callback time: managed=0 ms, native=0 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=1563, non-scripts=3583
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	ApplyChangesToAssetFolders: 0.847ms
+	Collect global state as custom dependencies: 0.427ms
+	ProcessAssetsWithTransientArtifactChanges: 0.427ms
+	CategorizeAssets: 372.969ms
+	ImportOutOfDateAssets: 520.338ms (76.740ms without children)
+		ReloadNativeAssets: 0.127ms
+		UnloadImportedAssets: 0.853ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 3.008ms
+		ImportSchedulerStart: 439.597ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.673ms
+	UnloadStreamsBegin: 0.131ms
+	PersistCurrentRevisions: 0.703ms
+	Untracked: 162.017ms
+
+Opening scene 'Assets/00_Scenes/Mundo2_Rescoldo.unity'
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+d3d12: upload buffer was too small for the requested resource! Size: 16777216. Requested: 18375280.
+Loaded scene 'Assets/00_Scenes/Mundo2_Rescoldo.unity'
+	Deserialize:            289.400 ms
+	Integration:            3845.056 ms
+	Integration of assets:  0.466 ms
+	Thread Wait Time:       0.001 ms
+	Total Operation Time:   4134.924 ms
+Unloading 3 unused Assets / (2.8 KB). Loaded Objects now: 9766.
+Memory consumption went from 0.56 GB to 0.56 GB.
+Total: 46.075000 ms (FindLiveObjects: 2.952700 ms CreateObjectMapping: 8.971100 ms MarkObjects: 33.983700 ms  DeleteObjects: 0.164800 ms)
+
+Importing 'GUID: 0142e00f5d9125c47b634847f7a93b33 - Path: Assets/03_Materials/Rescoldo/M_Rescoldo_Cielo.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 0142e00f5d9125c47b634847f7a93b33' -> (Import Result ID: '8af606d3a73e56a45eb11e4a5998c89a') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=d174b6e6ffd8b85c57de9783f85f0661 DependenciesID=0d0edbf04e13ca007aba67fd89afe201 StaticDependenciesID=2ca989796f2b5723c91c1b079785b215 
+Importing 'GUID: 513e61c0dd1625a43908abff77dfd5f4 - Path: Assets/03_Materials/Rescoldo/Arte/M_RescoldoArte_Obsidiana.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 513e61c0dd1625a43908abff77dfd5f4' -> (Import Result ID: 'e4d1f56e34679b81cc31c9fbfcac5672') in 0.006 seconds [static dependencies only]. Details - ImportResultOutputID=163422499d857f43d8fca69077e758a5 DependenciesID=faca61c1df6cec7d7633bee59e29e678 StaticDependenciesID=5cdac61f2627fd8bb9c31635a19d13fc 
+Importing 'GUID: 8424c11addf934f43bd332e19437d502 - Path: Assets/03_Materials/Rescoldo/Arte/M_RescoldoArte_Acantilado.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 8424c11addf934f43bd332e19437d502' -> (Import Result ID: '01bac657016b11fb4585205a25f8438e') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=8ed2a2c9da274436d7c1796e7c85e3a4 DependenciesID=6f83ad73ca3e4d6efa729abe032cf73c StaticDependenciesID=3a05151056ba2ff9805c262418819e3c 
+Importing 'GUID: 75d61cf666ac9b447bfee272c5446893 - Path: Assets/03_Materials/Rescoldo/Arte/M_RescoldoArte_Luz.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 75d61cf666ac9b447bfee272c5446893' -> (Import Result ID: '080ee48c8fc6083e817a44f22f21c8b0') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=c607a7b783289eed0427919d65d8a764 DependenciesID=703e8a9fd0277c3319b2ea3b7a840ef6 StaticDependenciesID=15768ff8c7fc4b36a6358b4bd5e4f54c 
+Importing 'GUID: 185351b61207f7d43be6c3f09925ccff - Path: Assets/03_Materials/Rescoldo/Arte/M_RescoldoArte_Follaje.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 185351b61207f7d43be6c3f09925ccff' -> (Import Result ID: 'a320a85afd6d5e05ae594f6334ca30fc') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=139a9ae97ddc5a6d6434aff3af5ce9ff DependenciesID=015d42be1dea9b4146beb08da31e444e StaticDependenciesID=581086475a2a7a391c94d3fd5e0ecbaf 
+Importing 'GUID: 98ebefa310e46334080ab2633d7b1061 - Path: Assets/03_Materials/Rescoldo/Arte/M_RescoldoArte_Roca.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 98ebefa310e46334080ab2633d7b1061' -> (Import Result ID: '4baecd5c32e4c36532a44357ddf3aaf7') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=e22325cc4daee4052edde83d4fdee8ee DependenciesID=b0db2c68dd4c742c294f6d6785dc20e5 StaticDependenciesID=e8078cc39ed2dd3c7d3a7d5ab5a14555 
+Importing 'GUID: f8f6950b92543aa438ffaf04e3a855f7 - Path: Assets/03_Materials/Rescoldo/Arte/M_RescoldoArte_Piedra.mat' with importer (NativeFormatImporter)
+Imported 'GUID: f8f6950b92543aa438ffaf04e3a855f7' -> (Import Result ID: 'dafd641e0e545ce5ca48c9b0713d97d1') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=e9d5f2e3786fd3531d2c30bed7d6b449 DependenciesID=f54d3e817319378ca3e82599fe57bbfc StaticDependenciesID=37ed0a723e6855c8ff7655756fe2bee0 
+Importing 'GUID: 2a7e3016a0fb7b148b8019dce656440b - Path: Assets/03_Materials/Rescoldo/Arte/M_RescoldoArte_Metal.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 2a7e3016a0fb7b148b8019dce656440b' -> (Import Result ID: '04eb99195735ff3cd75439f9cffe59dd') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=e7747548d434d37884e7119736792bae DependenciesID=ec8f714f2711f829985da6494645bf36 StaticDependenciesID=9a92163d4e2eaff327b562a5c076f732 
+Importing 'GUID: 0d32109ec8c9b6541ae0e44bdbff8798 - Path: Assets/03_Materials/Rescoldo/Arte/M_RescoldoArte_Velo.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 0d32109ec8c9b6541ae0e44bdbff8798' -> (Import Result ID: 'c5ed4a69249a3b16263dd013b9a282f4') in 0.006 seconds [static dependencies only]. Details - ImportResultOutputID=e1fa5e038c887191eea04eb32cd774fc DependenciesID=cf913baf49a17f92506cace2633c4e0e StaticDependenciesID=0644cfe1a25b1a5eb609b635c9410fcb 
+Importing 'GUID: 5e37afc3d4fa9404e8d9a87be496fdaf - Path: Assets/03_Materials/Rescoldo/Arte/M_RescoldoArte_Tela.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 5e37afc3d4fa9404e8d9a87be496fdaf' -> (Import Result ID: '8f2981560f29a482f1dde9c2395d27de') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=3d28080a0e8ef332a4030b89e575e79d DependenciesID=e3ebb7331cee70acb7f366aa035aa522 StaticDependenciesID=2c66457b46002237c315155fc21eeb3d 
+Importing 'GUID: 485b531dbbb916e4b84bce857019e217 - Path: Assets/Settings/Rescoldo_VolumeProfile.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 485b531dbbb916e4b84bce857019e217' -> (Import Result ID: '7691b7a75b6a3ef307338b21b8b3d41d') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=a768e4be012aa91d78ab37a7969bf747 DependenciesID=029320a070dfea11d6f75a76659b13a6 StaticDependenciesID=1b67f77218f807cf3ce7ab462ddb82be 
+Refreshing native plugins compatible for Editor in 9.84 ms, found 4 plugins.
+
+Asset Pipeline Refresh (id=b438b9b71d36f174fa3220d9c4437f9d): Total: 0.549 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=11 (actual=11, local cache=0, cache server=0)
+		Asset DB Process Time: managed=3 ms, native=475 ms
+		Asset DB Callback time: managed=33 ms, native=36 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=1563, non-scripts=3583
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 16
+	ApplyChangesToAssetFolders: 0.516ms
+	Scan: 71.170ms
+	Collect global state as custom dependencies: 0.193ms
+	CategorizeScriptCompilationAssets: 0.059ms
+	ProcessAssetsWithTransientArtifactChanges: 0.201ms
+	CategorizeAssets: 8.944ms
+	ImportOutOfDateAssets: 383.333ms (68.064ms without children)
+		ImportManagerImport: 99.087ms (11.555ms without children)
+			UpdateCategorizedAssets: 0.206ms
+		ReloadNativeAssets: 0.447ms
+		UnloadImportedAssets: 2.948ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 4.298ms
+		ImportSchedulerStart: 208.439ms
+	PostProcessAllAssets: 52.217ms
+		XRBuildSystem.XRAssetImported 16.015ms
+		PostProcessCallbackCreateDeferredMaterials 0.118ms
+		ShaderAssetModifiedCallback 0.096ms
+		SpeedTreeImporter.PostprocessAllAssets 0.079ms
+		RaytracingShaderImportPostprocess 0.078ms
+		ComputeShaderImportPostprocess 0.070ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.055ms
+		MonoPostProcessAllAssets: 33.572ms
+			AssetPostprocessor.OnPostprocessAllAssets 16.173ms
+			MaterialPostprocessor.OnPostprocessAllAssets 4.545ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 2.960ms
+			SyncVS.PostprocessSyncProject 1.845ms
+			PostProcessor.OnPostprocessAllAssets 0.530ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.387ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.304ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.294ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.217ms
+			AssetChangedListener.OnPostprocessAllAssets 0.190ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.069ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.064ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.052ms
+	PostAssetChangesProfiler: 17.614ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.874ms
+	UnloadStreamsBegin: 1.426ms
+	PersistCurrentRevisions: 0.824ms
+	UnloadStreamsEnd: 0.790ms
+	Untracked: 10.735ms
+
+Importing 'GUID: 4fa63d59d54a2d94f9b2d1c49ce5aee5 - Path: Assets/00_Scenes/Mundo2_Rescoldo.unity' with importer (DefaultImporter)
+Imported 'GUID: 4fa63d59d54a2d94f9b2d1c49ce5aee5' -> (Import Result ID: 'f151e4ed66351dbf05f8938cafc1f7de') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=d295f6bb610ff2d08b994aaee6a54fe1 DependenciesID=66d4d9a5a039d3080a2c0a96c3273bbf StaticDependenciesID=fe4d624b5344f46cd16469a900e1bc29 
+Refreshing native plugins compatible for Editor in 7.66 ms, found 4 plugins.
+
+Asset Pipeline Refresh (id=7f4ccd44a413be3438aa014ad4a25d35): Total: 0.401 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=380 ms
+		Asset DB Callback time: managed=5 ms, native=14 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=1563, non-scripts=3583
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 3
+	ApplyChangesToAssetFolders: 1.389ms
+	Scan: 38.503ms
+	Collect global state as custom dependencies: 0.103ms
+	OnSourceAssetsModified: 2.167ms
+	ProcessAssetsWithTransientArtifactChanges: 0.256ms
+	CategorizeAssets: 88.657ms
+	ImportOutOfDateAssets: 237.060ms (36.365ms without children)
+		ImportManagerImport: 11.487ms (1.327ms without children)
+			UpdateCategorizedAssets: 0.059ms
+		ReloadNativeAssets: 0.125ms
+		UnloadImportedAssets: 0.685ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.101ms
+		ImportSchedulerStart: 186.273ms
+	PostProcessAllAssets: 9.172ms
+		XRBuildSystem.XRAssetImported 5.162ms
+		MonoPostProcessAllAssets: 3.432ms
+			SyncVS.PostprocessSyncProject 1.476ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.360ms
+			AssetPostprocessor.OnPostprocessAllAssets 0.182ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.177ms
+			AssetChangedListener.OnPostprocessAllAssets 0.054ms
+	PostAssetChangesProfiler: 8.560ms
+	GatherAllCurrentPrimaryImportResultRevisions: 1.097ms
+	UnloadStreamsBegin: 0.218ms
+	PersistCurrentRevisions: 0.771ms
+	Untracked: 12.737ms
+
+RESCOLDO arte aplicado: 48 mallas, 15 con colisión, 6 provisionales ocultas
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Aplicar () (at Assets/01_Scripts/Editor/RescoldoArte.cs:131)
+HuellasDeLuz.EditorTools.RescoldoArte:AplicarBatch () (at Assets/01_Scripts/Editor/RescoldoArte.cs:59)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 131)
+
+MonoPathRemapper: Attempts to remap: 26467; Successful remaps: 210
+Serialized file version minimum: 22, current 23
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Constanza-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Constanza channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 00000000000032D0, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 00000000000069B0, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 00000000000032D0, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 00000000000069B0, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3356
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1795631451197,"processId":33084,"allocatedMemory":17173515,"memoryLabels":[{"Default":259974},{"Permanent":15516},{"NewDelete":67331},{"Thread":4205176},{"Manager":31429},{"VertexData":8},{"Geometry":816},{"Texture":24},{"Shader":854603},{"Material":24},{"GfxDevice":57368},{"Animation":5816},{"Audio":1544},{"FreeType":8},{"FontEngine":736},{"Physics":2146},{"Physics2D":16},{"Serialization":1744},{"Input":42840},{"JobScheduler":256},{"TextLib":280},{"Mono":48},{"MonoCode":64},{"ScriptingNativeRuntime":1590852},{"BaseObject":1621896},{"Resource":1208},{"Renderer":3080},{"Transform":4685},{"File":12916},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":35549},{"StaticString":3808},{"Utility":2672694},{"Curl":2676},{"PoolAlloc":2264},{"AI":80},{"TypeTree":14869},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":3432},{"CloudService":13144},{"WebRequest":552},{"VR":47114},{"SceneManager":608},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":2377},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":728},{"Hierarchy":1176},{"UIElements":72},{"CoreStats":13688},{"Identifiers":6768},{"Gui":128},{"EditorUtility":123142},{"VersionControl":8},{"Undo":931},{"AssetDatabase":5019817},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":38905},{"Upm":1912},{"UpmDiagnostics":8},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":268},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3486},{"Windowing":456},{"Licensing":776},{"AssetReference":32},{"IPCStream":32}]}
+~StackAllocator(ALLOC_TEMP_MAIN) m_LastAlloc not NULL. Did you forget to call FreeAllStackAllocations()? To get more information, run app with -diag-temp-memory-leak-validation cmd line argument

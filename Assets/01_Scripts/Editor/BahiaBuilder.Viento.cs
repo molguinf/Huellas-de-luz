@@ -1,5 +1,6 @@
 using HuellasDeLuz.Bahia;
 using HuellasDeLuz.World;
+using Unity.Cinemachine;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -61,9 +62,56 @@ namespace HuellasDeLuz.EditorTools
             sonido.volume = 0f;
             sonido.spatialBlend = 0f;
 
+            // Polvo de luz que levantan los pies al deslizarse, como nieve.
+            var polvoGo = new GameObject("Descenso_Polvo");
+            polvoGo.transform.SetParent(p, false);
+            polvoGo.transform.localPosition = new Vector3(0f, 0.08f, -0.2f);
+            var polvo = polvoGo.AddComponent<ParticleSystem>();
+            polvo.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var pm = polvo.main;
+            pm.loop = true;
+            pm.playOnAwake = false;
+            pm.simulationSpace = ParticleSystemSimulationSpace.World;
+            pm.startLifetime = new ParticleSystem.MinMaxCurve(0.6f, 1.3f);
+            pm.startSpeed = new ParticleSystem.MinMaxCurve(0.6f, 2.2f);
+            pm.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.16f);
+            pm.startColor = new Color(0.88f, 0.92f, 1f, 0.8f);
+            pm.gravityModifier = 0.15f;
+            pm.maxParticles = 300;
+            var pe = polvo.emission;
+            pe.rateOverTime = 0f;
+            var psh = polvo.shape;
+            psh.shapeType = ParticleSystemShapeType.Cone;
+            psh.angle = 35f;
+            psh.radius = 0.35f;
+            polvoGo.transform.localRotation = Quaternion.Euler(-150f, 0f, 0f);
+            var pcol = polvo.colorOverLifetime;
+            pcol.enabled = true;
+            var pg = new Gradient();
+            pg.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(new Color(0.75f, 0.85f, 1f), 1f) },
+                new[] { new GradientAlphaKey(0.9f, 0f), new GradientAlphaKey(0f, 1f) });
+            pcol.color = pg;
+            var ppr = polvoGo.GetComponent<ParticleSystemRenderer>();
+            ppr.sharedMaterial = matParticula;
+            ppr.shadowCastingMode = ShadowCastingMode.Off;
+
+            // Cámara propia del descenso: se mueve por código, con prioridad sobre la de juego.
+            var camGo = new GameObject("CM Descenso");
+            camGo.transform.SetParent(systems, false);
+            var cam = camGo.AddComponent<CinemachineCamera>();
+            cam.Priority = 60;
+            LensSettings lens = cam.Lens;
+            lens.FieldOfView = 52f;
+            lens.NearClipPlane = 0.2f;
+            lens.FarClipPlane = 6000f;
+            cam.Lens = lens;
+            camGo.SetActive(false);
+
             Transform t = Node("Descenso_del_Viento", BahiaMapa.Bajada_Puerto[0]);
-            Set(t.gameObject.AddComponent<DescensoDelViento>(), ("ruta", BahiaMapa.Bajada_Puerto), ("player", player), ("interactor", interactor),
-                ("anim", player.GetComponent<AnimacionProtagonista>()), ("estelas", estelas), ("viento", ps), ("sonido", sonido), ("particulas", matParticula));
+            var descenso = t.gameObject.AddComponent<DescensoDelViento>();
+            Set(descenso, ("ruta", BahiaMapa.Bajada_Puerto), ("player", player), ("interactor", interactor), ("postura", player.GetComponent<PosturaDeDescenso>()),
+                ("estelas", estelas), ("viento", ps), ("polvo", polvo), ("sonido", sonido), ("particulas", matParticula), ("camara", cam), ("hud", hud));
+            PuertaDelViento(descenso, BahiaMapa.Bajada_Puerto);
         }
 
         static TrailRenderer Estela(Transform p, string hueso)

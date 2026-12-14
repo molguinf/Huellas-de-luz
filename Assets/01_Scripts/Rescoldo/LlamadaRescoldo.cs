@@ -9,7 +9,9 @@ namespace HuellasDeLuz.Rescoldo
     /// <summary>Q local: suelo comprobado, obstáculos y límite del Ojo. Nunca guía hacia los hitos todavía inaccesibles.</summary>
     public class LlamadaRescoldo : MonoBehaviour
     {
-        const float Paso = 1.25f, Radio = 70.5f;
+        const float Paso = 1.25f;
+        [SerializeField] Material materialLlamada;
+        [SerializeField] AudioClip sonidoLlamada;
         class Nodo
         {
             public Vector2Int celda;
@@ -21,7 +23,9 @@ namespace HuellasDeLuz.Rescoldo
         RescoldoSesion sesion;
         PlayerController player;
         CharacterController capsula;
+        LimiteDeVista limite;
         ParticleSystem estrellas;
+        AudioSource sonido;
         Material material;
         Texture2D textura;
         Coroutine estela;
@@ -36,12 +40,10 @@ namespace HuellasDeLuz.Rescoldo
         {
             get
             {
-                if (sesion.Progreso.Tiene(ContenidoRescoldo.Panorama) && !sesion.Progreso.Tiene(ContenidoRescoldo.A0))
-                {
-                    // A0: hacia Amparo, por la senda barrida (la búsqueda de camino evita las costras).
-                    Vector3 haciaAmparo = player.transform.position - RescoldoMapa.Amparo; haciaAmparo.y = 0;
-                    return RescoldoMapa.Amparo + haciaAmparo.normalized * 1.8f;
-                }
+                if (sesion.Paso != null && sesion.Paso.Activo) return sesion.Paso.Destino();
+                if (sesion.A1 != null && sesion.A1.Activo) return sesion.A1.Destino();
+                if (sesion.A0 != null && (sesion.Progreso.Tiene(ContenidoRescoldo.Guardian) ||
+                    sesion.Progreso.Tiene(ContenidoRescoldo.AmparoDescubierta))) return sesion.A0.Destino;
                 if (sesion.Progreso.Tiene(ContenidoRescoldo.Guardian)) return Observatorio;
                 DialogoRescoldo guardian = FindAnyObjectByType<DialogoRescoldo>();
                 if (guardian == null) return player.transform.position;
@@ -53,11 +55,15 @@ namespace HuellasDeLuz.Rescoldo
         {
             sesion = GetComponent<RescoldoSesion>(); player = sesion.Protagonista;
             capsula = player.GetComponent<CharacterController>();
+            limite = player.GetComponent<LimiteDeVista>();
             CrearEstrellas();
+            sonido = gameObject.AddComponent<AudioSource>();
+            sonido.playOnAwake = false;
+            sonido.spatialBlend = 0f;
         }
         void Update()
         {
-            if (sesion.Hud.Modal || player.Guiada) Detener();
+            if (sesion.Hud.Modal || player.Guiada || sesion.EnCinematica) Detener();
             if (!sesion.Lista || sesion.Hud.Modal || !player.IsGrounded || !sesion.Progreso.Tiene(ContenidoRescoldo.Guardian) || sesion.Progreso.Tiene(ContenidoRescoldo.Panorama)) return;
             Vector3 delta = player.transform.position - Observatorio; delta.y = 0;
             if (delta.magnitude < 2.4f) sesion.Progreso.Activar(ContenidoRescoldo.Panorama);
@@ -72,24 +78,28 @@ namespace HuellasDeLuz.Rescoldo
             if (!sesion.Lista || sesion.Hud.Modal || player.Guiada || player.GetComponent<RegresoDeCeniza>().Recuperando) return false;
             if (Time.time < listo) { sesion.Hud.Avisar("Espera un instante a que vuelva la luz del medallón."); return false; }
             Detener(); ultimaRuta.Clear();
-            ultimaRuta.AddRange(Camino(player.transform.position, DestinoActual));
-            if (ultimaRuta.Count == 0) { sesion.Hud.Avisar("Vuelve a un suelo despejado para seguir la señal."); return false; }
+            ultimaRuta.AddRange(sesion.Paso?.Ruta(player.transform.position) ?? Camino(player.transform.position, DestinoActual));
+            if (ultimaRuta.Count == 0)
+            {
+                if (sesion.A1 == null || !sesion.A1.PedirAyuda())
+                    sesion.Hud.Avisar("Vuelve a un suelo despejado para seguir la señal.");
+                else listo = Time.time + 6;
+                return false;
+            }
             SolicitudesAceptadas++; ParticulasEmitidas = 0; listo = Time.time + 6;
             estrellas.Play();
+            if (sonidoLlamada != null) sonido.PlayOneShot(sonidoLlamada, 0.5f);
+            if (sesion.Paso != null && sesion.Paso.Activo) sesion.Paso.Ayuda();
+            else sesion.A1?.PedirAyuda();
             sesion.RecordarObjetivo();
             estela = StartCoroutine(Recorrer());
-            if (sesion.Progreso.Tiene(ContenidoRescoldo.Panorama)) sesion.Hud.Avisar("Estás explorando El Ojo. [M] muestra dónde están los lugares de la caldera.");
             return true;
         }
         bool Suelo(Vector3 p, out Vector3 apoyado)
         {
             apoyado = default;
             // A0: la estela nunca pasa por encima de una costra (la placa aguanta la búsqueda, pero no a la protagonista).
-            for (int i = 0; i < RescoldoMapa.Costras_A0.Length; i++)
-            {
-                Vector3 c = RescoldoMapa.Costras_A0[i];
-                if (new Vector2(p.x - c.x, p.z - c.z).magnitude < RescoldoMapa.Costras_A0_Radio[i] + 1.4f) return false;
-            }
+            if (SendaRescoldo.EnZonaSinHuella(p)) return false;
             float distancia = float.MaxValue;
             Vector3 origen = new Vector3(p.x, Mathf.Max(player.transform.position.y, 1) + 6, p.z);
             foreach (RaycastHit hit in Physics.RaycastAll(origen, Vector3.down, 14, ~0, QueryTriggerInteraction.Ignore))
@@ -125,9 +135,18 @@ namespace HuellasDeLuz.Rescoldo
             {
                 if (cache.TryGetValue(c, out Nodo existente)) return existente;
                 Nodo nodo = null;
-                if (new Vector2(c.x, c.y).magnitude * Paso <= Radio && Suelo(origen + new Vector3(c.x * Paso, 0, c.y * Paso), out Vector3 p))
+                Vector3 candidato = origen + new Vector3(c.x * Paso, 0, c.y * Paso);
+                if ((limite == null || limite.Permitido(candidato)) && Suelo(candidato, out Vector3 p))
                     nodo = new Nodo { celda = c, punto = p };
                 cache[c] = nodo; return nodo;
+            }
+            if (sesion.A0 != null && sesion.Progreso.Tiene(ContenidoRescoldo.Conversacion) &&
+                !(sesion.A1 != null && sesion.A1.Activo))
+            {
+                float avance = SendaRescoldo.Proyectar(desde, out float lateral);
+                float destino = SendaRescoldo.Proyectar(hasta, out _);
+                if (Mathf.Abs(destino - avance) > 35f)
+                    hasta = SendaRescoldo.Punto(Mathf.MoveTowards(avance, destino, lateral > 6f ? 12f : 30f));
             }
             Nodo inicio = Obtener(Celda(desde)), fin = Obtener(Celda(hasta));
             if (inicio == null || fin == null || !Suelo(desde, out Vector3 apoyoInicial) || !PasoLibre(apoyoInicial, inicio.punto)) return resultado;
@@ -165,7 +184,11 @@ namespace HuellasDeLuz.Rescoldo
             {
                 Vector3 siguiente = Vector3.MoveTowards(p, ultimaRuta[i], Time.deltaTime * 9);
                 recorrido += Vector3.Distance(p, siguiente); p = siguiente;
-                var e = new ParticleSystem.EmitParams { position = p + Vector3.up * 0.12f, startColor = new Color(1, 0.76f, 0.38f), startSize = 0.16f };
+                var e = new ParticleSystem.EmitParams
+                {
+                    position = p + Vector3.up * 0.35f + Random.insideUnitSphere * 0.25f,
+                    applyShapeToPosition = false
+                };
                 estrellas.Emit(e, 2); ParticulasEmitidas += 2;
                 if (Vector3.Distance(p, ultimaRuta[i]) < 0.04f) i++;
                 yield return null;
@@ -176,9 +199,22 @@ namespace HuellasDeLuz.Rescoldo
         {
             var go = new GameObject("Senal_Rescoldo"); go.transform.SetParent(transform, false);
             estrellas = go.AddComponent<ParticleSystem>(); estrellas.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            var main = estrellas.main; main.loop = false; main.playOnAwake = false; main.startSpeed = 0; main.startLifetime = 2.8f; main.maxParticles = 1000; main.simulationSpace = ParticleSystemSimulationSpace.World;
+            var main = estrellas.main;
+            main.loop = false;
+            main.playOnAwake = false;
+            main.startSpeed = 0.2f;
+            main.startLifetime = 2.4f;
+            main.startSize = 0.2f;
+            main.startColor = new Color(1f, 0.82f, 0.46f);
+            main.maxParticles = 700;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
             var emision = estrellas.emission; emision.enabled = false;
             var forma = estrellas.shape; forma.enabled = false;
+            if (materialLlamada != null)
+            {
+                go.GetComponent<ParticleSystemRenderer>().sharedMaterial = materialLlamada;
+                return;
+            }
             var color = estrellas.colorOverLifetime; color.enabled = true;
             var gradiente = new Gradient(); gradiente.SetKeys(new[] { new GradientColorKey(Color.white, 0), new GradientColorKey(Color.white, 1) }, new[] { new GradientAlphaKey(1, 0), new GradientAlphaKey(0, 1) }); color.color = gradiente;
             textura = new Texture2D(32, 32, TextureFormat.RGBA32, false);

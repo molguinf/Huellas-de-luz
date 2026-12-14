@@ -1,0 +1,7 @@
+OK Recarga real de la partida al pie
+OK Diálogo avanzado con E
+OK Eco de las reglas desde la galería inferior
+OK Depositar sin ceniza conserva la configuración
+OK Se puede retirar y transportar una palada
+FALLO Depositar en (-273.30, 6.00, -26.62) / sin indicación
+FALLO Guardar y cargar una cesta a media carga

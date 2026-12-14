@@ -1,0 +1,18 @@
+OK Se inicia la escena con los dos acertijos conectados
+OK El puente oriental tiene suelo y permite avanzar tras A1
+OK Entrar a la terraza registra el checkpoint de la cantera
+OK Vera explica las tres miradas
+OK La silla 1 activa la cámara de perspectiva
+OK El grabado 1 queda alineado usando la entrada del ratón
+OK La silla 2 activa la cámara de perspectiva
+OK El grabado 2 queda alineado usando la entrada del ratón
+OK La silla 3 activa la cámara de perspectiva
+OK El grabado 3 queda alineado usando la entrada del ratón
+OK Vera abre la veta y se habilita la Cornisa
+OK Damián explica el pulso y se registra el checkpoint
+OK Fuelle de 3 segundos completa cuatro pulsos
+OK Fuelle de 4 segundos completa cuatro pulsos
+OK Fuelle de 6 segundos completa cuatro pulsos
+OK Damián pone en marcha los ductos
+OK El descenso acaba en el checkpoint del Pie de la Escala
+OK La resolución de los dos acertijos se conserva al recargar

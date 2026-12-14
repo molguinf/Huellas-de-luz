@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
@@ -8,24 +9,38 @@ using UnityEngine.UI;
 
 namespace HuellasDeLuz.Rescoldo
 {
+    /// <summary>Una intervención de una conversación. Hablante vacío = acotación (en cursiva, sin nombre).</summary>
+    public struct LineaRescoldo
+    {
+        public string Hablante, Texto;
+        public Action AlMostrar;
+        public LineaRescoldo(string hablante, string texto, Action alMostrar = null) { Hablante = hablante; Texto = texto; AlMostrar = alMostrar; }
+    }
+
     /// <summary>Presentación uGUI local. No usa UiKit, GameHUD, PauseMenu ni Guion.</summary>
     [DefaultExecutionOrder(-150)]
     public class RescoldoHUD : MonoBehaviour
     {
-        static readonly Color Carbon = new Color(0.114f, 0.102f, 0.133f, 0.96f);
-        static readonly Color Claro = new Color(0.94f, 0.91f, 0.88f);
-        static readonly Color Ambar = new Color(0.95f, 0.70f, 0.42f);
-        static readonly Color Suave = new Color(0.77f, 0.73f, 0.70f);
+        static readonly Color Carbon = new Color(0.02f, 0.03f, 0.07f, 0.84f);
+        static readonly Color Claro = HuellasDeLuz.UI.EstiloHuellas.Perla;
+        static readonly Color Ambar = HuellasDeLuz.UI.EstiloHuellas.Oro;
+        static readonly Color Suave = HuellasDeLuz.UI.EstiloHuellas.Niebla;
         Font fuente;
         Canvas canvas;
-        GameObject objetivo, indicacion, dialogo, cuaderno, pausa, accesoDiario;
-        Text textoObjetivo, textoIndicacion, hablante, textoDialogo, continuar, aviso, lectura;
+        GameObject objetivo, indicacion, dialogo, cuaderno, pausa, opciones, accesoDiario;
+        Text textoObjetivo, textoIndicacion, hablante, textoDialogo, continuar, aviso, lectura, zona, reiniciar;
         CanvasGroup grupoObjetivo, grupoIndicacion, grupoAviso, fundido;
         RectTransform listaContenido, lecturaContenido;
         ScrollRect listaScroll, lecturaScroll;
         readonly List<GameObject> botonesNotas = new List<GameObject>();
         readonly List<Text> etiquetasCategorias = new List<Text>();
         readonly List<string> paginas = new List<string>();
+        readonly List<string> hablantesPagina = new List<string>();
+        readonly List<Action> accionesPagina = new List<Action>();
+        /// <summary>Nombre con el que aparece la protagonista en las conversaciones.</summary>
+        public const string Protagonista = "Tú";
+        public Action SolicitarReinicio;
+        float confirmarReinicio;
         ProgresoRescoldo progreso;
         string categoria = "Pistas", seleccion = "";
         string objetivoActual = "";
@@ -36,10 +51,11 @@ namespace HuellasDeLuz.Rescoldo
         int cuerpo = 32;
         RectTransform mapaPanel;
         MapaRescoldoUI mapa;
-        public Action SolicitarRecordatorio, SolicitarGuardar;
+        public Action SolicitarRecordatorio;
+        public Action<bool> SolicitarSalida;
         public bool DialogoAbierto => dialogo != null && dialogo.activeSelf;
         public bool DiarioAbierto => cuaderno != null && cuaderno.activeSelf;
-        public bool PausaAbierta => pausa != null && pausa.activeSelf;
+        public bool PausaAbierta => pausa != null && (pausa.activeSelf || opciones.activeSelf);
         public bool Modal => DialogoAbierto || DiarioAbierto || PausaAbierta;
         public bool IndicacionVisible => indicacion.activeSelf && !string.IsNullOrEmpty(textoIndicacion.text);
         public bool ObjetivoVisible => grupoObjetivo.alpha > 0.01f;
@@ -47,12 +63,38 @@ namespace HuellasDeLuz.Rescoldo
         public string TextoIndicacion => textoIndicacion.text;
         public int NumeroPaginas => paginas.Count;
         public Canvas Canvas => canvas;
+        public string HablanteActual => DialogoAbierto ? hablante.text : "";
+        public int PaginaActual => pagina;
+        public IEnumerator MostrarTituloInicial() => MostrarTitulo("El Rescoldo", "MUNDO 2");
+
+        public IEnumerator MostrarTitulo(string nombre, string capitulo)
+        {
+            var placa = Caja(canvas.GetComponent<RectTransform>(), "Título del mundo",
+                new Vector2(0.5f, 0.5f), new Vector2(0, 145), new Vector2(760, 162),
+                new Color(Carbon.r, Carbon.g, Carbon.b, 0.86f));
+            var grupo = placa.gameObject.AddComponent<CanvasGroup>();
+            grupo.blocksRaycasts = false;
+            grupo.interactable = false;
+            Texto(placa, "Capítulo", capitulo, 26, Ambar, new Vector4(0, 110, 0, 8), TextAnchor.MiddleCenter);
+            Texto(placa, "Nombre", nombre, 64, Claro, new Vector4(0, 20, 0, 47), TextAnchor.MiddleCenter);
+            Caja(placa, "Línea", new Vector2(0.5f, 0), new Vector2(0, 18), new Vector2(180, 2), Ambar);
+            for (float t = 0; t < 4.5f; t += Time.unscaledDeltaTime)
+            {
+                grupo.alpha = Mathf.Min(Mathf.Clamp01(t / 0.6f), Mathf.Clamp01((4.5f - t) / 0.8f));
+                yield return null;
+            }
+            Destroy(placa.gameObject);
+        }
+
+        public void MostrarZona(string texto) { if (zona != null && zona.text != texto) zona.text = texto; }
 
         void Awake()
         {
-            fuente = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            fuente = HuellasDeLuz.UI.EstiloHuellas.Texto;
             cuerpo = Mathf.Clamp(PlayerPrefs.GetInt("rescoldo.ui.cuerpo", 32), 30, 38);
             Construir();
+            // La interfaz de la Bahía, común a todos los mundos (solo aspecto).
+            HuellasDeLuz.UI.InterfazMundo.Vestir(canvas);
             dialogo.SetActive(false); cuaderno.SetActive(false); pausa.SetActive(false);
             objetivo.SetActive(false); indicacion.SetActive(false);
         }
@@ -79,6 +121,8 @@ namespace HuellasDeLuz.Rescoldo
             grupoObjetivo.alpha = Mathf.MoveTowards(grupoObjetivo.alpha, mostrarObjetivo ? 1f : 0f, dt * 4f);
             grupoAviso.alpha = Mathf.MoveTowards(grupoAviso.alpha,
                 habilitada && !Modal && (avisoError || Time.unscaledTime < hastaAviso) ? 1f : 0f, dt * 4f);
+            if (reiniciar != null && confirmarReinicio > 0f && Time.unscaledTime > confirmarReinicio)
+            { confirmarReinicio = 0f; reiniciar.text = "Reiniciar mundo"; }
             if (DialogoAbierto && paginas.Count > 0)
             {
                 string linea = paginas[pagina];
@@ -103,6 +147,8 @@ namespace HuellasDeLuz.Rescoldo
         public void Avisar(string texto, bool error = false)
         {
             if (avisoError && !error) return;
+            if (aviso.text != texto || Time.unscaledTime > hastaAviso)
+                HuellasDeLuz.Audio.AudioDirector.Sfx(error ? "error" : "pista", error ? 0.4f : 0.45f);
             aviso.text = texto;
             avisoError = error;
             hastaAviso = Time.unscaledTime + 3.5f;
@@ -110,35 +156,60 @@ namespace HuellasDeLuz.Rescoldo
         public void LimpiarError() { avisoError = false; hastaAviso = 0f; }
         public void AbrirDialogo(string nombre, IList<string> lineas, Action alFinal)
         {
-            if (Modal) return;
-            paginas.Clear();
-            foreach (string linea in lineas)
+            var conversacion = new List<LineaRescoldo>();
+            foreach (string l in lineas) conversacion.Add(new LineaRescoldo(nombre, l));
+            AbrirConversacion(conversacion, alFinal);
+        }
+        /// <summary>Conversación con varios hablantes. AlMostrar se llama al aparecer cada intervención (reacciones, gestos).</summary>
+        public bool AbrirConversacion(IList<LineaRescoldo> lineas, Action alFinal)
+        {
+            if (Modal) return false;
+            HuellasDeLuz.Audio.AudioDirector.Sfx("voz", 0.8f);
+            paginas.Clear(); hablantesPagina.Clear(); accionesPagina.Clear();
+            foreach (LineaRescoldo linea in lineas)
             {
+                bool primera = true;
                 var actual = new StringBuilder();
-                foreach (string palabra in linea.Split(new[] { ' ', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries))
+                foreach (string palabra in (linea.Texto ?? "").Split(new[] { ' ', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries))
                 {
                     if (actual.Length > 0 && actual.Length + palabra.Length + 1 > 145)
-                    { paginas.Add(actual.ToString()); actual.Clear(); }
+                    {
+                        paginas.Add(actual.ToString()); hablantesPagina.Add(linea.Hablante ?? "");
+                        accionesPagina.Add(primera ? linea.AlMostrar : null); primera = false; actual.Clear();
+                    }
                     if (actual.Length > 0) actual.Append(' ');
                     actual.Append(palabra);
                 }
-                if (actual.Length > 0) paginas.Add(actual.ToString());
+                if (actual.Length > 0)
+                {
+                    paginas.Add(actual.ToString()); hablantesPagina.Add(linea.Hablante ?? "");
+                    accionesPagina.Add(primera ? linea.AlMostrar : null);
+                }
             }
-            if (paginas.Count == 0) { alFinal?.Invoke(); return; }
-            pagina = 0; revelado = 0;
-            hablante.text = nombre;
-            textoDialogo.text = "";
+            if (paginas.Count == 0) { alFinal?.Invoke(); return true; }
             alCerrarDialogo = alFinal;
             dialogo.SetActive(true);
             SetIndicacion(null);
+            MostrarPagina(0);
+            return true;
+        }
+        void MostrarPagina(int i)
+        {
+            pagina = i; revelado = 0; textoDialogo.text = "";
+            string quien = hablantesPagina[i];
+            bool acotacion = string.IsNullOrEmpty(quien);
+            hablante.text = acotacion ? "" : quien;
+            hablante.color = quien == Protagonista ? Claro : Ambar;
+            textoDialogo.fontStyle = acotacion ? FontStyle.Italic : FontStyle.Normal;
+            textoDialogo.color = acotacion ? Suave : Claro;
+            accionesPagina[i]?.Invoke();
         }
         public void AvanzarDialogo()
         {
             if (!DialogoAbierto) return;
             if (revelado < paginas[pagina].Length)
             { revelado = paginas[pagina].Length; textoDialogo.text = paginas[pagina]; return; }
-            pagina++;
-            if (pagina < paginas.Count) { revelado = 0; textoDialogo.text = ""; return; }
+            if (pagina + 1 < paginas.Count) { MostrarPagina(pagina + 1); return; }
             dialogo.SetActive(false);
             Action callback = alCerrarDialogo;
             alCerrarDialogo = null;
@@ -147,7 +218,9 @@ namespace HuellasDeLuz.Rescoldo
         public void AbrirDiario()
         {
             if (DialogoAbierto) return;
-            pausa.SetActive(false); cuaderno.SetActive(true);
+            CerrarPaneles();
+            HuellasDeLuz.Audio.AudioDirector.Sfx("hojas", 0.5f);
+            cuaderno.SetActive(true);
             ActualizarDiario(); SetIndicacion(null);
         }
         public void AbrirMapa() { AbrirDiario(); SeleccionarCategoria("Mapa"); }
@@ -155,9 +228,18 @@ namespace HuellasDeLuz.Rescoldo
         public void AbrirPausa()
         {
             if (DialogoAbierto) return;
-            cuaderno.SetActive(false); pausa.SetActive(true); SetIndicacion(null);
+            CerrarPaneles();
+            pausa.SetActive(true);
+            SetIndicacion(null);
         }
-        public void CerrarPaneles() { cuaderno.SetActive(false); pausa.SetActive(false); }
+        public void CerrarPaneles()
+        {
+            cuaderno.SetActive(false);
+            pausa.SetActive(false);
+            opciones.SetActive(false);
+            confirmarReinicio = 0f;
+            reiniciar.text = "Reiniciar mundo";
+        }
         public void SeleccionarCategoria(string nombre)
         {
             if (Array.IndexOf(ContenidoRescoldo.Categorias, nombre) < 0) return;
@@ -235,7 +317,7 @@ namespace HuellasDeLuz.Rescoldo
         }
         Button Boton(Transform padre, string nombre, string etiqueta, Vector2 ancla, Vector2 pos, Vector2 tam, Action accion)
         {
-            RectTransform r = Caja(padre, nombre, ancla, pos, tam, new Color(0.23f, 0.18f, 0.23f, 1));
+            RectTransform r = Caja(padre, nombre, ancla, pos, tam, new Color(1f, 1f, 1f, 0.06f));
             Image image = r.GetComponent<Image>(); image.raycastTarget = true;
             Button b = r.gameObject.AddComponent<Button>(); b.targetGraphic = image;
             ColorBlock c = b.colors; c.highlightedColor = new Color(1, 0.86f, 0.66f); c.selectedColor = c.highlightedColor; b.colors = c;
@@ -269,14 +351,14 @@ namespace HuellasDeLuz.Rescoldo
             RectTransform o = Caja(root, "Objetivo_Actual", new Vector2(0, 1), new Vector2(48, -48), new Vector2(700, 112), Carbon);
             objetivo = o.gameObject; grupoObjetivo = objetivo.AddComponent<CanvasGroup>(); grupoObjetivo.alpha = 0;
             Caja(o, "Acento", Vector2.zero, Vector2.zero, new Vector2(3, 112), Ambar);
-            Texto(o, "Zona", "EL OJO", 20, Ambar, new Vector4(24, 70, 20, 12));
+            zona = Texto(o, "Zona", "EL OJO", 20, Ambar, new Vector4(24, 70, 20, 12));
             textoObjetivo = Texto(o, "Objetivo", "", 28, Claro, new Vector4(24, 14, 20, 42));
             RectTransform p = Caja(root, "Interaccion_Contextual", new Vector2(0.5f, 0), new Vector2(0, 104), new Vector2(620, 64), Carbon);
             indicacion = p.gameObject; grupoIndicacion = indicacion.AddComponent<CanvasGroup>();
             textoIndicacion = Texto(p, "Accion", "", 28, Claro, new Vector4(18, 8, 18, 8), TextAnchor.MiddleCenter);
-            RectTransform ayuda = Caja(root, "Acceso_Diario", new Vector2(1, 0), new Vector2(-48, 36), new Vector2(650, 42), Carbon);
+            RectTransform ayuda = Caja(root, "Acceso_Diario", new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(1500, 40), new Color(0.02f, 0.03f, 0.07f, 0.45f));
             accesoDiario = ayuda.gameObject;
-            Texto(ayuda, "Tecla", "[Q] Señal    [M] Mapa    [Tab] Cuaderno", 22, Suave, Vector4.zero, TextAnchor.MiddleCenter);
+            Texto(ayuda, "Tecla", HuellasDeLuz.UI.EstiloHuellas.Teclas, 22, Suave, Vector4.zero, TextAnchor.MiddleCenter);
             RectTransform a = Caja(root, "Aviso", new Vector2(1, 1), new Vector2(-48, -48), new Vector2(800, 116), Carbon);
             grupoAviso = a.gameObject.AddComponent<CanvasGroup>(); grupoAviso.alpha = 0;
             aviso = Texto(a, "Texto", "", 26, Claro, new Vector4(24, 12, 24, 12), TextAnchor.MiddleLeft);
@@ -313,14 +395,23 @@ namespace HuellasDeLuz.Rescoldo
             Texto(t, "Texto", "El Rescoldo", 56, Ambar, Vector4.zero, TextAnchor.MiddleCenter);
             Boton(pause, "Reanudar", "Reanudar", new Vector2(0.5f, 0.5f), new Vector2(0, 160), new Vector2(450, 66), CerrarPaneles);
             Boton(pause, "Diario", "Cuaderno", new Vector2(0.5f, 0.5f), new Vector2(0, 74), new Vector2(450, 66), AbrirDiario);
-            Boton(pause, "Guardar", "Guardar estado", new Vector2(0.5f, 0.5f), new Vector2(0, -12), new Vector2(450, 66), () => { CerrarPaneles(); SolicitarGuardar?.Invoke(); });
-            Boton(pause, "Tamano", "Cambiar tamaño del texto", new Vector2(0.5f, 0.5f), new Vector2(0, -98), new Vector2(450, 66), () =>
+            opciones = HuellasDeLuz.UI.UiKit.OptionsPanel(root, () => { opciones.SetActive(false); pausa.SetActive(true); });
+            opciones.SetActive(false);
+            Boton(pause, "Opciones", "Opciones", new Vector2(0.5f, 0.5f), new Vector2(0, -12), new Vector2(450, 66),
+                () => { CerrarPaneles(); opciones.SetActive(true); });
+            Boton(pause, "Menú", "Volver al menú principal", new Vector2(0.5f, 0.5f), new Vector2(0, -98), new Vector2(450, 66),
+                () => SolicitarSalida?.Invoke(false));
+            Boton(pause, "Salir", "Salir al escritorio", new Vector2(0.5f, 0.5f), new Vector2(0, -184), new Vector2(450, 66),
+                () => SolicitarSalida?.Invoke(true));
+            Button nuevo = Boton(pause, "Reiniciar", "Reiniciar mundo", new Vector2(0.5f, 0.5f), new Vector2(0, -270), new Vector2(450, 66), () =>
             {
-                cuerpo = cuerpo == 32 ? 36 : 32; textoDialogo.fontSize = lectura.fontSize = cuerpo;
-                PlayerPrefs.SetInt("rescoldo.ui.cuerpo", cuerpo); PlayerPrefs.Save();
+                // Dos pulsaciones: la primera solo pide confirmación.
+                if (confirmarReinicio <= 0f) { confirmarReinicio = Time.unscaledTime + 4f; reiniciar.text = "Pulsa otra vez para confirmar"; return; }
+                confirmarReinicio = 0f; SolicitarReinicio?.Invoke();
             });
+            reiniciar = nuevo.GetComponentInChildren<Text>();
             Texto(pause, "Estado", "[Esc]  Volver al juego", 24, Suave, new Vector4(100, 100, 100, 800), TextAnchor.LowerCenter);
-            RectTransform fade = Rellenar(root, "Fundido_Ceniza", new Color(0.14f, 0.11f, 0.16f), Vector4.zero);
+            RectTransform fade = Rellenar(root, "Fundido_Ceniza", new Color(0.01f, 0.015f, 0.04f), Vector4.zero);
             fundido = fade.gameObject.AddComponent<CanvasGroup>(); fundido.alpha = 0; fundido.blocksRaycasts = false;
         }
     }

@@ -40,15 +40,33 @@ namespace HuellasDeLuz.Bahia
         [SerializeField] Canal[] canales = null;
         [SerializeField] Partidor[] partidores = null;
         [SerializeField] float tiempoCanal = 2.2f;
+        [Tooltip("Divide todos los tiempos: el agua corre más deprisa y no se espera sin nada que hacer.")]
+        [SerializeField] float rapidez = 2.5f;
         [SerializeField] GameHUD hud = null;
 
         MaterialPropertyBlock bloque;
         Coroutine corriendo;
+        ParticleSystem chispas;
+        readonly Dictionary<Renderer, (float u, Vector3 p)[]> trazos = new Dictionary<Renderer, (float, Vector3)[]>();
+        bool siguiendo;
 
         public bool Resuelto => GameState.Has(BahiaIds.AguaLlega);
         public IReadOnlyList<Partidor> Partidores => partidores;
         /// <summary>El recorrido elegido moja el árbol, las terrazas y el acueducto: la poza desborda hacia algo.</summary>
         public bool RutaCompleta { get; private set; }
+
+        public Partidor SiguientePartidor
+        {
+            get
+            {
+                // Señala el primer desvío que interrumpe el recorrido completo del agua.
+                if (partidores == null || partidores.Length < 4) return null;
+                for (int i = 0; i < 4; i++)
+                    if (partidores[i] != null && partidores[i].Salida == 0)
+                        return partidores[i];
+                return null;
+            }
+        }
 
         static readonly string[] Solucion =
             { "Estanque", "Estanque_P1", "P1_T1", "P2_T2", "P3_Arbol", Poza, "Arbol_P4", "P4_Acueducto", "Cano_Acueducto", "Acueducto", "Cascada_Acueducto" };
@@ -169,10 +187,80 @@ namespace HuellasDeLuz.Bahia
             corriendo = StartCoroutine(Correr());
         }
 
+        /// <summary>Puntos del eje de una cinta de agua ordenados por avance (uv.x), para saber dónde va el frente.</summary>
+        (float u, Vector3 p)[] Trazo(Renderer r)
+        {
+            if (trazos.TryGetValue(r, out var t))
+                return t;
+            t = null;
+            MeshFilter mf = r.GetComponent<MeshFilter>();
+            if (mf != null && mf.sharedMesh != null && mf.sharedMesh.isReadable)
+            {
+                Mesh m = mf.sharedMesh;
+                var uv = new List<Vector2>();
+                m.GetUVs(0, uv);
+                Vector3[] v = m.vertices;
+                if (uv.Count == v.Length && v.Length > 1)
+                {
+                    var lista = new List<(float, Vector3)>();
+                    for (int i = 0; i < v.Length; i++)
+                        lista.Add((uv[i].x, r.transform.TransformPoint(v[i])));
+                    lista.Sort((a, b) => a.Item1.CompareTo(b.Item1));
+                    t = lista.ToArray();
+                }
+            }
+            trazos[r] = t;
+            return t;
+        }
+
+        static Vector3 Frente((float u, Vector3 p)[] t, float nivel)
+        {
+            Vector3 suma = Vector3.zero;
+            int n = 0;
+            float mejor = float.MaxValue;
+            foreach (var (u, p) in t)
+                mejor = Mathf.Min(mejor, Mathf.Abs(u - nivel));
+            foreach (var (u, p) in t)
+                if (Mathf.Abs(u - nivel) <= mejor + 0.02f) { suma += p; n++; }
+            return n > 0 ? suma / n : t[0].p;
+        }
+
+        void Chispas(Vector3 p)
+        {
+            if (chispas == null)
+            {
+                var go = new GameObject("Chispas_FrenteDeAgua");
+                go.transform.SetParent(transform, false);
+                chispas = go.AddComponent<ParticleSystem>();
+                chispas.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                var main = chispas.main;
+                main.loop = false;
+                main.playOnAwake = false;
+                main.startLifetime = new ParticleSystem.MinMaxCurve(0.6f, 1.2f);
+                main.startSpeed = new ParticleSystem.MinMaxCurve(0.3f, 1.2f);
+                main.startSize = new ParticleSystem.MinMaxCurve(0.08f, 0.2f);
+                main.startColor = new ParticleSystem.MinMaxGradient(new Color(0.75f, 0.9f, 1f, 0.9f), new Color(1f, 0.92f, 0.7f, 0.9f));
+                main.gravityModifier = -0.05f;
+                main.maxParticles = 400;
+                main.simulationSpace = ParticleSystemSimulationSpace.World;
+                var em = chispas.emission;
+                em.rateOverTime = 0f;
+                var sh = chispas.shape;
+                sh.enabled = false;
+                Material m = FindAnyObjectByType<Llamada>()?.MaterialEstrellas;
+                var pr = go.GetComponent<ParticleSystemRenderer>();
+                if (m != null) pr.sharedMaterial = m;
+                else pr.enabled = false;
+            }
+            var e = new ParticleSystem.EmitParams { position = p + Vector3.up * 0.15f + UnityEngine.Random.insideUnitSphere * 0.3f, applyShapeToPosition = false };
+            chispas.Emit(e, 1);
+        }
+
         IEnumerator Correr()
         {
             List<(string tramo, float nivel)> ruta = Trazar(out bool arbol, out bool terrazas, out bool acueducto);
             RutaCompleta = arbol && terrazas && acueducto;
+            siguiendo = RutaCompleta;
             foreach (Canal c in canales)
                 if (!ruta.Exists(r => r.tramo == c.nombre))
                     c.objetivo = c.minimo;
@@ -187,7 +275,10 @@ namespace HuellasDeLuz.Bahia
                 while (c.nivel < nivel - 0.02f)
                     yield return null;
             }
-            yield return new WaitForSeconds(0.8f);
+            if (siguiendo)
+                CameraSystem.OrbitCameraInput.Instancia?.Soltar();
+            siguiendo = false;
+            yield return new WaitForSeconds(0.3f);
             if (RutaCompleta)
             {
                 GameState.Set(BahiaIds.AguaLlega);
@@ -216,9 +307,25 @@ namespace HuellasDeLuz.Bahia
             {
                 if (Mathf.Approximately(c.nivel, c.objetivo))
                     continue;
-                float t = c.tiempo > 0f ? c.tiempo : tiempoCanal;
+                float t = (c.tiempo > 0f ? c.tiempo : tiempoCanal) / Mathf.Max(0.1f, rapidez);
+                bool sube = c.objetivo > c.nivel;
                 c.nivel = Mathf.MoveTowards(c.nivel, c.objetivo, Time.deltaTime / t);
                 Pintar(c);
+                // El frente del agua se ve avanzar: chispas de luz donde llega ahora, y en la ruta buena la mirada lo sigue.
+                if (sube && c.agua != null && c.subida <= 0f && Trazo(c.agua) is var tr && tr != null)
+                {
+                    Vector3 f = Frente(tr, c.nivel);
+                    if (UnityEngine.Random.value < 0.6f) Chispas(f);
+                    if (siguiendo && CameraSystem.OrbitCameraInput.Instancia != null)
+                    {
+                        Transform j = GameObject.FindWithTag("Player")?.transform;
+                        if (j != null && (f - j.position).sqrMagnitude < 90f * 90f)
+                        {
+                            Vector3 d = f - j.position;
+                            CameraSystem.OrbitCameraInput.Instancia.Guiar(Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg, 18f, 0f, 2f, 1.2f);
+                        }
+                    }
+                }
             }
         }
     }

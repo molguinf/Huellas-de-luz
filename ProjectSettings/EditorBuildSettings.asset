@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/00_Scenes/Menu_Principal.unity
     guid: f15760ffc2d98724e86fb79a7e4669e5
   - enabled: 1
+    path: Assets/00_Scenes/Intro_Historia.unity
+    guid: 502a7f35ad7ba9541a4860f60ba685f5
+  - enabled: 1
     path: Assets/00_Scenes/Mundo1_Faro.unity
     guid: e4f60093295c3214ba6505ee1b40a3e5
   - enabled: 0
@@ -16,6 +19,18 @@ EditorBuildSettings:
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
     path: Assets/00_Scenes/Mundo1_Bahia.unity
-    guid: 00000000000000000000000000000000
+    guid: 03067e488c74d9247a65779e0714e899
+  - enabled: 1
+    path: Assets/00_Scenes/Mundo2_Rescoldo.unity
+    guid: 4fa63d59d54a2d94f9b2d1c49ce5aee5
+  - enabled: 1
+    path: Assets/00_Scenes/Mundo3_RuinasDelRecuerdo.unity
+    guid: 006d8a1fccb58ae44bc2f4973831b355
+  - enabled: 1
+    path: Assets/00_Scenes/Mundo4_JardinesDeLasAlmas.unity
+    guid: 7ca274a450d43a14fac78e8fff325932
+  - enabled: 1
+    path: Assets/00_Scenes/Mundo5_ReinoDeLosPerritos.unity
+    guid: aa6be68210d85a843a960117363949eb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

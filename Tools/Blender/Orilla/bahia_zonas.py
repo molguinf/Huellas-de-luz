@@ -21,8 +21,46 @@ MUSGO = (0.16, 0.26, 0.24)
 TELA = (0.26, 0.31, 0.50)
 LOSA = (0.30, 0.33, 0.45)
 LOSA_CLARA = (0.42, 0.45, 0.58)
+
+# Alturas del terreno ya calculadas: el mismo punto se pide muchas veces (losas, pretiles, barandillas) y cada cálculo
+# recorre todos los caminos de la bahía. precalcular() las pide de una vez con numpy.
+_ALTURAS = {}
+
+
+def terreno(x, y):
+    k = (round(float(x), 3), round(float(y), 3))
+    h = _ALTURAS.get(k)
+    if h is None:
+        h = _ALTURAS[k] = K.terreno(k[0], k[1])
+    return h
+
+
+def precalcular(puntos):
+    faltan = sorted({(round(float(x), 3), round(float(y), 3)) for x, y in puntos} - _ALTURAS.keys())
+    if not faltan:
+        return
+    xs = np.array([x for x, _ in faltan])
+    ys = np.array([y for _, y in faltan])
+    for k, h in zip(faltan, K.T.altura(xs, ys)):
+        _ALTURAS[k] = float(h)
 SITIO = {n: (x, y, z) for n, x, y, z in M.SITIOS}
 CAMINO = {n: p for n, _, _, p in M.CAMINOS}
+SEMI = {n: s for n, s, _, _ in M.CAMINOS}
+# Tramos de pretil ya colocados (x, y): la barandilla automática no duplica un pretil que ya existe.
+PRETILES = []
+# Sitios donde un camino desemboca en otra cosa (escaleras, rellanos, arcos): ahí nunca va una barandilla automática.
+ENTRADAS = ("Marisma_Entrada", "Marisma_Salida", "Escala_Pie", "Escala_Cima", "Gran_Arco", "Rampa_Pie", "Salida_Grieta", "Piedra_Cabo")
+
+
+def dist_caminos(x, y, salvo=()):
+    """Distancia al borde del camino más cercano (negativa: dentro del camino)."""
+    mejor = 1e9
+    for nombre, pts in CAMINO.items():
+        if nombre in salvo:
+            continue
+        d, _ = K.T.distancia_camino(np.array([float(x)]), np.array([float(y)]), pts)
+        mejor = min(mejor, float(d[0]) - SEMI[nombre])
+    return mejor
 M_CANAL = {n: p for n, p in M.CANALES}
 
 
@@ -47,8 +85,47 @@ def losas(ob, puntos, ancho, paso=2.4, seed=1, sobre=True):
     """Pavimento gastado que sigue el suelo. Faltan losas aquí y allá: aquí pasó mucha gente hace mucho."""
     rng = random.Random(seed)
     filas = por_tramos(puntos, paso)
+    cache = {}
+    vecinos = ((0, 0), (1.1, 0), (-1.1, 0), (0, 1.1), (0, -1.1))
+
+    def suelo(x, y):
+        """Lo más alto del terreno alrededor del punto. La malla del terreno es una rejilla de 2 m y entre sus vértices
+        no coincide con una losa plana: con la altura del punto solo, el terreno asomaba por encima del camino
+        (correcciones 2026-12-14). Mismo resultado para el mismo punto: las filas vecinas siguen encajando."""
+        k = (round(x, 3), round(y, 3))
+        if k not in cache:
+            cache[k] = max(terreno(x + dx, y + dy) for dx, dy in vecinos)
+        return cache[k]
+
+    if sobre:
+        # Todas las alturas que se van a pedir, de una vez (sin tocar el azar de las losas).
+        pedir = []
+        n_ = max(2, int(ancho * 2 / 1.7))
+        for (p, d), (q, e) in zip(filas[:-1], filas[1:]):
+            l0, l1 = Vector((-d.y, d.x, 0)), Vector((-e.y, e.x, 0))
+            esquinas = [p - l0 * (ancho + 0.15), p + l0 * (ancho + 0.15), q + l1 * (ancho + 0.15), q - l1 * (ancho + 0.15)]
+            for k in range(n_):
+                u0, u1 = -ancho + 2 * ancho * k / n_, -ancho + 2 * ancho * (k + 1) / n_ - 0.08
+                esquinas += [p + l0 * u0, p + l0 * u1, q + l1 * u1, q + l1 * u0]
+            for v in esquinas:
+                pedir.append((v.x, v.y))
+                pedir += [(round(v.x, 3) + dx, round(v.y, 3) + dy) for dx, dy in vecinos]
+        precalcular(pedir)
+
     for (p, d), (q, e) in zip(filas[:-1], filas[1:]):
         l0, l1 = Vector((-d.y, d.x, 0)), Vector((-e.y, e.x, 0))
+        # Lecho de piedra continuo bajo las losas: donde falta una se ve piedra gastada, no un hueco sin terminar.
+        def zl(v):
+            return suelo(v.x, v.y) + 0.035 if sobre else v.z + 0.025
+        lecho = [p - l0 * (ancho + 0.15), p + l0 * (ancho + 0.15), q + l1 * (ancho + 0.15), q - l1 * (ancho + 0.15)]
+        arriba = [Vector((v.x, v.y, zl(v))) for v in lecho]
+        ob.cara(arriba, tuple(c_ * 0.62 for c_ in LOSA), 0.8)
+        if sobre:
+            # Faldón a los lados: el camino, ahora algo más alto, no deja ver un hueco bajo su borde.
+            for i0, i1 in ((0, 3), (2, 1)):
+                a_, b_ = arriba[i0], arriba[i1]
+                ob.cara((a_, b_, Vector((b_.x, b_.y, terreno(b_.x, b_.y) - 0.4)), Vector((a_.x, a_.y, terreno(a_.x, a_.y) - 0.4))),
+                        tuple(c_ * 0.55 for c_ in LOSA), 0.7)
         n = max(2, int(ancho * 2 / 1.7))
         for k in range(n):
             if rng.random() < 0.12:
@@ -56,7 +133,7 @@ def losas(ob, puntos, ancho, paso=2.4, seed=1, sobre=True):
             u0, u1 = -ancho + 2 * ancho * k / n, -ancho + 2 * ancho * (k + 1) / n - 0.08
 
             def z(v):
-                return terreno(v.x, v.y) + 0.05 if sobre else v.z + 0.05
+                return suelo(v.x, v.y) + 0.06 if sobre else v.z + 0.05
 
             a, b, c, e2 = p + l0 * u0, p + l0 * u1, q + l1 * u1, q + l1 * u0
             quad = [Vector((v.x, v.y, z(v))) for v in (a, b, c, e2)]
@@ -68,21 +145,68 @@ def losas(ob, puntos, ancho, paso=2.4, seed=1, sobre=True):
 def pretil(ob, puntos, lado, alto=1.05, ancho=0.5, desfase=3.2, roto=0.12, seed=2, huecos=()):
     """Murete del lado del vacío: protege y dibuja el camino desde lejos. huecos: (x, y, r) por donde pasa el agua."""
     rng = random.Random(seed)
+    resto = random.Random(seed + 1000)
     filas = por_tramos(puntos, 3.0)
     for (p, d), (q, e) in zip(filas[:-1], filas[1:]):
-        if rng.random() < roto:
-            continue
+        roto_aqui = rng.random() < roto
         a = p + Vector((-d.y, d.x, 0)) * lado * desfase
         b = q + Vector((-e.y, e.x, 0)) * lado * desfase
         m = (a + b) / 2
         if any(math.hypot(m.x - hx, m.y - hy) < hr for hx, hy, hr in huecos):
             continue
-        m = (a + b) / 2
-        z = max(terreno(a.x, a.y), terreno(b.x, b.y)) - 0.8
+        # Una pieza de pretil nunca se queda en medio de otro camino (antes quedaban trozos sueltos en el paso).
+        if dist_caminos(m.x, m.y) < -0.4:
+            continue
+        PRETILES.append((m.x, m.y))
+        # Correcciones 2026-12-14: la altura se mide desde el camino y no desde el suelo bajo el pretil, que ya cae hacia
+        # el vacío. Antes unos tramos quedaban bajísimos y otros altos según la ladera; ahora la baranda va pareja.
+        camino_z = max((terreno(p.x, p.y) + terreno(q.x, q.y)) / 2, terreno(a.x, a.y), terreno(b.x, b.y))
+        z = min(terreno(a.x, a.y), terreno(b.x, b.y)) - 0.8
         giro = math.atan2(b.y - a.y, b.x - a.x)
-        h = alto + 0.8 + rng.uniform(-0.1, 0.1)
+        if roto_aqui:
+            # Antes el hueco quedaba abierto al vacío y por ahí se caía. Ahora queda el resto del murete, roto y bajo:
+            # se sigue leyendo como ruina, pero no se puede salir andando.
+            h = camino_z + 0.75 + resto.uniform(0.0, 0.2) - z
+            ob.caja((m.x, m.y, z), ((b - a).length + 0.05, ancho, h), giro, PIEDRA, 0.85)
+            continue
+        h = camino_z + alto - z + rng.uniform(-0.03, 0.03)
         ob.caja((m.x, m.y, z), ((b - a).length + 0.05, ancho, h), giro, PIEDRA, 0.9)
         ob.caja((m.x, m.y, z + h), ((b - a).length + 0.1, ancho + 0.2, 0.16), giro, CLARA, 1.0)
+
+
+def barandilla_vacio(ob, nombre, seed, caida=1.2, alto=1.05, ancho=0.5):
+    """Pretil en los lados del camino que dan a una caída de más de «caida» metros y aún no tienen uno.
+    Nunca en un cruce con otro camino ni junto a una entrada (escaleras, rellanos, arcos)."""
+    rng = random.Random(seed)
+    pts = CAMINO[nombre]
+    semi = SEMI[nombre]
+    filas = por_tramos(pts, 3.0)
+    puestos = 0
+    for (p, d), (q, e) in zip(filas[:-1], filas[1:]):
+        for lado in (-1, 1):
+            la, lb = Vector((-d.y, d.x, 0)) * lado, Vector((-e.y, e.x, 0)) * lado
+            a, b = p + la * (semi + 0.45), q + lb * (semi + 0.45)
+            m = (a + b) / 2
+            fuera = (la + lb).normalized()
+            camino_z = (terreno(p.x, p.y) + terreno(q.x, q.y)) / 2
+            # ¿Hay vacío al lado? Se mira a 1,5 m y a 3 m del borde.
+            abajo = min(terreno(m.x + fuera.x * 1.5, m.y + fuera.y * 1.5), terreno(m.x + fuera.x * 3.0, m.y + fuera.y * 3.0))
+            if abajo > camino_z - caida:
+                continue
+            if any(math.hypot(m.x - x, m.y - y) < 2.4 for x, y in PRETILES):
+                continue
+            if dist_caminos(m.x, m.y, salvo=(nombre,)) < 1.5:
+                continue
+            if any(math.hypot(m.x - SITIO[s][0], m.y - SITIO[s][1]) < 7.0 for s in ENTRADAS):
+                continue
+            base = min(terreno(a.x, a.y), terreno(b.x, b.y)) - 0.6
+            h = camino_z + alto - base + rng.uniform(-0.06, 0.06)
+            giro = math.atan2(b.y - a.y, b.x - a.x)
+            ob.caja((m.x, m.y, base), ((b - a).length + 0.1, ancho, h), giro, PIEDRA, 0.9)
+            ob.caja((m.x, m.y, base + h), ((b - a).length + 0.15, ancho + 0.2, 0.16), giro, CLARA, 1.0)
+            PRETILES.append((m.x, m.y))
+            puestos += 1
+    print("BARANDILLA", nombre, puestos, "tramos")
 
 
 def ojiva(ob, centro, giro, luz, alto, grueso, fondo, color=PIEDRA, base_oscura=0.6):
@@ -176,6 +300,26 @@ def casa_calle(ob, x, y, z, giro, ancho, fondo, alto, rng):
 # ---------------------------------------------------------------- Zonas
 
 
+def escalera_rellano(ob, s, g, ancho=3.4, huella=0.32, contra=0.22):
+    """Peldaños desde el camino hasta la losa del rellano, por la cara que mira al Paso (-X local).
+    El camino llegaba 1,2 m por debajo de la losa: sin peldaños solo se subía saltando contra una pared."""
+    c, sn = math.cos(g), math.sin(g)
+
+    def mundo(lx, ly):
+        return s[0] + lx * c - ly * sn, s[1] + lx * sn + ly * c
+
+    for k in range(1, 40):
+        d0, d1 = (k - 1) * huella, k * huella
+        arriba = s[2] - k * contra
+        esquinas = [mundo(-4.5 - d, u) for d in (d0, d1) for u in (-ancho / 2, ancho / 2)]
+        suelo = [terreno(x, y) for x, y in esquinas]
+        if arriba <= min(suelo):
+            break
+        cx, cy = mundo(-4.5 - (d0 + d1) / 2, 0)
+        base = min(suelo) - 0.5
+        ob.caja((cx, cy, base), (huella + 0.02, ancho, arriba - base), g, PIEDRA, 1.0, 0.5)
+
+
 def zona_paso():
     ob = Obra()
     losas(ob, CAMINO["Paso"], 1.9, seed=3)
@@ -184,14 +328,29 @@ def zona_paso():
     for x, y, g, l, h in ((-21, 150, 0.1, 7.6, 7.5), (-6, 202, 2.6, 8.0, 8.5), (37, 251, 2.2, 8.0, 8.0)):
         ojiva(ob, (x, y, terreno(x, y) - 0.2), g, l, h, 0.9, 1.2)
     for x, y, r in ((-30, 110, 1.2), (14, 232, 1.0), (60, 262, 1.6), (-27, 160, 1.3)):
+        # Una roca de musgo quedaba en medio del camino: las que lo tocan no se ponen.
+        if dist_caminos(x, y) < r + 0.8:
+            continue
         ob.revolucion((x, y, terreno(x, y) - 0.5), [(r, 0), (r * 0.8, 1.2 * r), (r * 0.25, 2.2 * r)], 7, MUSGO, luz=0.8)
-    # Cada banco, de frente a lo que mira (la vista la fija BahiaBuilder.Bench).
-    banco(ob, *SITIO["Banco_Paso"][:2], SITIO["Banco_Paso"][2], 1.178)
+    # El banco estaba en el centro del camino: va al borde del lado de la montaña, paralelo al paso, mirando a la bahía.
+    bx, by, bz = SITIO["Banco_Paso"]
+    _, sobre = K.T.distancia_camino(np.array([float(bx)]), np.array([float(by)]), CAMINO["Paso"])
+    ux, uy = 22 - 0, 240 - 214
+    lu = math.hypot(ux, uy)
+    ux, uy = ux / lu, uy / lu
+    nx, ny = -uy, ux                      # +lado del Paso: la montaña (el pretil va al -1, la bahía)
+    bx, by = bx + nx * (SEMI["Paso"] + 1.1), by + ny * (SEMI["Paso"] + 1.1)
+    banco(ob, bx, by, max(bz, terreno(bx, by)), math.atan2(uy, ux))
+    barandilla_vacio(ob, "Paso", 41)
     # Rellano de la marisma: se acaba el camino y empieza la niebla.
-    for s, g in ((SITIO["Marisma_Entrada"], 0.62), (SITIO["Marisma_Salida"], 0.2)):
+    # Los postes van sobre la losa (antes quedaban fuera, flotando). En la entrada flanquean la escalera: un portal.
+    for s, g, postes in ((SITIO["Marisma_Entrada"], 0.62, ((-3.9, 2.3, 2.6), (-3.9, -2.3, 2.0))),
+                         (SITIO["Marisma_Salida"], 0.2, ((3.6, 3.6, 3.2), (-3.6, -3.6, 2.6)))):
         ob.caja((s[0], s[1], s[2] - 8), (9, 9, 8), g, PIEDRA, 1.0, 0.5)
-        ob.revolucion((s[0] + 4, s[1] + 4, s[2]), [(0.5, 0), (0.42, 2.6), (0.1, 3.2)], 6, OSCURA, luz=0.8)
-        ob.revolucion((s[0] - 4, s[1] - 4, s[2]), [(0.5, 0), (0.42, 2.0), (0.1, 2.6)], 6, OSCURA, luz=0.8)
+        c, sn = math.cos(g), math.sin(g)
+        for lx, ly, alto in postes:
+            ob.revolucion((s[0] + lx * c - ly * sn, s[1] + lx * sn + ly * c, s[2]), [(0.5, 0), (0.42, alto - 0.6), (0.1, alto)], 6, OSCURA, luz=0.8)
+    escalera_rellano(ob, SITIO["Marisma_Entrada"], 0.62)
     ob.objeto("Zona_Paso")
     L.exportar("Zona_Paso")
 
@@ -210,16 +369,28 @@ def zona_villa():
         q = p + Vector((0, s * 16, 0))
         ob.caja(((p.x + q.x) / 2, (p.y + q.y) / 2, az - 10), (3.0, 18, 20), math.radians(5), OSCURA, 0.9, 0.5)
     losas(ob, CAMINO["Subida_Villa"], 2.5, seed=5)
-    pretil(ob, CAMINO["Subida_Villa"][1:4], -1, seed=6, desfase=3.7)
+    pretil(ob, CAMINO["Subida_Villa"][1:4], -1, roto=0.0, seed=6, desfase=3.7)
     # Calle: casas a ambos lados, mirando al camino.
     filas = por_tramos(CAMINO["Subida_Villa"][2:], 12.0)
+    casas = []
     for i, (p, d) in enumerate(filas[:-1]):
         lado = Vector((-d.y, d.x, 0))
         giro = math.atan2(d.y, d.x)
         for s in (1,) if i % 2 else (1, -1):
             ancho, fondo, alto = rng.uniform(8, 10.5), rng.uniform(6, 8), rng.uniform(5.5, 9)
             c = p + lado * s * (fondo / 2 + 4.0)
-            casa_calle(ob, c.x, c.y, terreno(c.x, c.y) - 0.2, giro + (0 if s > 0 else math.pi), ancho, fondo, alto, rng)
+            # Sin casas que se metan unas en otras, en otro camino o en la ladera (antes se solapaban y atravesaban
+            # el terreno en las curvas de la calle).
+            radio = math.hypot(ancho, fondo) / 2
+            esquinas = [terreno(c.x + dx * ancho / 2, c.y + dy * fondo / 2) for dx in (-1, 1) for dy in (-1, 1)]
+            if any(math.hypot(c.x - x, c.y - y) < radio + r - 1.0 for x, y, r in casas):
+                continue
+            if dist_caminos(c.x, c.y, salvo=("Subida_Villa",)) < radio - 0.5 or dist_caminos(c.x, c.y) < radio * 0.55:
+                continue
+            if max(esquinas) - min(esquinas) > 3.5:
+                continue
+            casas.append((c.x, c.y, radio))
+            casa_calle(ob, c.x, c.y, min(esquinas) - 0.2, giro + (0 if s > 0 else math.pi), ancho, fondo, alto, rng)
         if i % 2 == 0:
             f = p - lado * 3.1
             farol_apagado(ob, f.x, f.y, terreno(f.x, f.y))
@@ -233,6 +404,25 @@ def zona_villa():
             pts = [Vector((fx + math.cos(a) * r, fy + math.sin(a) * r, 88.06)) for a, r in ((a0, r0), (a1, r0), (a1, r1 - 0.1), (a0, r1 - 0.1))]
             ob.cara(pts, tuple(c * rng.uniform(0.86, 1.08) for c in tono), 0.88)
     ob.revolucion((fx, fy, fz - 0.2), [(3.2, 0), (3.2, 0.7), (2.9, 0.75), (2.7, 0.3), (0.5, 0.3), (0.45, 1.8), (1.3, 2.1), (1.2, 2.25), (0.3, 2.3), (0.25, 3.4), (0.45, 3.5), (0.05, 4.2)], 18, CLARA)
+    # Zócalo de la plaza: donde el suelo queda por debajo, la losa baja en un muro de sillería hasta el terreno, en vez de
+    # verse como una lámina flotando. Donde la caída es grande, un murete bajo impide salir por el borde.
+    nz = 72
+    for k in range(nz):
+        a0, a1 = k / nz * math.tau, (k + 1) / nz * math.tau
+        p0 = Vector((fx + math.cos(a0) * 31.9, fy + math.sin(a0) * 31.9, 88.06))
+        p1 = Vector((fx + math.cos(a1) * 31.9, fy + math.sin(a1) * 31.9, 88.06))
+        suelo = min(terreno(p0.x, p0.y), terreno(p1.x, p1.y))
+        if suelo > 87.9:
+            continue
+        if dist_caminos((p0.x + p1.x) / 2, (p0.y + p1.y) / 2) < 0.5:
+            continue
+        fondo_muro = suelo - 1.0
+        ob.cara((p0, p1, Vector((p1.x, p1.y, fondo_muro)), Vector((p0.x, p0.y, fondo_muro))), tuple(c_ * 0.9 for c_ in PIEDRA), 0.75)
+        ob.cara((Vector((p0.x, p0.y, fondo_muro)), Vector((p1.x, p1.y, fondo_muro)), p1, p0), tuple(c_ * 0.9 for c_ in PIEDRA), 0.75)
+        ob.caja(((p0.x + p1.x) / 2, (p0.y + p1.y) / 2, 87.9), ((p1 - p0).length + 0.05, 0.5, 0.36), (a0 + a1) / 2 + math.pi / 2, CLARA, 0.95)
+        if 88.06 - suelo > 2.0:
+            ob.caja(((p0.x + p1.x) / 2, (p0.y + p1.y) / 2, 88.0), ((p1 - p0).length + 0.05, 0.45, 0.85), (a0 + a1) / 2 + math.pi / 2, PIEDRA, 0.9)
+            PRETILES.append(((p0.x + p1.x) / 2, (p0.y + p1.y) / 2))
     for x, y, g in ((276, 276, 0.3), (272, 254, -0.2), (292, 246, 0.5), (336, 258, 1.2)):
         puesto(ob, x, y, 88.05, g, rng)
     # Carillón: cuatro campanillas de la más grande a la más pequeña.
@@ -256,11 +446,114 @@ def zona_villa():
     banco(ob, bx, by, bz, -0.915)
     pts = [(250, 232, 88), (300, 228, 88), (312, 229, 88)]
     pretil(ob, [(a, b, c) for a, b, c in pts], -1, desfase=1.0, roto=0.05, seed=8)
-    pretil(ob, CAMINO["Ronda_Sur"], -1, desfase=3.3, seed=12)
+    pretil(ob, CAMINO["Ronda_Sur"], -1, desfase=3.3, roto=0.0, seed=12)
     losas(ob, CAMINO["Ronda_Sur"], 2.2, seed=13)
     losas(ob, CAMINO["Subida_Jardines"], 2.2, seed=14)
+    # Barandillas del lado del vacío: la subida a la Villa no tenía nada a la izquierda y se podía caer a propósito.
+    barandilla_vacio(ob, "Subida_Villa", 43)
+    barandilla_vacio(ob, "Ronda_Sur", 44)
+    barandilla_vacio(ob, "Subida_Jardines", 45)
     ob.objeto("Zona_Villa")
     L.exportar("Zona_Villa")
+
+
+def mural_mareas(ob):
+    """Tríptico de piedra y teselas en la cara del muelle, a altura de lectura."""
+    x, y, z = 384.0, 191.55, 4.05
+    fondo = (0.105, 0.20, 0.29)
+    sal = (0.62, 0.74, 0.76)
+    cobre = (0.65, 0.34, 0.16)
+    oro = (0.90, 0.67, 0.34)
+    rng = random.Random(172)
+    ob.caja((x, y - 0.45, z - 0.35), (12.7, 1.25, 4.8), 0, PIEDRA)
+    ob.caja((x, y - 0.36, z + 4.15), (13.2, 1.55, 0.24), 0, CLARA)
+    ob.caja((x, y - 0.35, z - 0.12), (13.12, 1.46, 0.36), 0, PIZARRA)
+
+    def tesela(u, v, w, h, color, depth=0.27):
+        # Las caras miran al norte (+Y en Blender, +Z en Unity).
+        ob.cara(tuple(Vector((x - a, y + depth, z + b)) for a, b in
+                      ((u-w/2, v-h/2), (u+w/2, v-h/2), (u+w/2, v+h/2), (u-w/2, v+h/2))), color)
+
+    def trazo(puntos, color, ancho=0.105, depth=0.32):
+        ob.tubo([Vector((x-u, y+depth, z+v)) for u,v in puntos], ancho/2, color, 6, luz=1.0)
+
+    def argolla(u, v, r, color):
+        trazo([(u+r*math.cos(k*math.tau/20), v+r*math.sin(k*math.tau/20)) for k in range(21)], color)
+
+    for panel, u in enumerate((-4.0, 0.0, 4.0)):
+        tesela(u, 2.19, 3.84, 3.65, fondo, depth=0.197)
+        for fila in range(13):
+            for col in range(14):
+                tono = rng.uniform(0.72, 1.28)
+                tesela(u-1.73+col*0.265+rng.uniform(-0.015,0.015), 0.62+fila*0.26,
+                       0.249, 0.245, tuple(c*tono for c in fondo), depth=0.23)
+        for k in range(18):
+            for v in (0.42, 3.98):
+                tesela(u - 1.79 + k*0.21, v, 0.19, 0.105, sal if k % 3 else cobre)
+        for lado in (-1, 1):
+            trazo([(u + lado*1.88, 0.47), (u + lado*1.88, 3.93)], cobre)
+        for k in range(3):
+            v = 1.0 + k*0.55
+            trazo([(u-1.65+j*0.15, v+0.052*math.sin(j*0.85)) for j in range(23)],
+                  sal if k == (2, 1, 0)[panel] else (0.25, 0.39, 0.47), 0.079)
+        if panel < 2:
+            v = (2.45, 1.84)[panel]
+            tesela(u-0.38, v-0.12, 1.13, 0.27, cobre, depth=0.315)
+            trazo([(u-1.13,v+0.15),(u-0.94,v-0.14),(u-0.69,v-0.31),
+                   (u+0.1,v-0.31),(u+0.5,v+0.1),(u-1.13,v+0.15)], oro)
+            argolla(u+1.02, 3.25, 0.18, oro)
+            cadena = [(u+0.45,v+0.1),(u+0.71,v+0.02),(u+1.02,3.06)] if panel == 0 else [(u+0.45,v+0.1),(u+1.02,3.06)]
+            trazo(cadena, oro, 0.116)
+            if panel == 0:
+                trazo([(u-0.78, 3.12), (u-0.78, 3.71)], oro, 0.089)
+                trazo([(u-1.02, 3.42), (u-0.54, 3.42)], oro, 0.089)
+                trazo([(u-0.94, 3.26), (u-0.62, 3.58)], sal, 0.072)
+                trazo([(u-0.94, 3.58), (u-0.62, 3.26)], sal, 0.072)
+        else:
+            arco = [(u-1.05,1.28),(u-1.05,2.75),(u-0.79,3.12),(u,3.60),
+                    (u+0.79,3.12),(u+1.05,2.75),(u+1.05,1.28)]
+            trazo(arco, sal, 0.19)
+            trazo([(u-0.93,2.53),(u+0.93,2.53)], oro, 0.13)
+            for k in (-2,-1,0,1,2):
+                trazo([(u+k*0.30,2.53),(u+k*0.30,3.41-abs(k)*0.17)], oro)
+            for dx, alto in ((-0.62, 0.68), (-0.06, 0.79), (0.52, 0.88)):
+                x_p = u + dx
+                pie = 1.32 + dx * 0.20
+                argolla(x_p, pie + alto, 0.086, oro)
+                trazo([(x_p-0.10,pie+0.41),(x_p,pie+alto-0.14),(x_p+0.13,pie+0.43)], cobre, 0.105)
+                trazo([(x_p-0.12,pie),(x_p,pie+0.34),(x_p+0.12,pie+0.02)], oro, 0.095)
+
+
+def pavimento_bajamar(ob):
+    """Una sola rasante transitable. Las juntas se colorean sin abrir huecos en el suelo."""
+    puntos = [(411.6, 214.0, 4.0), *CAMINO["Bajamar"], (630, 255.8, -14)]
+    filas = por_tramos(puntos, 2.4)
+    rng = random.Random(319)
+    bordes = (-2.45, -2.14, -0.72, 0.72, 2.14, 2.45)
+    secciones = []
+    for i, (p, e) in enumerate(filas):
+        d = filas[i - 1][1] if i > 0 else e
+        tangente = (d + e).normalized()
+        normal = Vector((-tangente.y, tangente.x, 0)) / max(0.7, tangente.dot(e))
+        secciones.append((p, normal))
+    for i, ((p, a), (q, b)) in enumerate(zip(secciones[:-1], secciones[1:])):
+        for k, (u,v) in enumerate(zip(bordes[:-1], bordes[1:])):
+            base = (0.47, 0.51, 0.58) if k in (0,4) else LOSA
+            tono = rng.uniform(0.83, 1.08)
+            # Se eleva diez centímetros sobre el terreno tallado para evitar que la rejilla se vea a través.
+            dz = Vector((0,0,0.10))
+            ob.cara((p+a*u+dz,q+b*u+dz,q+b*v+dz,p+a*v+dz),
+                    tuple(c*tono for c in base), 0.96)
+        if i % 6 == 0:
+            for lado in (-1, 1):
+                w = p + a * (2.28 * lado)
+                baliza_piedra(ob, w, 0.85 if i else 1.23)
+
+
+def baliza_piedra(ob, p, alto):
+    ob.revolucion(p, [(0.32,0.07),(0.34,0.20),(0.25,0.30),(0.19,alto-0.12),
+                      (0.25,alto-0.10),(0.24,alto),(0.08,alto+0.09)], 7, PIEDRA, luz=1.0)
+    ob.revolucion(p, [(0.196,alto-0.20),(0.196,alto-0.13)], 7, ORO, luz=1.0)
 
 
 def zona_puerto():
@@ -280,25 +573,7 @@ def zona_puerto():
     # Caja de la carta.
     cx, cy, cz = SITIO["Carta"]
     ob.caja((cx, cy, cz - 0.3), (0.8, 0.5, 0.4), 0.2, OSCURA, 0.9)
-    # Muro del puerto con el mural de las tres mareas.
-    mx, my, mz = SITIO["Mural"]
-    inicio_mural = len(ob.v)
-    ob.caja((mx, my + 4.2, mz - 6), (22, 1.2, 14), 0, PIEDRA, 1.0, 0.7)
-    for k, (zb, tono) in enumerate(((1.0, 0.72), (-2.5, 0.66), (-6.0, 0.6))):
-        ob.caja((mx, my + 3.55, mz + zb), (22, 0.1, 0.5), 0, tuple(c * tono for c in OSCURA), 0.7, 1.0)
-    for k, u in enumerate((-6.6, 0, 6.6)):
-        ob.cara((Vector((mx + u - 3, my + 3.54, mz + 2)), Vector((mx + u + 3, my + 3.54, mz + 2)), Vector((mx + u + 3, my + 3.54, mz + 6.6)), Vector((mx + u - 3, my + 3.54, mz + 6.6))), LOSA_CLARA, 0.9)
-    # Panel 1: barca alta y argolla. Panel 2: cadena tensa. Panel 3: reja abierta y gente.
-    for u, z, w in ((-7.3, 4.6, 2.2), (-0.4, 3.2, 2.2)):
-        ob.cara((Vector((mx + u - w / 2, my + 3.5, mz + z)), Vector((mx + u + w / 2, my + 3.5, mz + z)), Vector((mx + u + w / 2 - 0.5, my + 3.5, mz + z - 0.7)), Vector((mx + u - w / 2 + 0.5, my + 3.5, mz + z - 0.7))), OSCURA, 0.7)
-    ob.tubo([Vector((mx + 1.0, my + 3.5, mz + 3.2)), Vector((mx + 2.2, my + 3.5, mz + 6.0))], 0.06, OSCURA, 4)
-    ob.tubo([Vector((mx - 6.2, my + 3.5, mz + 4.8)), Vector((mx - 5.0, my + 3.5, mz + 5.4))], 0.06, ORO, 4)
-    for k in range(5):
-        ob.tubo([Vector((mx + 4.6 + k * 0.5, my + 3.5, mz + 2.6)), Vector((mx + 4.6 + k * 0.5, my + 3.5, mz + 5.6))], 0.05, OSCURA, 4)
-    # Girado media vuelta: los paneles miran al muelle, por donde se llega.
-    for i in range(inicio_mural, len(ob.v)):
-        x, y, z = ob.v[i]
-        ob.v[i] = (2 * mx - x, 2 * (my + 4.2) - y, z)
+    mural_mareas(ob)
     # Dársena: muros, escalera hundida y bolardos.
     dx, dy = 424.0, 200.0
     for u, v, w, h in ((0, 9.2, 22, 1.6), (0, -9.2, 22, 1.6), (11.2, 0, 1.6, 20)):
@@ -326,7 +601,8 @@ def zona_puerto():
         ob.caja((x, y, 4.0), (1.3, 1.0, 0.9), g, MADERA, 0.8, 0.9)
     pretil(ob, ((366, 188, 4), (420, 188, 4)), -1, desfase=0.2, roto=0.3, seed=17)
     banco(ob, 386, 200, 4, 1.797)
-    losas(ob, CAMINO["Bajamar"], 2.6, seed=19, paso=3.0)
+    pavimento_bajamar(ob)
+    barandilla_vacio(ob, "Bajada_Puerto", 47)
     ob.objeto("Zona_Puerto")
     L.exportar("Zona_Puerto")
 
@@ -611,11 +887,27 @@ def zona_campanario():
         ob.caja((px, py, iz - 0.2), (1.2, 1.2, 9 - k * 1.2), a, PIEDRA, 1.0, 0.7)
     ob.caja((ix + 6, iy + 5, iz + 7.2), (8, 8, 0.6), 0.3, CLARA)
     # Calle rota: casas partidas en los peñascos grandes.
-    for nombre, r in (("Campana_1", 6), ("Campana_2", 6), ("Campana_3", 6), ("Campana_4", 7)):
+    anteriores = [cadenas[n][-1][:2] for n in ("Uno", "Dos", "Tres", "Cuatro")]
+    for i, (nombre, r) in enumerate((("Campana_1", 6), ("Campana_2", 6), ("Campana_3", 6), ("Campana_4", 7))):
         x, y, z = SITIO[nombre]
         islote(ob, x, y, z, r, 12, rng, borde=(1.0, 1.1))
-        ob.caja((x - 3.4, y + 3.0, z - 0.2), (2.4, 2.4, 2.8), rng.uniform(0, 3), PIEDRA, 0.9, 0.7)
-        ojiva(ob, (x + 2.8, y + 3.0, z - 0.2), rng.uniform(0, 3), 2.6, 5.5, 0.34, 0.5, PIEDRA)
+        # Aquí había un bloque de 2,4 m junto a cada campana que se leía como un cubo suelto: fuera (2026-12-14).
+        rng.uniform(0, 3)
+        rng.uniform(0, 3)  # Conserva la forma de los peñascos y sus saltos.
+        px, py = anteriores[i]
+        giro = math.atan2(py - y, px - x) + math.pi / 2
+        escala = 1.9 - i * 0.36
+        luz = 0.92 * escala + 0.63
+        c, si = math.cos(giro), math.sin(giro)
+        dintel = 4.6 + 0.34 * escala
+        for lado in (-1, 1):
+            u = lado * (luz + 0.34)
+            ob.caja((x+u*c, y+u*si, z-0.38), (0.95, 1.45, dintel + 0.41), giro, PIEDRA)
+            for h in (0.10, 4.20, 4.81):
+                ob.caja((x+u*c, y+u*si, z+h), (1.06, 1.58, 0.16), giro, CLARA)
+        ob.caja((x,y,z+dintel), (2*luz+1.20, 0.86, 0.38), giro, MADERA_CLARA)
+        ob.caja((x,y,z+dintel+0.37), (2*luz+1.60, 1.75, 0.36), giro, CLARA)
+        ob.tubo([Vector((x,y,z+4.57)),Vector((x,y,z+dintel+0.16))], 0.084, ORO, 8)
     for nombre in ("Uno", "Dos", "Tres", "Cuatro"):
         cadena_islotes(ob, cadenas[nombre], rng)
     # Telas colgando: quietas hasta que vuelve el viento (en Unity se animan).
@@ -623,7 +915,7 @@ def zona_campanario():
     L.exportar("Zona_Campanario")
 
 
-def tubo_cueva(ob, puntos, ancho, alto, rng, color=(0.11, 0.12, 0.2), huecos=()):
+def tubo_cueva(ob, puntos, rng, color=(0.11, 0.12, 0.2), abrir=None, cerrar=False):
     """Galería vista desde dentro: suelo llano y bóveda irregular. Las caras miran al interior."""
     n = 12
     filas = []
@@ -645,10 +937,21 @@ def tubo_cueva(ob, puntos, ancho, alto, rng, color=(0.11, 0.12, 0.2), huecos=())
             tono = tuple(c * rng.uniform(0.8, 1.2) for c in color)
             medio = (f0[k] + f1[k] + f1[k + 1] + f0[k + 1]) / 4
             # Boca de un ramal: esa parte de la pared no existe.
-            if any((medio - Vector(c)).length < r for c, r in huecos):
+            if abrir is not None and abrir(medio):
                 continue
             ob.cara((f0[k], f1[k], f1[k + 1], f0[k + 1]), tono, luz)
         ob.cara((f0[n], f1[n], f1[0], f0[0]), (0.14, 0.15, 0.24), 0.8)
+
+    if cerrar:
+        borde = filas[-1]
+        centro = (borde[0] + borde[-1]) / 2 + Vector((0, 0, puntos[-1][2] * 0.42))
+        interior = puntos[-2][0] - puntos[-1][0]
+        for a, b in zip(borde[:-1], borde[1:]):
+            verts = (a, b, centro) if (b-a).cross(centro-a).dot(interior) > 0 else (b, a, centro)
+            ob.cara(verts, color, 0.84)
+        a, b = borde[-1], borde[0]
+        verts = (a, b, centro) if (b-a).cross(centro-a).dot(interior) > 0 else (b, a, centro)
+        ob.cara(verts, color, 0.84)
 
 
 def cueva_tramo(a, b, paso, ancho, alto):
@@ -659,7 +962,7 @@ def cueva_tramo(a, b, paso, ancho, alto):
 
 # Eje de las Galerías: (x, y, z, semiancho, alto). Los ensanchamientos son las salas.
 GALERIA = (
-    (630, 256, -15, 3.2, 4.2), (632, 268, -18, 3.2, 4.2), (644, 280, -24, 3.0, 4), (660, 282, -32, 3.0, 4), (674, 276, -40, 3.2, 4.2),
+    (630, 255.1, -13.92, 3.1, 5.0), (632, 268, -18, 3.2, 4.2), (644, 280, -24, 3.0, 4), (660, 282, -32, 3.0, 4), (674, 276, -40, 3.2, 4.2),
     (684, 268, -41, 8.0, 7.0), (696, 256, -41, 9.0, 8.0), (702, 240, -46, 3.2, 4), (702, 226, -54, 3.0, 4), (702, 205, -56, 3.0, 3.8),
     (703, 190, -56, 6.0, 5.5), (703, 176, -56, 6.0, 5.5), (704, 158, -56, 3.0, 3.8), (704, 140, -56, 3.0, 3.8), (705, 126, -56, 6.5, 6.0),
     (706, 110, -56, 6.5, 6.0), (707, 94, -56, 3.0, 3.8), (709, 78, -54, 3.0, 4), (712, 66, -52, 8.0, 9), (712, 54, -52, 8.0, 9),
@@ -670,15 +973,50 @@ def zona_galerias():
     ob = Obra()
     rng = random.Random(51)
     pts = []
-    for (x0, y0, z0, w0, h0), (x1, y1, z1, w1, h1) in zip(GALERIA[:-1], GALERIA[1:]):
+    for tramo, ((x0, y0, z0, w0, h0), (x1, y1, z1, w1, h1)) in enumerate(zip(GALERIA[:-1], GALERIA[1:])):
         n = max(2, int(math.dist((x0, y0, z0), (x1, y1, z1)) / 3.0))
         for i in range(n):
             t = i / n
-            pts.append((Vector((x0, y0, z0)).lerp(Vector((x1, y1, z1)), t), w0 + (w1 - w0) * t, h0 + (h1 - h0) * t))
+            p = Vector((x0, y0, z0)).lerp(Vector((x1, y1, z1)), t)
+            # La loseta del terreno termina en y=258. El primer tramo de bóveda recibe sus pies sin un escalón.
+            if tramo == 0:
+                p.z = -13.92 - 0.21 * min(1, (p.y - 255.1) / 3.2) - 3.87 * max(0, (p.y - 258.3) / 9.7)
+            w = w0 + (w1 - w0) * t
+            cerca_nicho = min(abs(p.y - y) for y in (214, 150, 100))
+            if tramo > 7 and cerca_nicho < 7:
+                w = max(w, 5.0 - 0.23 * cerca_nicho)
+            pts.append((p, w, h0 + (h1 - h0) * t))
     pts.append((Vector(GALERIA[-1][:3]), GALERIA[-1][3], GALERIA[-1][4]))
-    tubo_cueva(ob, pts, 3, 4, rng, huecos=(((697.5, 185, -54.2), 3.6),))
+
+    def aberturas(p):
+        ramal = p.x < 699 and 180.0 < p.y < 190.4 and p.z < -51.6
+        pozo = p.z > -48 and math.hypot(p.x - 712, p.y - 60) < 5.7
+        return ramal or pozo
+
+    tubo_cueva(ob, pts, rng, abrir=aberturas, cerrar=True)
+    # Hitos bajos de piedra con incrustación de sal. El oro intenso se reserva para el ascua.
+    for i in (3, 6, 9, 12, 15, 18, 21):
+        p, w, _ = pts[i]
+        d = pts[i+1][0] - pts[i-1][0]
+        lado = Vector((-d.y, d.x, 0)).normalized()
+        for signo in (-1, 1):
+            baliza_piedra(ob, p + lado * min(2.0, w*0.67)*signo, 0.82)
     # Ramal de Bruma: sale de la sala bajo la bahía hacia el oeste.
-    tubo_cueva(ob, [(Vector((703, 183, -56)).lerp(Vector((664, 196, -56)), i / 12), 2.6 + (i > 10) * 3, 3.6 + (i > 10) * 2) for i in range(2, 13)], 3, 4, rng)
+    ramal = [(700,184,-56,3.5,4.0), (695,186,-56,3.45,4.0), (690,188,-56,3.4,4.0),
+             (678,192,-56,3.1,4.2), (669,195,-56,4.35,4.5), (661,197,-56,4.65,5.0),
+             (659,197.5,-56,3.85,4.4)]
+    tubo_cueva(ob, [(Vector(p[:3]),p[3],p[4]) for p in ramal], rng, cerrar=True)
+    for x, y in ((696, 188.0), (690, 190.4), (679, 194.0), (666, 198.1)):
+        baliza_piedra(ob, Vector((x,y,-56)), 0.86)
+    # Anillo bajo, a ras del piso, y piedras que señalan el receptáculo de Ilen.
+    for k in range(16):
+        a = (k + 0.5) * math.tau / 16
+        x, y = 712 + 2.65 * math.cos(a), 60 + 2.65 * math.sin(a)
+        ob.caja((x,y,-52.02), (0.37,1.00,0.11), a, CLARA, 0.97)
+    for x in (709.1,714.9):
+        baliza_piedra(ob, Vector((x,61.0,-52)), 1.37)
+    ob.revolucion((712,60,-52), [(0.89,0.02),(0.79,0.14),(0.49,0.27),(0.37,0.79),
+                    (0.63,0.88),(0.68,1.0),(0.35,1.03),(0.23,0.92)], 10, CLARA, luz=1.0)
     # Refugios en la pared: donde el ascua no sufre el aire.
     for x, y, z in ((701, 214, -55.8), (705, 150, -55.8), (706, 100, -55.8)):
         ob.caja((x + 3.6, y, z - 0.4), (3.0, 3.0, 0.4), 0, (0.12, 0.13, 0.2), 0.7, 1.0)
@@ -700,14 +1038,55 @@ def zona_boca():
     """Portal exterior de las Galerías: lo que se ve desde la Bajamar. Usa el material del exterior."""
     ob = Obra()
     rx, ry, rz = SITIO["Reja"]
-    ojiva(ob, (rx, ry, rz - 0.2), 0.0, 7.0, 8.5, 1.0, 1.8, PIEDRA)
-    for s in (-1, 1):
-        ob.caja((rx + s * 7, ry + 1.5, rz - 2), (6, 4, 16), 0, OSCURA, 0.9, 0.6)
-    ob.caja((rx, ry + 1.8, rz + 8), (9, 4, 8), 0, OSCURA, 0.9, 0.6)
-    # Rampa que baja a la oscuridad: se apoya en la sala de entrada.
-    ob.cara((Vector((rx - 3.2, ry - 2, rz + 0.1)), Vector((rx + 3.2, ry - 2, rz + 0.1)), Vector((rx + 3.2, ry + 11, rz - 3.9)), Vector((rx - 3.2, ry + 11, rz - 3.9))), LOSA, 0.8)
+    ojiva(ob, (rx, ry - 2.3, rz - 0.18), 0.0, 3.45, 6.1, 0.82, 1.9, CLARA)
+    for lado in (-1, 1):
+        x = rx + lado*4.45
+        ob.caja((x, ry - 0.68, rz - 0.3), (1.3, 4.2, 5.3), 0, PIEDRA)
+        for alto in (0.25, 1.35, 4.75, 5.05):
+            ob.caja((x, ry - 0.70, rz + alto), (1.42, 4.25, 0.15), 0, PIZARRA)
+        baliza_piedra(ob, Vector((rx+lado*3.87,ry-2.5,rz)), 1.35)
+    # El cabrestante queda detrás de la ojiva. El tambor de piedra recibe el rastrillo al subir.
+    ob.caja((rx, ry + 0.74, rz + 5.05), (10.0, 3.42, 0.56), 0, PIEDRA)
+    ob.caja((rx, ry + 0.78, rz + 5.6), (8.4, 3.35, 3.8), 0, PIZARRA)
+    ob.caja((rx, ry + 0.78, rz + 9.38), (8.8, 3.6, 0.23), 0, CLARA)
+    for x in (-2.8, 0, 2.8):
+        ob.caja((rx + x, ry - 0.91, rz + 6.0), (0.76, 0.13, 2.95), 0, PIEDRA)
+        ob.caja((rx + x, ry - 1.0, rz + 7.29), (0.24, 0.08, 0.68), 0, ORO)
     ob.objeto("Zona_Boca")
     L.exportar("Zona_Boca")
+
+
+def rellano_rampa(ob, fin, pie, alto, ang0, ang1, rampa_z, ancho, nu=10, nv=6):
+    """Rellano entre el último peldaño (horizontal, a «alto») y el borde exterior de la rampa del faro (r = 34,9), que sube
+    con la espiral. Superficie reglada: cada fila une un punto del peldaño con su punto del borde, a la altura de la rampa."""
+    fx, fy = L.FARO
+    d = Vector((fin.x - pie.x, fin.y - pie.y, 0)).normalized()
+    lado = Vector((-d.y, d.x, 0))
+    eje = math.atan2(fin.y - fy, fin.x - fx)
+    tangente = Vector((-math.sin(eje), math.cos(eje), 0))
+    # El lado +lado del peldaño va al ángulo mayor de la abertura si apunta en el sentido de la espiral.
+    angs = (ang0, ang1) if lado.dot(tangente) > 0 else (ang1, ang0)
+
+    def punto(u, v):
+        atras = Vector((fin.x, fin.y, alto)) + lado * (u - 0.5) * ancho
+        ang = angs[0] + (angs[1] - angs[0]) * u
+        borde = Vector((fx + math.cos(ang) * 34.9, fy + math.sin(ang) * 34.9, rampa_z(ang) + 0.03))
+        return atras.lerp(borde, v)
+
+    rejilla = [[punto(i / nu, j / nv) for j in range(nv + 1)] for i in range(nu + 1)]
+    for i in range(nu):
+        for j in range(nv):
+            q = [rejilla[i][j], rejilla[i + 1][j], rejilla[i + 1][j + 1], rejilla[i][j + 1]]
+            if (q[1] - q[0]).cross(q[2] - q[1]).z < 0:
+                q.reverse()
+            ob.cara(tuple(q), MARFIL_CLARO, 1.0)
+    # Costados: paños verticales hasta los peldaños, por las dos caras.
+    for i in (0, nu):
+        for j in range(nv):
+            p, q = rejilla[i][j], rejilla[i][j + 1]
+            caida = Vector((0, 0, 3.0))
+            ob.cara((p, q, q - caida, p - caida), MARFIL, 0.8)
+            ob.cara((p - caida, q - caida, q, p), MARFIL, 0.8)
 
 
 def zona_cabo():
@@ -725,7 +1104,26 @@ def zona_cabo():
         ob.revolucion((x, y, z - 0.2), [(0.26, 0), (0.17, 0.2), (0.14, 1.0), (0.3, 1.06), (0.3, 1.4), (0.04, 1.7)], 6, MARFIL)
     # Escalera ceremonial al arranque de la rampa, entre dos arbotantes.
     a, b = vec(SITIO["Rampa_Pie"]), vec(SITIO["Rampa_Inicio"])
-    n = 92
+    # Pulido 2026-11-30. Antes la escalera iba hasta el borde interior de la rampa (142 m) y cruzaba el exterior 4 m por
+    # debajo: arriba se chocaba con la panza de la rampa. Ahora acaba 3 m antes del borde exterior y un rellano inclinado la
+    # une a la rampa: sale horizontal del último peldaño y llega al borde siguiendo la pendiente de la espiral (26 %), con el
+    # ancho exacto de la abertura del pretil. Una escalera recta contra la rampa dejaba escalones de 1-2 m y huecos a los lados.
+    fx, fy = L.FARO
+    z0 = L.Z_CABO - 3
+    paso_a = math.tau * 2.6 / 180                 # un tramo de la rampa (bahia_hitos.faro)
+    ang0, ang1 = 0.6 + 3 * paso_a, 0.6 + 6 * paso_a  # abertura del pretil: tramos 3..5
+
+    def rampa_z(ang):
+        return z0 + 30 + 106 * (ang - 0.6) / (math.tau * 2.6)
+
+    for k in range(400):
+        q = a.lerp(b, k / 400)
+        if math.hypot(q.x - fx, q.y - fy) <= 38.0:
+            break
+    alto = rampa_z((ang0 + ang1) / 2)
+    n = 110
+    b = Vector((q.x, q.y, a.z + (alto - a.z) * n / (n - 0.5)))   # la huella del último peldaño queda a la altura «alto»
+    rellano_rampa(ob, b, a, alto, ang0, ang1, rampa_z, 10.4)
     d = Vector((b.x - a.x, b.y - a.y, 0)).normalized()
     lado = Vector((-d.y, d.x, 0))
     giro = math.atan2(d.y, d.x)
@@ -733,10 +1131,10 @@ def zona_cabo():
         p = a.lerp(b, i / n)
         q = a.lerp(b, (i + 1) / n)
         m = (p + q) / 2
-        ob.caja((m.x, m.y, p.z - 2.6), ((q - p).length * 0.95 + 0.25, 7.2, 2.6 + (q.z - p.z) * 0.5), giro, MARFIL_CLARO, 1.0, 0.75)
+        ob.caja((m.x, m.y, p.z - 2.6), ((q - p).length * 0.95 + 0.25, 10.4, 2.6 + (q.z - p.z) * 0.5), giro, MARFIL_CLARO, 1.0, 0.75)
         if i % 13 == 0:
             for s in (-1, 1):
-                f = m + lado * s * 3.9
+                f = m + lado * s * 5.5
                 ob.revolucion((f.x, f.y, m.z), [(0.34, 0), (0.28, 1.7), (0.42, 1.8), (0.1, 2.3)], 6, MARFIL)
     # Terraza del rito: anillo llano alrededor del faro, con su pretil.
     tx, ty, tz = SITIO["Terraza"]
@@ -758,8 +1156,13 @@ def zona_cabo():
     pasos = 18
     for i in range(pasos + 1):
         a = math.tau * 2.6 + 0.6 + i * (entrada + math.tau * 2 - (math.tau * 2.6 + 0.6)) / pasos
-        z = 30 + 106 + (tz - z0 - 136) * i / pasos
-        r = min(18 + 1.3 * i, 31)
+        # Abre la curva hacia fuera antes de alcanzar el vuelo del balcón.
+        t = i / pasos
+        # Correcciones 2026-12-14: la rampa llegaba a la cota de la terraza justo en la abertura y el puente (llano, 3,4 m
+        # a cada lado) quedaba 1,6 m por encima de ella: un escalón que no dejaba subir. Ahora sube antes (de t=0,1 a
+        # t=0,88) y el último tramo llega llano al puente; va 0,8 m más afuera para no rozar el vuelo del balcón (r 27).
+        r = 18.8 + 12 * min(1.0, t * 2.6)
+        z = 136 + (tz - z0 - 136) * min(1.0, max(0.0, (t - 0.1) / 0.78))
         d = Vector((math.cos(a), math.sin(a), 0))
         filas.append((Vector((x, y, z0 + z)) + d * (r - 3.4), Vector((x, y, z0 + z)) + d * (r + 3.4)))
     for a, b in zip(filas[:-1], filas[1:]):
@@ -767,7 +1170,18 @@ def zona_cabo():
         ob.cara((a[0] - Vector((0, 0, 1.2)), a[1] - Vector((0, 0, 1.2)), b[1] - Vector((0, 0, 1.2)), b[0] - Vector((0, 0, 1.2))), OSCURA, 0.5)
         ob.cara((a[1] - Vector((0, 0, 1.2)), a[1] + Vector((0, 0, 1.1)), b[1] + Vector((0, 0, 1.1)), b[1] - Vector((0, 0, 1.2))), MARFIL, 0.95)
     # Puente de la rampa a la terraza.
-    ob.caja((x + math.cos(entrada) * 29, y + math.sin(entrada) * 29, tz - 0.5), (9.5, 7.0, 0.5), entrada, MARFIL_CLARO, 1.0, 0.7)
+    d = Vector((math.cos(entrada), math.sin(entrada), 0))
+    lateral = Vector((-d.y, d.x, 0)) * 3.4
+    centro = Vector((x, y, tz))
+    interior, exterior = centro + d * 24.1, centro + d * 34.2
+    ob.cara((interior + lateral, exterior + lateral, exterior - lateral, interior - lateral), MARFIL_CLARO, 1.0)
+    # Pretiles del puente: por el lado al que no llega la rampa y por el borde exterior, para no salir al vacío.
+    giro_d = math.atan2(d.y, d.x)
+    borde = centro + d * 30.6 + lateral
+    ob.caja((borde.x, borde.y, tz - 0.2), (7.4, 0.45, 1.35), giro_d, MARFIL, 0.95)
+    fuera = centro + d * 34.0 + lateral * 0.5
+    ob.caja((fuera.x, fuera.y, tz - 0.2), (0.45, 3.6, 1.35), giro_d, MARFIL, 0.95)
+    barandilla_vacio(ob, "Cabo", 48)
     banco(ob, *SITIO["Banco_Cabo"], 1.019)
     ob.objeto("Zona_Cabo")
     L.exportar("Zona_Cabo")
@@ -828,10 +1242,13 @@ def p_partidor(ob):
 
 def p_reja(ob):
     for k in range(9):
-        u = -3 + k * 0.75
-        ob.tubo([Vector((u, 0, 0)), Vector((u, 0, 8.0 - abs(u) * 0.7))], 0.09, OSCURA, 5, luz=0.9)
-    for z in (1.6, 3.6, 5.6):
-        ob.tubo([Vector((-3.2, 0, z)), Vector((3.2, 0, z))], 0.07, OSCURA, 4)
+        u = -3.2 + k * 0.8
+        ob.tubo([Vector((u, 0, 0)), Vector((u, 0, 5.8 - abs(u) * 0.52))],
+                0.107, (0.19, 0.21, 0.26), 6, luz=1.0)
+    for z in (0.28, 1.63, 3.62):
+        ob.caja((0, -0.01, z), (6.56, 0.25, 0.14), 0, PIZARRA, 1.0)
+        for x in (-2.4, -1.6, -0.8, 0, 0.8, 1.6, 2.4):
+            ob.caja((x, -0.151, z + 0.015), (0.12, 0.075, 0.11), 0, ORO, 0.8)
 
 
 def p_barca(ob):

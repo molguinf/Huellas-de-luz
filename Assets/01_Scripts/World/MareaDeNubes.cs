@@ -34,6 +34,9 @@ namespace HuellasDeLuz.World
         [SerializeField] float permanencia = 150f;
         [Tooltip("Segundos antes del cambio en que suena la campana.")]
         [SerializeField] float aviso = 24f;
+        [SerializeField] float permanenciaBaja = 0f;
+        public System.Func<bool> ConservarBajamar { get; set; }
+        float PermanenciaActual => horaActual == 0 && permanenciaBaja > 0f ? permanenciaBaja : permanencia;
         [Tooltip("Bandera que pone en marcha el reloj. Vacío: la marea no avanza sola.")]
         [SerializeField] string banderaEnMarcha = "";
 
@@ -56,7 +59,7 @@ namespace HuellasDeLuz.World
         public bool Cambiando => progreso < 1f;
         public bool EnMarcha => !string.IsNullOrEmpty(banderaEnMarcha) && Save.GameState.Has(banderaEnMarcha);
         /// <summary>Segundos que faltan para que la marea empiece a cambiar.</summary>
-        public float Restante => Mathf.Max(0f, permanencia - enHora);
+        public float Restante => Mathf.Max(0f, PermanenciaActual - enHora);
 
         /// <summary>Nivel de una hora concreta, para las reglas de los caminos.</summary>
         public float NivelDeHora(int hora) => horas[Mathf.Clamp(hora, 0, horas.Length - 1)].nivel;
@@ -124,13 +127,20 @@ namespace HuellasDeLuz.World
                 faro = Mathf.MoveTowards(faro, faroObjetivo, Time.deltaTime / 14f);
                 if (progreso >= 1f && EnMarcha)
                 {
-                    enHora += Time.deltaTime;
-                    if (!avisado && enHora > permanencia - aviso)
+                    if (horaActual == 0 && ConservarBajamar?.Invoke() == true)
+                    {
+                        // El reloj conserva un margen de salida desde el último paso sobre la calzada.
+                        enHora = Mathf.Min(enHora, Mathf.Max(0f, PermanenciaActual - aviso - 2f));
+                        avisado = false;
+                    }
+                    else
+                        enHora += Time.deltaTime;
+                    if (!avisado && enHora > PermanenciaActual - aviso)
                     {
                         avisado = true;
                         Audio.AudioDirector.Sfx("campana", 0.45f);
                     }
-                    if (enHora >= permanencia)
+                    if (enHora >= PermanenciaActual)
                         AvanzarHora();
                 }
             }

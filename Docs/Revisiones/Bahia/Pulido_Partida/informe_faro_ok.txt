@@ -1,0 +1,81 @@
+[    3,5s] escena lista en (0.00, 1.35, 1.00); hud True, interactor True, regreso True
+[    3,5s]     rápido: 59,8 m/s en (0.00, 1.35, 1.00), desde (0.00, 0.00, 0.00), dt 16,7 ms, fotograma 84, suelo True, guiada False, vel cc (0.00, 0.00, 0.00), mover (0.00, 0.00), regresos 0
+[    4,4s]     rápido: 42589,5 m/s en (712.00, 112.30, 44.00), desde (0.00, 1.35, 1.00), dt 16,7 ms, fotograma 124, suelo True, guiada False, vel cc (0.00, 0.00, 0.00), mover (0.00, 0.00), regresos 0
+[    4,8s] --- Faro
+[   13,4s] Por el Cabo: recorrido en (755.38, 112.05, 3.35), saltos por atasco 0, regresos 0
+[   22,5s] Escalera al arranque de la rampa: recorrido en (741.19, 141.70, -28.05), saltos por atasco 0, regresos 0
+[   78,4s] Rampa en espiral: recorrido en (714.13, 244.26, -73.78), saltos por atasco 0, regresos 0
+[   78,4s] ok: sube la rampa; altura 244
+[   78,8s] Tramo final (716.78, 245.72, -76.58): recorrido en (715.98, 245.21, -75.72), saltos por atasco 0, regresos 0
+[   79,3s] Tramo final (719.00, 247.17, -79.69): recorrido en (718.31, 246.79, -78.78), saltos por atasco 0, regresos 0
+[   79,9s] Tramo final (721.98, 248.61, -82.50): recorrido en (721.17, 248.28, -81.69), saltos por atasco 0, regresos 0
+[   80,5s] Tramo final (725.67, 250.06, -84.85): recorrido en (724.70, 249.73, -84.17), saltos por atasco 0, regresos 0
+[   81,2s] Tramo final (730.00, 251.50, -86.60): recorrido en (728.94, 251.20, -86.12), saltos por atasco 0, regresos 0
+[   81,8s] Tramo final (734.34, 252.94, -86.44): recorrido en (733.23, 252.64, -86.40), saltos por atasco 0, regresos 0
+[   82,4s] Tramo final (738.10, 254.39, -84.49): recorrido en (737.02, 254.03, -84.94), saltos por atasco 0, regresos 0
+[   83,0s] Tramo final (741.56, 255.83, -82.05): recorrido en (740.56, 255.47, -82.69), saltos por atasco 0, regresos 0
+[   84,7s]     resbala False, suelo True, entrada True, mover (0.63, 0.78), vel (-0.07, 0.00, 0.06), regresos 0
+[   84,7s]   atasco en (743.54, 256.74, -80.53) hacia (744.65, 257.28, -79.17): Zona_Cabo a 1,4 m, normal (-0.24, 0.93, -0.26)
+[   85,9s]     resbala False, suelo True, entrada True, mover (0.63, 0.78), vel (0.00, 0.00, 0.00), regresos 0
+[   85,9s]   atasco en (743.53, 256.73, -80.55) hacia (744.65, 257.28, -79.17): Zona_Cabo a 1,4 m, normal (-0.24, 0.93, -0.26)
+[   86,3s] Tramo final (744.65, 257.28, -79.17): recorrido en (743.90, 258.05, -80.09), saltos por atasco 2, regresos 0
+[   86,6s] Tramo final (746.04, 258.00, -77.57): recorrido en (745.29, 258.05, -78.45), saltos por atasco 0, regresos 0
+[   87,2s] Tramo final (742.94, 258.00, -75.04): recorrido en (743.80, 258.05, -75.74), saltos por atasco 0, regresos 0
+[   87,9s] Tramo final (739.06, 258.00, -71.89): recorrido en (739.92, 258.05, -72.58), saltos por atasco 0, regresos 0
+[   87,9s] ok: llega a la terraza; altura 258
+[   95,1s] Al brasero (rodeo): recorrido en (701.44, 258.05, -60.59), saltos por atasco 0, regresos 0
+[   96,4s] Al brasero: recorrido en (704.91, 258.05, -52.78), saltos por atasco 0, regresos 0
+[   97,5s] Al brasero (rodeo): recorrido en (704.94, 258.05, -47.97), saltos por atasco 0, regresos 0
+[   98,4s] Al brasero: recorrido en (709.71, 258.05, -44.74), saltos por atasco 0, regresos 0
+[   99,4s] Al brasero (rodeo): recorrido en (712.25, 258.05, -40.76), saltos por atasco 0, regresos 0
+[  100,3s] Al brasero: recorrido en (718.01, 258.05, -40.38), saltos por atasco 0, regresos 0
+[  104,2s] ok: el rito falla con los espejos sin orientar
+[  105,9s] Al espejo (rodeo): recorrido en (707.99, 258.05, -43.11), saltos por atasco 0, regresos 0
+[  107,0s] Al espejo: recorrido en (704.55, 258.05, -49.26), saltos por atasco 0, regresos 0
+[  112,4s] ok: espejo de quien espera apunta a su hogar
+[  112,9s] Al espejo (rodeo): recorrido en (705.06, 258.05, -46.94), saltos por atasco 0, regresos 0
+[  114,0s] Al espejo: recorrido en (708.50, 258.05, -43.02), saltos por atasco 0, regresos 0
+[  118,3s] ok: espejo de quien vuelve apunta a su hogar
+[  119,0s] Al espejo (rodeo): recorrido en (711.75, 258.05, -40.36), saltos por atasco 0, regresos 0
+[  121,0s] Al espejo: recorrido en (717.86, 258.05, -38.16), saltos por atasco 0, regresos 0
+[  125,3s] ok: espejo de quien parte apunta a su hogar
+[  125,5s] Al brasero: recorrido en (718.78, 258.05, -39.09), saltos por atasco 0, regresos 0
+[  126,9s] Al brasero (rodeo): recorrido en (715.52, 258.05, -39.63), saltos por atasco 0, regresos 0
+[  127,7s] Al brasero: recorrido en (712.04, 258.05, -42.77), saltos por atasco 0, regresos 0
+[  129,3s] Al brasero (rodeo): recorrido en (707.27, 258.05, -43.52), saltos por atasco 0, regresos 0
+[  130,3s] Al brasero: recorrido en (705.82, 258.05, -49.84), saltos por atasco 0, regresos 0
+[  134,2s] ok: el rito falla si la llama no sigue a la noche
+[  134,2s] Al brasero: recorrido en (705.73, 258.05, -50.39), saltos por atasco 0, regresos 0
+[  135,1s] Al brasero (rodeo): recorrido en (705.64, 258.05, -47.07), saltos por atasco 0, regresos 0
+[  135,9s] Al brasero: recorrido en (709.79, 258.05, -44.81), saltos por atasco 0, regresos 0
+[  137,0s] Al brasero (rodeo): recorrido en (712.28, 258.05, -40.78), saltos por atasco 0, regresos 0
+[  137,9s] Al brasero: recorrido en (718.00, 258.05, -40.38), saltos por atasco 0, regresos 0
+[  140,8s] ok: las tres luces arden
+[  145,5s] Al cuarto espejo (rodeo): recorrido en (742.04, 258.05, -53.04), saltos por atasco 0, regresos 0
+[  145,7s] Al cuarto espejo: recorrido en (742.08, 258.05, -54.00), saltos por atasco 0, regresos 0
+[  150,6s] A la lente: recorrido en (738.52, 258.05, -55.53), saltos por atasco 0, regresos 0
+[  151,4s] ok: el faro se enciende
+[  151,4s] ok: las almas llegan a despedirse
+[  151,4s] ok: la bahía se templa
+[  157,2s] A Eloy (rodeo): recorrido en (713.81, 258.05, -39.02), saltos por atasco 0, regresos 0
+[  158,9s] A Eloy: recorrido en (708.45, 258.05, -45.40), saltos por atasco 0, regresos 0
+[  163,7s] Al Guardián (rodeo): recorrido en (728.81, 258.05, -38.36), saltos por atasco 0, regresos 0
+[  165,1s] Al Guardián: recorrido en (734.94, 258.05, -45.02), saltos por atasco 0, regresos 0
+[  168,3s] ok: el verdadero encuentro con el Guardián abre la Escalera
+[  169,5s] A la Escalera: recorrido en (740.76, 258.05, -41.95), saltos por atasco 0, regresos 0
+[  169,5s]     rápido: 138,1 m/s en (742.00, 258.30, -40.00), desde (740.76, 258.05, -41.95), dt 16,7 ms, fotograma 9839, suelo True, guiada False, vel cc (5.04, 0.00, 3.84), mover (0.00, 0.00), regresos 0
+[  188,9s] ok: la partida llega al final
+[  188,9s] Tiempo de la partida automática: 3,1 min
+[  188,9s] --- Comprobaciones
+[  188,9s] ok: la Llamada encuentra camino de (0.00, 2.00, 1.00) a (70.60, 55.50, 275.60)
+[  188,9s] ok: la Llamada encuentra camino de (70.60, 55.50, 275.60) a (312.00, 88.00, 282.00)
+[  188,9s] ok: la Llamada encuentra camino de (312.00, 88.00, 282.00) a (636.00, 118.00, 340.00)
+[  188,9s] ok: la Llamada encuentra camino de (312.00, 88.00, 282.00) a (449.00, 96.00, 233.00)
+[  188,9s] ok: la Llamada encuentra camino de (312.00, 88.00, 282.00) a (372.00, 4.50, 196.00)
+[  188,9s] ok: la Llamada encuentra camino de (372.00, 4.50, 196.00) a (630.00, -14.00, 257.00)
+[  188,9s] ok: la Llamada encuentra camino de (630.00, -14.00, 257.00) a (712.00, -50.00, 60.00)
+[  188,9s] ok: la Llamada encuentra camino de (722.00, 112.00, 30.00) a (722.00, 258.00, -58.00)
+[  188,9s] Rendimiento: media 54,0 FPS, 1 % peor 29,3 FPS, resolución 640x480
+[  188,9s]   inicio: 7,7 FPS
+[  188,9s]   Faro: 58,8 FPS
+[  188,9s] RESULTADO: todo correcto

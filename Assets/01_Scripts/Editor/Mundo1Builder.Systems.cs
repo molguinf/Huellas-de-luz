@@ -97,7 +97,7 @@ namespace HuellasDeLuz.EditorTools
             var list = new List<AudioDirector.NamedClip>();
             foreach (KeyValuePair<string, string> pair in map)
             {
-                var clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioFolder}/{pair.Value}.ogg");
+                var clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioFolder}/{pair.Value}.ogg") ?? AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/Resources/Huellas/Sonidos/{pair.Value}.ogg");
                 if (clip == null)
                     Debug.LogError("Falta el audio " + pair.Value);
                 list.Add(new AudioDirector.NamedClip { name = pair.Key, clip = clip });

@@ -18,7 +18,7 @@ namespace HuellasDeLuz.Bahia
         [SerializeField] GameHUD hud = null;
         [SerializeField] float radio = 12f;
         [SerializeField] Color color = new Color(1f, 0.62f, 0.3f);
-        [SerializeField] float aguante = 0.55f;
+        [SerializeField] float aguante = 0.85f;
 
         float expuesta;
         NichoAscua ultimo;
@@ -26,6 +26,11 @@ namespace HuellasDeLuz.Bahia
         public bool Encendida { get; private set; }
         public int Apagones { get; private set; }
         public NichoAscua Ultimo => ultimo;
+        public static Vector3 DestinoActual => Instancia != null && Instancia.Encendida
+            ? HuellasDeLuz.World.BahiaMapa.Grieta + Vector3.down * 2f
+            : Instancia != null && Instancia.Ultimo != null
+                ? Instancia.Ultimo.transform.position
+                : HuellasDeLuz.World.BahiaMapa.Nicho_Ascua;
 
         void Awake() => Instancia = this;
 
@@ -34,7 +39,10 @@ namespace HuellasDeLuz.Bahia
             ultimo = nicho;
             Encendida = true;
             expuesta = 0f;
+            bool primera = !GameState.Has(BahiaIds.AscuaTomada);
             GameState.Set(BahiaIds.AscuaTomada);
+            if (primera)
+                hud.ShowToast("Cuando el polvo se calme, cruza hasta el siguiente nicho.", 5f);
             AudioDirector.Sfx("brasero", 0.7f);
         }
 
@@ -53,7 +61,7 @@ namespace HuellasDeLuz.Bahia
             Encendida = false;
             Apagones++;
             AudioDirector.Sfx("error", 0.4f);
-            hud.ShowToast("El aire apaga el ascua. Sigue viva en su último nicho.", 3.5f);
+            hud.ShowToast("El viento apagó el ascua. Pulsa Q para volver al último nicho.", 3.5f);
         }
 
         void Update()

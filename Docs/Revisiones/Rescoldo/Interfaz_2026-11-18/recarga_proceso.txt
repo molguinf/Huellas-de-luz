@@ -1,0 +1,5 @@
+OK nuevo proceso de Unity conserva descubrimientos, estado intermedio y transformacion
+OK carga nueva coloca a la protagonista en su punto seguro
+OK diario reconstruido desde archivo en una sesion nueva
+OK render de UI viva: 07_recarga_proceso_1080 a 1920x1080; Canvas Overlay restaurado
+RESULTADO: todo correcto

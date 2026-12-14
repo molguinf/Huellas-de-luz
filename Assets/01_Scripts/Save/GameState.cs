@@ -48,6 +48,18 @@ namespace HuellasDeLuz.Save
             flags.Clear();
         }
 
+        /// <summary>
+        /// Vuelve a empezar el progreso (Reiniciar mundo) sin olvidar los nombres de la historia: no son progreso,
+        /// se escribieron al crear la partida y solo una partida nueva desde el menú vuelve a preguntarlos.
+        /// </summary>
+        public static void RestartProgress(int seed)
+        {
+            string jugador = Data.nombreJugador, perrita = Data.nombrePerrita;
+            NewGame(seed);
+            data.nombreJugador = jugador;
+            data.nombrePerrita = perrita;
+        }
+
         public static bool LoadFromDisk()
         {
             if (!SaveSystem.TryRead(out SaveData loaded))

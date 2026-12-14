@@ -79,7 +79,10 @@ namespace HuellasDeLuz.CameraSystem
                 return;
 
             Vector2 delta = bloqueado ? look.ReadValue<Vector2>() : Vector2.zero;
-            bool fromPointer = look.activeControl != null && look.activeControl.device is Pointer;
+            // Ratón si el control activo es un puntero o si el ratón se ha movido este fotograma (activeControl puede venir
+            // vacío o ser el mando): así la sensibilidad de Opciones siempre se aplica al ratón.
+            bool fromPointer = (look.activeControl != null && look.activeControl.device is Pointer)
+                               || (Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 0f);
             float scale = fromPointer ? mouseSensitivity * UI.GameSettings.MouseSensitivity : gamepadSensitivity * Time.deltaTime;
 
             if (guiada)

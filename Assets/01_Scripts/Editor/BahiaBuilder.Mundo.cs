@@ -43,6 +43,7 @@ namespace HuellasDeLuz.EditorTools
             Velas();
             Sequences();
             Musica();
+            Pulido();
         }
 
         static void Materials()
@@ -163,13 +164,6 @@ namespace HuellasDeLuz.EditorTools
             Set(t.gameObject.AddComponent<ZonaBandera>(), ("bandera", flag), ("radio", radius), ("requiere", requires), ("aviso", banner));
         }
 
-        static GameObject Bench(string flag, Vector3 position, Vector3 lookAt, float radius = 2.4f)
-        {
-            Transform t = Node("Banco_" + flag, position);
-            Set(t.gameObject.AddComponent<BancoContemplar>(), ("bandera", flag), ("miraHacia", lookAt), ("interactionRadius", radius));
-            return t.gameObject;
-        }
-
         static void Glow(string name, IEnumerable<(Vector3 pos, float radius, Color color)> cards, GameObject[] into = null, float alive = 0f)
         {
             var lights = new OrillaBuilder.LightCards();
@@ -269,11 +263,10 @@ namespace HuellasDeLuz.EditorTools
             Soul("guardian_inicio", "Alma_Guardian", BahiaMapa.Guardian_Inicio, 170f, 4f);
             Clue("barca", BahiaMapa.Barca_Vestigio, radius: 3.5f);
             Page("pagina1", BahiaMapa.Pagina_Orilla);
-            Prop("Prop_Banco", BahiaMapa.Banco_Orilla, 90f, raiz, rock, solid: true);
-            Bench("banco.orilla", BahiaMapa.Banco_Orilla, BahiaMapa.Faro + Vector3.up * 200f);
-            Bench("banco.paso", BahiaMapa.Banco_Paso, new Vector3(300f, 20f, 100f));
+            // Pulido 2026-11-27: sin bancos para sentarse. Los miradores siguen ahí; se contempla de pie.
+            RocasDeLaPlaya();
             Page("pagina2", BahiaMapa.Pagina_Paso);
-            Soul("tadeo", "Alma_Tadeo", BahiaMapa.Tadeo, 40f, 3.2f);
+            Soul("tadeo", "Alma_Tadeo", BahiaMapa.Tadeo, 40f, 4.2f);
         }
 
         static void Marisma()
@@ -357,7 +350,6 @@ namespace HuellasDeLuz.EditorTools
             Set(sereno.AddComponent<RondaAlma>(), ("puntos", new[] { new Vector3(290f, 88f, 250f), new Vector3(330f, 88f, 246f), new Vector3(340f, 88f, 272f), new Vector3(298f, 88f, 284f), new Vector3(272f, 88f, 268f) }));
             Clue("mesa", BahiaMapa.Mesa + Vector3.up * 0.2f, consumed: true, radius: 3f);
             Page("pagina3", BahiaMapa.Pagina_Villa, radius: 3.2f);
-            Bench("banco.villa", BahiaMapa.Banco_Villa, new Vector3(40f, 20f, 40f));
 
             // Carillón: cuatro campanillas, de la más grande a la más pequeña.
             Vector3 c = BahiaMapa.Carillon;
@@ -366,11 +358,14 @@ namespace HuellasDeLuz.EditorTools
             {
                 Vector3 p = c + new Vector3(-1.9f + i * 1.3f, 3.8f, 0.3f + i * 0.28f);
                 GameObject b = Prop("Prop_Campana", p, 0f, raiz, rock);
-                b.transform.localScale = Vector3.one * (0.7f - i * 0.13f);
+                b.transform.localScale = Vector3.one * 0.7f * CancionDeNoa.Tamanos[i];
                 bells[i] = b.transform;
             }
             Transform t = Node("Carillon_Plaza", c);
-            Set(t.gameObject.AddComponent<Carillon>(), ("particulas", matParticula), ("campanillas", bells), ("interactionRadius", 3.2f));
+            var brilloCarillon = new GameObject[1];
+            Glow("Brillo_Carillon", new[] { (c + new Vector3(0f, 3.9f, 0.7f), 3.2f, new Color(1f, 0.78f, 0.48f) * 0.55f) }, brilloCarillon, 0.6f);
+            Set(t.gameObject.AddComponent<Carillon>(), ("particulas", matParticula), ("campanillas", bells), ("interactionRadius", 3.2f),
+                ("brillo", brilloCarillon[0]), ("voz", Voz(t, c + Vector3.up * 3.8f, "Sfx_Campana", 10f, 110f)));
 
             Transform lockNode = Node("Cerradura_Reloj", BahiaMapa.Cerradura);
             Set(lockNode.gameObject.AddComponent<RelojCerradura>(), ("requiresFlag", BahiaIds.EloyCede), ("forbidsFlag", BahiaIds.RelojMarcha), ("interactionRadius", 3.2f));
@@ -384,8 +379,8 @@ namespace HuellasDeLuz.EditorTools
 
         static void Puerto()
         {
-            Bench("banco.puerto", new Vector3(386f, 4f, 200f), new Vector3(560f, 10f, 240f));
-            Clue("mural", BahiaMapa.Mural + new Vector3(0f, 0f, 7f), radius: 6f);
+            Trigger(BahiaIds.PuertoLlegada, BahiaMapa.Piedra_Puerto, 16f, BahiaIds.RelojMarcha, "");
+            Clue("mural", AccesoGalerias.FrenteMural, radius: 4.2f);
             Clue("carta", BahiaMapa.Carta, radius: 2.8f, requires: BahiaIds.RelojMarcha);
             GameObject eco = Prop("Alma_Eco", new Vector3(404f, 4f, 200f), 90f, raiz, matEco);
             Transform ecoRoot = Node("Eco_Estibador", eco.transform.position);
@@ -415,7 +410,8 @@ namespace HuellasDeLuz.EditorTools
             Transform ring = Node("Argolla", BahiaMapa.Argolla);
             Set(ring.gameObject.AddComponent<ArgollaBarca>(), ("barca", plataforma), ("cadena", c), ("hud", hud), ("interactionRadius", 7.5f), ("requiresFlag", BahiaIds.RelojMarcha));
             Transform up = Node("Escala_Arriba", new Vector3(413f, 4.6f, 200f));
-            Transform ladder = Node("Escala", BahiaMapa.Barca);
+            // Sobre la cubierta de la barca (que se crea 8 m más abajo): antes quedaba 8 m por encima, fuera de alcance.
+            Transform ladder = Node("Escala", boat.transform.position + Vector3.up * 0.9f);
             ladder.SetParent(boat.transform, true);
             Set(ladder.gameObject.AddComponent<EscalaBarca>(), ("barca", plataforma), ("arriba", up), ("interactionRadius", 6f));
 
@@ -443,7 +439,6 @@ namespace HuellasDeLuz.EditorTools
             Set(alba.AddComponent<SoulGuide>(), ("startFlag", BahiaIds.AlbaMet), ("finishedFlag", BahiaIds.AlbaRuta), ("waypoints", route), ("wakeDistance", 9f), ("speed", 2.6f), ("hopHeight", 0f), ("motion", alba.GetComponent<SoulMotion>()));
             Trigger(BahiaIds.AlbaRuta, BahiaMapa.Arbol_Rocio, 9f, BahiaIds.AlbaMet);
 
-            Bench("banco.jardines", BahiaMapa.Banco_Jardines, BahiaMapa.Faro + Vector3.up * 150f);
             Page("pagina4", BahiaMapa.Pagina_Jardines);
             Clue("eco_rocio", new Vector3(574f, 108f, 326f), radius: 6f, requires: BahiaIds.AlbaRuta);
             GameObject eco = Prop("Alma_Eco", new Vector3(590f, 108f, 326f), 90f, raiz, matEco);
@@ -489,7 +484,9 @@ namespace HuellasDeLuz.EditorTools
             Set(noa.AddComponent<AlmaQueSube>(), ("flag", BahiaIds.NoaParte));
 
             var cancion = Node("Cancion", BahiaMapa.Cuerdas).gameObject.AddComponent<CancionDeNoa>();
-            Set(cancion, ("hud", hud), ("particulas", matParticula));
+            Set(cancion, ("hud", hud), ("particulas", matParticula), ("noa", noa.transform));
+            Set(noa.AddComponent<TarareoDeNoa>(), ("hud", hud), ("particulas", matParticula));
+            var hilosNota = new CuerdaDeLuz[4];
             string[] flags = { BahiaIds.Campana1, BahiaIds.Campana2, BahiaIds.Campana3, BahiaIds.Campana4 };
             Vector3[] rocks = { BahiaMapa.Campana_1, BahiaMapa.Campana_2, BahiaMapa.Campana_3, BahiaMapa.Campana_4 };
             for (int i = 0; i < 4; i++)
@@ -498,7 +495,13 @@ namespace HuellasDeLuz.EditorTools
                 GameObject b = Prop("Prop_Campana", Up(rocks[i], 4.6f), 0f, raiz, rock);
                 b.transform.localScale = Vector3.one * (1.9f - i * 0.36f);
                 Transform act = Node("Soltar_Campana_" + i, Up(rocks[i], 0.2f));
-                Set(act.gameObject.AddComponent<AccionSimple>(), ("texto", "Soltar la cuerda de la campana"), ("bandera", flags[i]), ("aviso", "La cuerda corre sola hacia el campanario."), ("sonido", "campana"), ("tono", new[] { 0.6f, 0.8f, 1.05f, 1.4f }[i]), ("interactionRadius", 3.4f));
+                string nombre = CancionDeNoa.Campana(i);
+                Set(act.gameObject.AddComponent<AccionSimple>(), ("texto", $"Soltar la cuerda de {nombre}"), ("bandera", flags[i]), ("aviso", ""), ("sonido", "campana"), ("tono", new[] { 0.6f, 0.8f, 1.05f, 1.4f }[i]), ("interactionRadius", 3.4f));
+                // La campana llama mientras su cuerda no ha vuelto: reluce y se la oye con el viento.
+                var brilloCampana = new GameObject[1];
+                Glow("Brillo_Campana_" + i, new[] { (Up(rocks[i], 4.2f), 2.6f + CancionDeNoa.Tamanos[i] * 1.6f, new Color(1f, 0.78f, 0.48f) * 0.5f) }, brilloCampana, 0.5f);
+                Set(act.gameObject.AddComponent<SenalDeInteres>(), ("prohibe", flags[i]), ("brillo", brilloCampana[0]), ("voz", Voz(act, Up(rocks[i], 4.6f), "Sfx_Campana", 14f, 140f)),
+                    ("cadaCuanto", 9f + i * 1.3f), ("tono", new[] { 0.6f, 0.8f, 1.05f, 1.4f }[i]), ("alcance", 130f));
 
                 Vector3 rope = BahiaMapa.Cuerdas + new Vector3(i * 1.7f - 2.5f, 0f, i * 0.4f);
                 GameObject line = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -509,8 +512,11 @@ namespace HuellasDeLuz.EditorTools
                 line.transform.localScale = new Vector3(0.06f + (3 - i) * 0.03f, 3.6f, 0.06f + (3 - i) * 0.03f);
                 line.GetComponent<MeshRenderer>().sharedMaterial = matAlma;
                 Transform cord = Node("Cuerda_Tirar_" + i, rope);
+                // Campanita al extremo de la cuerda, del tamaño de su campana: se reconoce sin leer nada.
+                GameObject campanita = Prop("Prop_Campana", Up(rope, 1.0f), 0f, cord, matAlma);
+                campanita.transform.localScale = Vector3.one * (0.22f + 0.34f * CancionDeNoa.Tamanos[i]);
                 var cuerda = cord.gameObject.AddComponent<CuerdaCampana>();
-                Set(cuerda, ("cancion", cancion), ("nota", i), ("visual", line), ("requiresFlag", flags[i]), ("interactionRadius", 1.5f));
+                Set(cuerda, ("cancion", cancion), ("nota", i), ("visual", line), ("campanita", campanita.transform), ("requiresFlag", flags[i]), ("interactionRadius", 1.5f));
 
                 // Hilo de luz: al soltar la campana, la cuerda baja por el aire hasta aquí y se queda unida a ella.
                 Transform hiloNodo = Node("Hilo_Campana_" + i, Vector3.zero);
@@ -522,10 +528,13 @@ namespace HuellasDeLuz.EditorTools
                 hilo.numCapVertices = 2;
                 hilo.shadowCastingMode = ShadowCastingMode.Off;
                 hilo.receiveShadows = false;
-                Set(hiloNodo.gameObject.AddComponent<CuerdaDeLuz>(), ("bandera", flags[i]), ("campana", b.transform), ("destino", Up(rope, 7.2f)), ("hilo", hilo),
-                    ("cuerda", cuerda), ("cuerdaVisual", line), ("particulas", matParticula), ("tono", new[] { 0.6f, 0.8f, 1.05f, 1.4f }[i]), ("todas", flags));
+                var hiloDeLuz = hiloNodo.gameObject.AddComponent<CuerdaDeLuz>();
+                Set(hiloDeLuz, ("bandera", flags[i]), ("campana", b.transform), ("destino", Up(rope, 7.2f)), ("hilo", hilo),
+                    ("cuerda", cuerda), ("cuerdaVisual", line), ("particulas", matParticula), ("tono", new[] { 0.6f, 0.8f, 1.05f, 1.4f }[i]), ("todas", flags), ("miradorPuesto", BahiaMapa.Noa + new Vector3(0f, 1.6f, -3f)));
+                hilosNota[i] = hiloDeLuz;
             }
             Page("pagina5", BahiaMapa.Pagina_Campanario);
+            Set(cancion, ("hilos", hilosNota), ("partitura", PuestoDeNoa()));
 
             // Cuando vuelve el viento, las corrientes unen los peñascos y las telas se alzan.
             var wind = new GameObject[1];
@@ -545,9 +554,9 @@ namespace HuellasDeLuz.EditorTools
         {
             GameObject reja = Prop("Prop_Reja", BahiaMapa.Reja, 0f, raiz, rock);
             var box = reja.AddComponent<BoxCollider>();
-            box.center = new Vector3(0f, 4f, 0f);
-            box.size = new Vector3(7f, 8f, 0.6f);
-            Set(reja.AddComponent<FlagMover>(), ("flag", BahiaIds.RejaAbierta), ("target", reja.transform), ("offset", new Vector3(0f, 9f, 0f)), ("duration", 5f), ("sound", "muros"));
+            box.center = new Vector3(0f, 2.9f, 0f);
+            box.size = new Vector3(7f, 5.8f, 0.6f);
+            Set(reja.AddComponent<AccesoGalerias>(), ("hierro", AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioFolder}/Sfx_Muros.ogg")));
 
             Transform player = GameObject.FindWithTag("Player").transform;
             var llama = GameObject.CreatePrimitive(PrimitiveType.Sphere);
@@ -618,7 +627,7 @@ namespace HuellasDeLuz.EditorTools
         {
             Transform t = Node(name, center);
             ParticleSystem dust = LightBurstLike(t, size);
-            Set(t.gameObject.AddComponent<CorrienteCueva>(), ("zona", new Bounds(center, size)), ("refugios", new[] { new Bounds(refuge, new Vector3(5f, 6f, 6f)) }), ("polvo", dust), ("direccion", dir), ("desfase", phase));
+            Set(t.gameObject.AddComponent<CorrienteCueva>(), ("zona", new Bounds(center, size)), ("refugios", new[] { new Bounds(refuge, new Vector3(5f, 6f, 6f)) }), ("polvo", dust), ("direccion", dir), ("desfase", phase), ("calma", 13f));
         }
 
         /// <summary>Polvo en suspensión: muestra hacia dónde corre el aire.</summary>
@@ -652,7 +661,6 @@ namespace HuellasDeLuz.EditorTools
         static void Cabo()
         {
             Trigger(BahiaIds.CaboLlegada, BahiaMapa.Salida_Grieta, 14f, BahiaIds.GrietaEncendida, "El Cabo del Faro");
-            Bench("banco.cabo", BahiaMapa.Banco_Cabo, new Vector3(350f, 120f, 318f));
 
             Vector3 center = BahiaMapa.Terraza;
             var ritual = Node("Rito_del_Faro", center).gameObject.AddComponent<LighthouseRitual>();

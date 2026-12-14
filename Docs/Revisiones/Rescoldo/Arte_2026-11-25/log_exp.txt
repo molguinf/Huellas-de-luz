@@ -1,0 +1,506 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.5/staging' branch; Version is '6000.5.5f1 (d16e074b49fd) revision 13725191'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 10  (10.0.19045) 64bit Professional' Language: 'es' Physical Memory: 15573 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Constanza" at "2026-11-25T18:08:39.2684503Z"
+System  architecture: x64
+Process architecture: x64
+Date: 2026-11-25T18:08:39Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 20580, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.1.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              47591c5c31b846aa946fabd8a72574a4
+  Correlation Id:          a8580633534679bdf65b12c973020c1c
+  External correlation Id: 4430182837537075860
+  Machine Id:              zHYJExJHtuMEYUU3QrcJgnxpwcM=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Constanza" (connect: 0.00s, validation: 0.00s, handshake: 0.38s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Constanza-notifications" at "2026-11-25T18:08:39.6536105Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4674238803063-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.39s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+-executeMethod
+HuellasDeLuz.EditorTools.RescoldoArte.Experimento
+-logFile
+Docs/Revisiones/Rescoldo/Arte_2026-11-25/log_exp.txt
+Successfully changed project path to: C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=0"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.Player connection [33456]  Target information:
+
+Player connection [33456]  * "[IP] 192.168.179.1 [Port] 55504 [Flags] 2 [Guid] 4194483164 [EditorId] 4194483164 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [33456]  * "[IP] 192.168.216.1 [Port] 55504 [Flags] 2 [Guid] 4194483164 [EditorId] 4194483164 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [33456]  * "[IP] 192.168.56.1 [Port] 55504 [Flags] 2 [Guid] 4194483164 [EditorId] 4194483164 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [33456]  * "[IP] 10.253.10.149 [Port] 55504 [Flags] 2 [Guid] 4194483164 [EditorId] 4194483164 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [33456] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [33456] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-23028" after 0.7 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.5.5f1 (d16e074b49fd)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.1]
+    Renderer:        Intel(R) UHD Graphics 620 (ID=0x3ea0)
+    Vendor:          Intel
+    VRAM:            7786 MB
+    App VRAM Budget: 7141 MB
+    Driver:          30.0.101.1338
+    Unified Memory Architecture
+    Cache Coherent UMA
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56028
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.007306 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.539 seconds
+Domain Reload Profiling: 3508ms
+	BeginReloadAssembly (444ms)
+		CreateAndSetChildDomain (9ms)
+	RebuildCommonClasses (15ms)
+	RebuildNativeTypeToScriptingClass (64ms)
+	initialDomainReloadingComplete (233ms)
+	LoadAllAssembliesAndSetupDomain (1202ms)
+		LoadAssemblies (428ms)
+		AnalyzeDomain (870ms)
+			TypeCache.Refresh (865ms)
+				TypeCache.ScanAssembly (810ms)
+	FinalizeReload (1549ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (9ms)
+			BeforeProcessingInitializeOnLoad (336ms)
+			ProcessInitializeOnLoadAttributes (414ms)
+			ProcessInitializeOnLoadMethodAttributes (488ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 62 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.navigation@2.0.14 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b)
+    com.unity.cinemachine@3.1.7 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.cinemachine@f3f96bcb59af)
+    com.unity.collab-proxy@2.13.3 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.collab-proxy@4f3be89e8675)
+    com.unity.ide.rider@3.0.38 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.19.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.inputsystem@21a28c3a6c83)
+    com.unity.probuilder@6.1.4 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.probuilder@7ffe746297d0)
+    com.unity.terrain-tools@5.3.3 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.terrain-tools@7c2b357ea7bd)
+    com.unity.timeline@1.8.12 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.timeline@8cd8509afae5)
+    com.unity.visualscripting@1.9.11 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.visualscripting@8bed5ad90189)
+    com.unity.settings-manager@2.1.1 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+    com.unity.splines@2.9.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.splines@e6e1d5900acc)
+    com.unity.searcher@4.9.4 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.searcher@d45a78918735)
+    com.unity.burst@1.8.29 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.burst@6bb9aca3ef38)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.test-framework.performance@3.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.test-framework.performance@8b56083ec0f0)
+  Built-in packages:
+    com.unity.multiplayer.center@1.0.1 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.multiplayer.center@b860850997d0)
+    com.unity.render-pipelines.universal@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.render-pipelines.universal@040461d037aa)
+    com.unity.test-framework@1.7.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.test-framework@1405238725ab)
+    com.unity.ugui@2.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ugui@f2d87ebaaa32)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ext.nunit@44f7d31723bd)
+    com.unity.render-pipelines.core@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.render-pipelines.core@b19a46951e65)
+    com.unity.shadergraph@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.shadergraph@8d7376ec43ee)
+    com.unity.render-pipelines.universal-config@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.render-pipelines.universal-config@fdda01c80fe3)
+    com.unity.collections@6.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.collections@a43cabe808ca)
+    com.unity.mathematics@1.4.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.mathematics@981956d94fb6)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.06 seconds
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:80
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping - 200 - application/grpc 196.5939ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+DisplayProgressbar: Compiling Scripts
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll" in favor of "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll"
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil, Version=0.11.6.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst@6bb9aca3ef38\Unity.Burst.CodeGen\Unity.Burst.Cecil.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Mono.Cecil, Version=0.11.5.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors - 200 - application/grpc 415.0880ms
+ExitCode: 0 Duration: 2s725ms
+[ 849/1090  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (2.51 seconds), 1 items updated, 1090 evaluated
+AssetDatabase: script compilation time: 5.471696s
+Begin MonoManager ReloadAssembly
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 6.90 ms, found 4 plugins.
+Native extension for WindowsStandalone target not found
+Refreshing native plugins compatible for Editor in 8.60 ms, found 4 plugins.
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Huellas de luz
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in 12.500 seconds
+Domain Reload Profiling: 17980ms
+	BeginReloadAssembly (1779ms)
+		DisableScriptedObjects (166ms)
+		CreateAndSetChildDomain (325ms)
+	RebuildCommonClasses (45ms)
+	RebuildNativeTypeToScriptingClass (99ms)
+	initialDomainReloadingComplete (309ms)
+	LoadAllAssembliesAndSetupDomain (3246ms)
+		LoadAssemblies (2402ms)
+		AnalyzeDomain (1287ms)
+			TypeCache.Refresh (827ms)
+				TypeCache.ScanAssembly (788ms)
+			BuildScriptInfoCaches (427ms)
+			ResolveRequiredComponents (27ms)
+	FinalizeReload (12503ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (5ms)
+			BeforeProcessingInitializeOnLoad (354ms)
+			ProcessInitializeOnLoadAttributes (9011ms)
+			ProcessInitializeOnLoadMethodAttributes (1716ms)
+			AfterProcessingInitializeOnLoad (34ms)
+		AwakeInstancesAfterBackupRestoration (90ms)
+Importing 'GUID: 0e9469fc1b147774f8511c857c9dbde7 - Path: Assets/04_Models/Rescoldo/Arte/Rescoldo_Arte_Caldera.fbx' with importer (FBXImporter)
+Imported 'GUID: 0e9469fc1b147774f8511c857c9dbde7' -> (Import Result ID: 'b19a4e720a7b3bb4ed8764e3807ebe91') in 1.820 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d417a41a43c21c18375ac6af5cc955bb DependenciesID=0fd9a51b081a3d71f38644bb36606668 StaticDependenciesID=836edf1e5715cbbf51e9b748ed35a09f 
+Starting new worker id: 0 with log in C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz/Logs/AssetImportWorkerHW0.log
+Refreshing native plugins compatible for Editor in 7.15 ms, found 4 plugins.
+
+Asset Pipeline Refresh (id=c27c12bcd94bf5e48bca59e4c899868c): Total: 30.502 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=42 ms, native=17455 ms
+		Asset DB Callback time: managed=1083 ms, native=97 ms
+		Scripting: domain reloads=1, domain reload time=6005 ms, compile time=5479 ms, other=339 ms
+		Project Asset Count: scripts=1563, non-scripts=3583
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 85.841ms
+	ApplyChangesToAssetFolders: 2.051ms
+	Scan: 1137.159ms
+	Collect global state as custom dependencies: 12.441ms
+	OnSourceAssetsModified: 2.486ms
+	CategorizeScriptCompilationAssets: 297.332ms
+	ProcessAssetsWithTransientArtifactChanges: 323.139ms
+	CategorizeAssets: 216.076ms
+	CompileScripts: 5478.600ms
+	ImportOutOfDateAssets: 14710.423ms (12581.732ms without children)
+		ImportManagerImport: 1824.866ms (3.803ms without children)
+			UpdateCategorizedAssets: 0.099ms
+		ReloadNativeAssets: 0.114ms
+		UnloadImportedAssets: 2.427ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.821ms
+		ImportSchedulerStart: 298.440ms
+	PostProcessAllAssets: 1089.946ms
+		XRBuildSystem.XRAssetImported 2.939ms
+		PostProcessCallbackCreateDeferredMaterials 0.064ms
+		MonoPostProcessAllAssets: 1081.349ms
+			AssetPostprocessor.OnPostprocessAllAssets 755.405ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 91.822ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 69.073ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 25.821ms
+			SyncVS.PostprocessSyncProject 12.834ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 8.882ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 8.754ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 7.250ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 6.901ms
+			AssetChangedListener.OnPostprocessAllAssets 6.114ms
+			MaterialPostprocessor.OnPostprocessAllAssets 3.326ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 3.157ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 2.962ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 2.803ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 2.380ms
+			TerrainToolsPostprocessor.OnPostprocessAllAssets 2.003ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 1.822ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 1.660ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 1.646ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 1.589ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 1.338ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 1.273ms
+			AssetEvents.OnPostprocessAllAssets 1.220ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 1.104ms
+			SampleDependencyImporterPostProcessor.OnPostprocessAllAssets 1.087ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.966ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.930ms
+			CinemachineSettings.OnPostprocessAllAssets 0.930ms
+			PostProcessor.OnPostprocessAllAssets 0.908ms
+			DomainReloadProcessor.OnPostprocessAllAssets 0.677ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.662ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.628ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.612ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.586ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.488ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.390ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.376ms
+	PostAssetChangesProfiler: 12.059ms
+	UnloadStreamsBegin: 13.781ms
+	PersistCurrentRevisions: 2.038ms
+	GenerateScriptTypeHashes: 5.554ms
+	GenerateScriptTypeSerializationHashes: 9.411ms
+	Untracked: 7095.176ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.05 seconds
+Scanning for USB devices : 14.956ms
+Initializing Unity extensions:
+Unloading 42 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 7660 unused Assets / (10.6 MB). Loaded Objects now: 8634.
+Memory consumption went from 451.2 MB to 440.6 MB.
+Total: 68.806200 ms (FindLiveObjects: 2.136400 ms CreateObjectMapping: 13.946000 ms MarkObjects: 29.635500 ms  DeleteObjects: 23.079800 ms)
+
+Opening scene 'Assets/00_Scenes/Mundo2_Rescoldo.unity'
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+d3d12: upload buffer was too small for the requested resource! Size: 16777216. Requested: 18375280.
+Loaded scene 'Assets/00_Scenes/Mundo2_Rescoldo.unity'
+	Deserialize:            70.064 ms
+	Integration:            2959.939 ms
+	Integration of assets:  0.448 ms
+	Thread Wait Time:       0.078 ms
+	Total Operation Time:   3030.530 ms
+Unloading 3 unused Assets / (2.8 KB). Loaded Objects now: 9764.
+Memory consumption went from 0.56 GB to 0.56 GB.
+Total: 34.818800 ms (FindLiveObjects: 1.602000 ms CreateObjectMapping: 5.134800 ms MarkObjects: 27.969200 ms  DeleteObjects: 0.109800 ms)
+
+Captura: Docs/Revisiones/Rescoldo/Arte_2026-11-25/experimento/a_normal.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.CaptureTools:Render (UnityEngine.Camera,string,int,int) (at Assets/01_Scripts/Editor/CaptureTools.cs:108)
+HuellasDeLuz.EditorTools.RescoldoArte:Experimento () (at Assets/01_Scripts/Editor/RescoldoArte.cs:309)
+
+(Filename: Assets/01_Scripts/Editor/CaptureTools.cs Line: 108)
+
+Captura: Docs/Revisiones/Rescoldo/Arte_2026-11-25/experimento/b_sin_grano.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.CaptureTools:Render (UnityEngine.Camera,string,int,int) (at Assets/01_Scripts/Editor/CaptureTools.cs:108)
+HuellasDeLuz.EditorTools.RescoldoArte:Experimento () (at Assets/01_Scripts/Editor/RescoldoArte.cs:313)
+
+(Filename: Assets/01_Scripts/Editor/CaptureTools.cs Line: 108)
+
+Captura: Docs/Revisiones/Rescoldo/Arte_2026-11-25/experimento/c_sin_pared.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.CaptureTools:Render (UnityEngine.Camera,string,int,int) (at Assets/01_Scripts/Editor/CaptureTools.cs:108)
+HuellasDeLuz.EditorTools.RescoldoArte:Experimento () (at Assets/01_Scripts/Editor/RescoldoArte.cs:316)
+
+(Filename: Assets/01_Scripts/Editor/CaptureTools.cs Line: 108)
+
+MonoPathRemapper: Attempts to remap: 25844; Successful remaps: 210
+Serialized file version minimum: 23, current 23
+Worker ready: AssetImportWorkerHW0 0
+Importing 'GUID: 8424c11addf934f43bd332e19437d502 - Path: Assets/03_Materials/Rescoldo/Arte/M_RescoldoArte_Acantilado.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 8424c11addf934f43bd332e19437d502' -> (Import Result ID: '00a61593e7cddf8bef98854b728ffce1') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=8ed2a2c9da274436d7c1796e7c85e3a4 DependenciesID=fc63c675c107a64f8a899fd80e3e6faa StaticDependenciesID=57cadcdbee824ae24bbd939548008e41 
+Refreshing native plugins compatible for Editor in 11.05 ms, found 4 plugins.
+
+Asset Pipeline Refresh (id=6c56492c4035aa84bbe09d0b7b001453): Total: 0.475 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=425 ms
+		Asset DB Callback time: managed=21 ms, native=28 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=1563, non-scripts=3583
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 5
+	ApplyChangesToAssetFolders: 0.542ms
+	Scan: 69.653ms
+	Collect global state as custom dependencies: 0.175ms
+	ProcessAssetsWithTransientArtifactChanges: 0.188ms
+	CategorizeAssets: 139.435ms
+	ImportOutOfDateAssets: 198.036ms (31.633ms without children)
+		ImportManagerImport: 13.447ms (1.791ms without children)
+			UpdateCategorizedAssets: 0.088ms
+		ReloadNativeAssets: 0.124ms
+		UnloadImportedAssets: 0.517ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.867ms
+		ImportSchedulerStart: 150.427ms
+	PostProcessAllAssets: 36.998ms
+		XRBuildSystem.XRAssetImported 15.470ms
+		MonoPostProcessAllAssets: 21.172ms
+			AssetPostprocessor.OnPostprocessAllAssets 13.806ms
+			SyncVS.PostprocessSyncProject 1.775ms
+			MaterialPostprocessor.OnPostprocessAllAssets 1.595ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.374ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.314ms
+			PostProcessor.OnPostprocessAllAssets 0.098ms
+			AssetChangedListener.OnPostprocessAllAssets 0.071ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.065ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.064ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.064ms
+	PostAssetChangesProfiler: 12.354ms
+	GatherAllCurrentPrimaryImportResultRevisions: 1.145ms
+	UnloadStreamsBegin: 1.430ms
+	PersistCurrentRevisions: 0.672ms
+	UnloadStreamsEnd: 0.140ms
+	Untracked: 14.028ms
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Constanza-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Constanza channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 0000000000007320, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000005920, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000007320, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000005920, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3356
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1795630181562,"processId":23028,"allocatedMemory":17908179,"memoryLabels":[{"Default":254726},{"Permanent":15516},{"NewDelete":67379},{"Thread":4205176},{"Manager":818117},{"VertexData":8},{"Geometry":816},{"Texture":24},{"Shader":854603},{"Material":24},{"GfxDevice":57608},{"Animation":5816},{"Audio":1544},{"FreeType":8},{"FontEngine":736},{"Physics":2146},{"Physics2D":16},{"Serialization":1744},{"Input":42840},{"JobScheduler":256},{"TextLib":280},{"Mono":48},{"MonoCode":64},{"ScriptingNativeRuntime":1574468},{"BaseObject":1621896},{"Resource":1208},{"Renderer":3080},{"Transform":4685},{"File":4009},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":18160},{"StaticString":3808},{"Utility":2672694},{"Curl":2676},{"PoolAlloc":2360},{"AI":80},{"TypeTree":14869},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":3432},{"CloudService":8680},{"WebRequest":552},{"VR":47114},{"SceneManager":608},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":2377},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":728},{"Hierarchy":1176},{"UIElements":72},{"CoreStats":13688},{"Identifiers":6768},{"Gui":128},{"EditorUtility":123206},{"VersionControl":8},{"Undo":931},{"AssetDatabase":5019737},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":38905},{"Upm":1912},{"UpmDiagnostics":8},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":268},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3486},{"Windowing":456},{"Licensing":776},{"AssetReference":32},{"IPCStream":32}]}
+~StackAllocator(ALLOC_TEMP_MAIN) m_LastAlloc not NULL. Did you forget to call FreeAllStackAllocations()? To get more information, run app with -diag-temp-memory-leak-validation cmd line argument

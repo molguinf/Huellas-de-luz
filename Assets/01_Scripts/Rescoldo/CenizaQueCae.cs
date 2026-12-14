@@ -11,6 +11,19 @@ namespace HuellasDeLuz.Rescoldo
     public class CenizaQueCae : MonoBehaviour
     {
         [SerializeField] Transform seguir = null;
+        bool preparada;
+        ParticleSystem.MinMaxCurve velocidadVertical;
+
+        public void Invertir(bool encendida)
+        {
+            var movimiento = GetComponent<ParticleSystem>().velocityOverLifetime;
+            if (!preparada)
+            {
+                velocidadVertical = movimiento.y;
+                preparada = true;
+            }
+            movimiento.y = encendida ? new ParticleSystem.MinMaxCurve(.37f,.73f) : velocidadVertical;
+        }
 
         void LateUpdate()
         {

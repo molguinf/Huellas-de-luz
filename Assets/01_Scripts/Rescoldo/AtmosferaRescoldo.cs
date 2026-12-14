@@ -58,6 +58,9 @@ namespace HuellasDeLuz.Rescoldo
 
         Light luzRelleno;
         bool validando;
+        float fuego;
+
+        public void Fragua(float intensidad) => fuego = Mathf.Clamp01(intensidad);
 
         static readonly int Alto = Shader.PropertyToID("_RC_Alto"), AltoColor = Shader.PropertyToID("_RC_AltoColor"),
             Cenit = Shader.PropertyToID("_RC_Cenit"), Suelo = Shader.PropertyToID("_RC_Suelo"), Brasa = Shader.PropertyToID("_RC_Brasa"),
@@ -105,13 +108,13 @@ namespace HuellasDeLuz.Rescoldo
             float t = Application.isPlaying ? Time.time : (float)(System.DateTime.Now.TimeOfDay.TotalSeconds % 1000.0);
             Shader.SetGlobalVector(Alto, new Vector4(alto.x, alto.y, alto.z, fuerzaAlta));
             Shader.SetGlobalColor(AltoColor, colorAlto);
-            Shader.SetGlobalColor(Cenit, cenit);
+            Shader.SetGlobalColor(Cenit, Color.Lerp(cenit, new Color(.22f,.105f,.143f), fuego));
             Shader.SetGlobalColor(Suelo, suelo);
-            Shader.SetGlobalVector(Brasa, new Vector4(brasa.r, brasa.g, brasa.b, fuerzaBrasa));
+            Shader.SetGlobalVector(Brasa, new Vector4(brasa.r, brasa.g, brasa.b, fuerzaBrasa * (1f + fuego * .55f)));
             Shader.SetGlobalVector(Herida, new Vector4(radioHerida, bocaHerida, alcanceBrasa, t));
             Shader.SetGlobalVector(Aire, new Vector4(densidad, caidaConAltura, alturaReferencia, calidezBaja));
             Shader.SetGlobalColor(AireColor, colorAire);
-            Shader.SetGlobalColor(AireAlto, colorAireAlto);
+            Shader.SetGlobalColor(AireAlto, Color.Lerp(colorAireAlto, new Color(.49f,.27f,.25f), fuego));
             Shader.SetGlobalVector(AireLejos, new Vector4(colorAireLejos.r, colorAireLejos.g, colorAireLejos.b, distanciaLejos));
             Shader.SetGlobalVector(Bruma, new Vector4(brumaDensidad, brumaAltura, dispersionFranja, 0f));
             Shader.SetGlobalColor(BrumaColor, brumaColor);

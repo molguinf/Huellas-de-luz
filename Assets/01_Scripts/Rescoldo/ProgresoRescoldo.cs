@@ -28,7 +28,12 @@ namespace HuellasDeLuz.Rescoldo
         public bool EscrituraPermitida { get; private set; } = true;
         public bool CargaDesdeCopia { get; private set; }
         public static bool EnPrueba => Array.IndexOf(Environment.GetCommandLineArgs(), "-rescoldo-ui-test") >= 0;
-        public string Ruta => Path.Combine(Application.persistentDataPath, EnPrueba ? "rescoldo_ui_autotest.json" : "rescoldo_estado_v1.json");
+        public string Ruta => Path.Combine(Application.persistentDataPath,
+            Array.IndexOf(Environment.GetCommandLineArgs(), "-rescoldo-final-test") >= 0 ? "rescoldo_final_autotest.json" :
+            Array.IndexOf(Environment.GetCommandLineArgs(), "-rescoldo-a23-test") >= 0 ? "rescoldo_a23_autotest.json" :
+            Array.IndexOf(Environment.GetCommandLineArgs(), "-rescoldo-a1-test") >= 0 ? "rescoldo_a1_autotest.json" :
+            Array.IndexOf(Environment.GetCommandLineArgs(), "-rescoldo-a0-test") >= 0 ? "rescoldo_a0_autotest.json" :
+            EnPrueba ? "rescoldo_ui_autotest.json" : "rescoldo_estado_v1.json");
         public bool Pendiente { get; private set; }
 
         void Awake() => Cargar();
@@ -39,10 +44,17 @@ namespace HuellasDeLuz.Rescoldo
         }
         public bool Tiene(string id) => estado.banderas.Contains(id);
         public int Valor(string id, int porDefecto = 0) => estado.valores.Find(v => v.id == id)?.valor ?? porDefecto;
-        public bool Activar(string id)
+        public bool Activar(string id) => Activar(id, null);
+
+        public bool Activar(string id, string puntoSeguro)
         {
             ValidarId(id);
             if (Tiene(id)) return false;
+            if (puntoSeguro != null)
+            {
+                ValidarId(puntoSeguro);
+                estado.puntoSeguro = puntoSeguro;
+            }
             estado.banderas.Add(id);
             Pendiente = true;
             Cambio?.Invoke(id);
@@ -108,6 +120,14 @@ namespace HuellasDeLuz.Rescoldo
                 }
             }
             estado = leido ?? new EstadoRescoldo();
+            // A0, etapa anterior: «completado» se activaba al hablar con Amparo. Una partida así ya tuvo la conversación.
+            if (estado.banderas.Contains("rescoldo.a0.completado") && !estado.banderas.Contains("rescoldo.a0.conversacion"))
+            {
+                estado.banderas.Remove("rescoldo.a0.completado");
+                if (!estado.banderas.Contains(ContenidoRescoldo.AmparoDescubierta))
+                    estado.banderas.Add(ContenidoRescoldo.AmparoDescubierta);
+                estado.banderas.Add("rescoldo.a0.conversacion");
+            }
             Pendiente = false;
             Restaurado?.Invoke();
             if (UltimoError != null) Error?.Invoke(UltimoError);
@@ -134,6 +154,28 @@ namespace HuellasDeLuz.Rescoldo
             catch (Exception e)
             {
                 UltimoError = "No se pudo guardar El Rescoldo: " + e.Message;
+                Error?.Invoke(UltimoError);
+                return false;
+            }
+        }
+        /// <summary>
+        /// Empieza El Rescoldo de nuevo: borra el estado propio (principal, copia y temporal) y deja datos nuevos en memoria.
+        /// Si el archivo era ilegible no se borra nada: se conserva para poder recuperarlo.
+        /// </summary>
+        public bool Reiniciar()
+        {
+            if (!EscrituraPermitida) return false;
+            try
+            {
+                foreach (string sufijo in new[] { "", ".bak", ".tmp" })
+                    if (File.Exists(Ruta + sufijo)) File.Delete(Ruta + sufijo);
+                estado = new EstadoRescoldo();
+                Pendiente = false;
+                return true;
+            }
+            catch (Exception e)
+            {
+                UltimoError = "No se pudo reiniciar El Rescoldo: " + e.Message;
                 Error?.Invoke(UltimoError);
                 return false;
             }

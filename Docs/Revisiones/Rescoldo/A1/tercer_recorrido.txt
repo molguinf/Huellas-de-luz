@@ -1,0 +1,4 @@
+OK Recarga real de la partida al pie
+FALLO Caminar a (-257.40, 6.00, -30.37) desde (-258.54, 0.17, -34.96)
+OK Diálogo avanzado con E
+FALLO Eco de las reglas desde la galería inferior

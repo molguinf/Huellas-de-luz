@@ -1,0 +1,2 @@
+OK Arranca la escena con el tramo final
+FALLO No se alcanza (216.29, 200.00, 186.83) a pie desde (212.73, 198.36, 186.83)

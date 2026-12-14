@@ -9,13 +9,13 @@ namespace HuellasDeLuz.UI
     /// <summary>Piezas de interfaz (uGUI por código, D-23) con el mismo estilo que el HUD.</summary>
     public static class UiKit
     {
-        public static readonly Color Panel = new Color(0.02f, 0.035f, 0.07f, 0.92f);
-        public static readonly Color Gold = new Color(1f, 0.82f, 0.5f);
-        public static readonly Color SoftWhite = new Color(0.92f, 0.94f, 1f);
-        public static readonly Color Muted = new Color(0.68f, 0.72f, 0.8f);
+        public static readonly Color Panel = new Color(0.02f, 0.03f, 0.07f, 0.9f);
+        public static readonly Color Gold = EstiloHuellas.Oro;
+        public static readonly Color SoftWhite = EstiloHuellas.Perla;
+        public static readonly Color Muted = EstiloHuellas.Niebla;
 
         static Font font;
-        public static Font Font => font != null ? font : font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        public static Font Font => font != null ? font : font = EstiloHuellas.Texto;
 
         public static RectTransform Canvas(Transform parent, string name, int order)
         {
@@ -86,17 +86,21 @@ namespace HuellasDeLuz.UI
 
         public static Button Button(Transform parent, string label, Vector2 anchor, Vector2 position, Vector2 size, Action onClick)
         {
-            RectTransform rect = Box(parent, "Boton_" + label, anchor, position, size, new Color(1f, 1f, 1f, 0.06f));
+            RectTransform rect = Box(parent, "Boton_" + label, anchor, position, size, new Color(1f, 1f, 1f, 0.035f));
+            // Una línea de oro fina bajo el texto: el único ornamento, como en la Bahía.
+            RectTransform linea = Box(rect, "Linea", new Vector2(0.5f, 0f), Vector2.zero, new Vector2(size.x * 0.55f, 1.5f), new Color(EstiloHuellas.Oro.r, EstiloHuellas.Oro.g, EstiloHuellas.Oro.b, 0.45f));
+            linea.GetComponent<Image>().raycastTarget = false;
             var button = rect.gameObject.AddComponent<Button>();
             ColorBlock colors = button.colors;
             colors.normalColor = Color.white;
-            colors.highlightedColor = new Color(1f, 0.82f, 0.5f, 4f);
-            colors.pressedColor = new Color(1f, 0.7f, 0.35f, 6f);
-            colors.selectedColor = new Color(1f, 0.82f, 0.5f, 3f);
+            colors.highlightedColor = new Color(1f, 0.86f, 0.6f, 4f);
+            colors.pressedColor = new Color(1f, 0.75f, 0.45f, 6f);
+            colors.selectedColor = new Color(1f, 0.86f, 0.6f, 3f);
             colors.disabledColor = new Color(1f, 1f, 1f, 0.3f);
             button.colors = colors;
             button.onClick.AddListener(() => onClick());
-            Text text = Label(rect, "Texto", label, 32, SoftWhite, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), Vector2.zero, size);
+            button.onClick.AddListener(() => HuellasDeLuz.Audio.AudioDirector.Sfx("pista", 0.25f));
+            Text text = Label(rect, "Texto", label, 34, SoftWhite, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), Vector2.zero, size);
             text.raycastTarget = false;
             return button;
         }
@@ -141,7 +145,10 @@ namespace HuellasDeLuz.UI
             Label(panel, "Titulo", "Opciones", 56, Gold, TextAnchor.MiddleCenter, center, new Vector2(0f, 240f), new Vector2(800f, 80f));
             Slider(panel, "Música", new Vector2(0f, 110f), GameSettings.MusicVolume, 0f, 1f, v => GameSettings.MusicVolume = v);
             Slider(panel, "Efectos", new Vector2(0f, 30f), GameSettings.EffectsVolume, 0f, 1f, v => GameSettings.EffectsVolume = v);
-            Slider(panel, "Sensibilidad del ratón", new Vector2(0f, -50f), GameSettings.MouseSensitivity, 0.3f, 2f, v => GameSettings.MouseSensitivity = v);
+            Text valor = Label(panel, "Valor_Sensibilidad", "", 26, Gold, TextAnchor.MiddleLeft, center, new Vector2(520f, -50f), new Vector2(120f, 44f));
+            void Mostrar(float v) => valor.text = "×" + v.ToString("0.0");
+            Mostrar(GameSettings.MouseSensitivity);
+            Slider(panel, "Sensibilidad del ratón", new Vector2(0f, -50f), GameSettings.MouseSensitivity, 0.2f, 3f, v => { GameSettings.MouseSensitivity = v; Mostrar(v); });
             Button(panel, "Volver", center, new Vector2(0f, -210f), new Vector2(320f, 64f), onBack);
             panel.gameObject.SetActive(false);
             return panel.gameObject;

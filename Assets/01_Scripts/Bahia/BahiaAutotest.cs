@@ -21,7 +21,7 @@ namespace HuellasDeLuz.Bahia
         static string prueba = "partida";
         static int desde = 0;
         static bool rapido = false;
-        static string partes = "personajes,agua,bancos,campanas,descenso";
+        static string partes = "protagonista,personajes,agua,bancos,campanas,descenso,interfaz";
 
         readonly List<string> fallos = new List<string>();
         readonly StringBuilder log = new StringBuilder();
@@ -32,7 +32,7 @@ namespace HuellasDeLuz.Bahia
         float siguienteAviso;
         float inicio;
         bool terminado;
-        readonly float limiteTotal = 1700f;
+        readonly float limiteTotal = 2700f;
         PlayerController player;
         PlayerInteractor interactor;
         GameHUD hud;
@@ -87,6 +87,15 @@ namespace HuellasDeLuz.Bahia
                 Terminar();
             }
             Time.timeScale = 1f;
+            frames.Add(Time.unscaledDeltaTime);
+            if (!porEtapa.TryGetValue(etapa, out List<float> l))
+                porEtapa[etapa] = l = new List<float>();
+            l.Add(Time.unscaledDeltaTime);
+        }
+
+        // Tras todos los Update: medido en Update, el orden respecto al de la protagonista podía juntar dos pasos en uno.
+        void LateUpdate()
+        {
             if (player != null)
             {
                 Vector3 ahora = player.transform.position;
@@ -94,14 +103,10 @@ namespace HuellasDeLuz.Bahia
                 if (h > 14f && Time.time > siguienteAviso && !terminado)
                 {
                     siguienteAviso = Time.time + 0.4f;
-                    Say($"    rápido: {h:0.0} m/s en {ahora}, mover {player.AutomationMove}, regresos {regreso.Regresos}");
+                    Say($"    rápido: {h:0.0} m/s en {ahora}, desde {previo}, dt {Time.deltaTime * 1000f:0.0} ms, fotograma {Time.frameCount}, suelo {player.IsGrounded}, guiada {player.Guiada}, vel cc {player.GetComponent<CharacterController>().velocity}, mover {player.AutomationMove}, regresos {regreso.Regresos}");
                 }
                 previo = ahora;
             }
-            frames.Add(Time.unscaledDeltaTime);
-            if (!porEtapa.TryGetValue(etapa, out List<float> l))
-                porEtapa[etapa] = l = new List<float>();
-            l.Add(Time.unscaledDeltaTime);
         }
 
         void Say(string t)
@@ -184,7 +189,7 @@ namespace HuellasDeLuz.Bahia
         // ------------------------------------------------------------------ Andar
 
         /// <summary>Camina por los puntos en orden. Salta si se atasca; lo anota si no avanza.</summary>
-        IEnumerator Andar(IList<Vector3> puntos, string nombre, bool correr = true, float tolerancia = 2.2f)
+        IEnumerator Andar(IList<Vector3> puntos, string nombre, bool correr = true, float tolerancia = 2.2f, bool saltarAtascos = true)
         {
             int atascos = 0;
             for (int i = 0; i < puntos.Count; i++)
@@ -211,7 +216,7 @@ namespace HuellasDeLuz.Bahia
                         mejor = dist;
                         cuandoMejor = Time.time;
                     }
-                    if (Time.time - cuandoMejor > 1.2f)
+                    if (saltarAtascos && Time.time - cuandoMejor > 1.2f)
                     {
                         player.AutomationJump();
                         cuandoMejor = Time.time;

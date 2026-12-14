@@ -16,6 +16,9 @@ namespace HuellasDeLuz.Save
         public List<string> flags = new List<string>();
         public float playSeconds;
         public string savedAt = "";
+        // Nombres de la historia (ver NombresDeLaHistoria). Las partidas anteriores no los tienen y cargan con "".
+        public string nombreJugador = "";
+        public string nombrePerrita = "";
     }
 
     /// <summary>

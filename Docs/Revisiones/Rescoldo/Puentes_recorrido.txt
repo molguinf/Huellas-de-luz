@@ -1,0 +1,62 @@
+OK Se inicia la escena con los dos acertijos conectados
+OK Tramo 0 → 1 hacia (-269.00, 80.05, 3.00) · posición (-269.31, 80.10, 2.80)
+OK Tramo 1 → 2 hacia (-254.00, 79.00, 9.00) · posición (-254.25, 79.07, 8.90)
+OK Tramo 2 → 3 hacia (-224.00, 73.00, 3.00) · posición (-224.26, 73.11, 3.05)
+OK Tramo 3 → 4 hacia (-200.00, 66.00, -3.00) · posición (-200.35, 66.17, -2.91)
+OK Tramo 4 → 5 hacia (-120.00, 76.00, -1.00) · posición (-120.26, 76.03, -1.01)
+OK Tramo 5 → 6 hacia (-42.00, 90.00, 0.00) · posición (-42.35, 89.99, 0.00)
+OK Tramo 6 → 7 hacia (-38.00, 90.16, 0.00) · posición (-38.27, 90.20, 0.00)
+OK Tramo 7 → 8 hacia (-29.00, 90.16, 0.00) · posición (-29.26, 90.21, 0.00)
+OK Tramo 8 → 9 hacia (-29.00, 90.16, -16.00) · posición (-29.00, 90.21, -15.63)
+OK Tramo 9 → 10 hacia (-17.00, 90.16, -28.00) · posición (-17.26, 90.21, -27.74)
+OK Tramo 10 → 11 hacia (0.00, 90.16, -32.00) · posición (-0.25, 90.21, -31.94)
+OK Tramo 11 → 12 hacia (17.00, 90.16, -28.00) · posición (16.68, 90.21, -28.07)
+OK Tramo 12 → 13 hacia (29.00, 90.16, -16.00) · posición (28.98, 90.21, -16.02)
+OK Tramo 13 → 14 hacia (29.00, 90.16, 0.00) · posición (29.00, 90.21, -0.22)
+OK Tramo 14 → 15 hacia (38.00, 90.16, 0.00) · posición (37.76, 90.21, 0.01)
+OK Tramo 15 → 16 hacia (42.00, 90.00, 0.00) · posición (41.69, 90.06, 0.00)
+OK Tramo 16 → 17 hacia (120.00, 93.00, 8.00) · posición (119.69, 93.09, 7.97)
+OK Tramo 17 → 18 hacia (200.00, 97.00, 20.00) · posición (199.64, 97.08, 19.95)
+OK Tramo 18 → 19 hacia (222.00, 100.30, 25.00) · posición (221.64, 100.35, 24.92)
+OK Tramo 19 → 20 hacia (225.00, 100.30, 25.00) · posición (224.63, 100.35, 24.99)
+OK La ida activa el checkpoint de llegada
+OK Tramo 20 → 19 hacia (222.00, 100.30, 25.00) · posición (222.29, 100.35, 25.00)
+OK Tramo 19 → 18 hacia (200.00, 97.00, 20.00) · posición (200.32, 97.13, 20.07)
+OK Tramo 18 → 17 hacia (120.00, 93.00, 8.00) · posición (120.32, 93.12, 8.05)
+OK Tramo 17 → 16 hacia (42.00, 90.00, 0.00) · posición (42.37, 90.11, 0.04)
+OK Tramo 16 → 15 hacia (38.00, 90.16, 0.00) · posición (38.26, 90.20, 0.00)
+OK Tramo 15 → 14 hacia (29.00, 90.16, 0.00) · posición (29.27, 90.21, 0.00)
+OK Tramo 14 → 13 hacia (29.00, 90.16, -16.00) · posición (29.00, 90.21, -15.74)
+OK Tramo 13 → 12 hacia (17.00, 90.16, -28.00) · posición (17.26, 90.21, -27.74)
+OK Tramo 12 → 11 hacia (0.00, 90.16, -32.00) · posición (0.25, 90.21, -31.94)
+OK Tramo 11 → 10 hacia (-17.00, 90.16, -28.00) · posición (-16.65, 90.21, -28.08)
+OK Tramo 10 → 9 hacia (-29.00, 90.16, -16.00) · posición (-28.74, 90.21, -16.26)
+OK Tramo 9 → 8 hacia (-29.00, 90.16, 0.00) · posición (-29.00, 90.21, -0.37)
+OK Tramo 8 → 7 hacia (-38.00, 90.16, 0.00) · posición (-37.74, 90.21, 0.00)
+OK Tramo 7 → 6 hacia (-42.00, 90.00, 0.00) · posición (-41.63, 90.06, 0.00)
+OK Tramo 6 → 5 hacia (-120.00, 76.00, -1.00) · posición (-119.89, 76.09, -1.00)
+OK Tramo 5 → 4 hacia (-200.00, 66.00, -3.00) · posición (-199.77, 66.12, -2.99)
+OK Tramo 4 → 3 hacia (-224.00, 73.00, 3.00) · posición (-223.69, 72.97, 2.92)
+OK Tramo 3 → 2 hacia (-254.00, 79.00, 9.00) · posición (-253.69, 79.00, 8.94)
+OK Tramo 2 → 1 hacia (-269.00, 80.05, 3.00) · posición (-268.76, 80.08, 3.10)
+OK Tramo 1 → 0 hacia (-273.90, 80.05, -0.12) · posición (-273.86, 80.10, -0.10)
+OK El puente oriental tiene suelo y permite avanzar tras A1
+OK Entrar a la terraza registra el checkpoint de la cantera
+OK Vera explica las tres miradas
+OK La silla 1 activa la cámara de perspectiva
+OK El grabado 1 queda alineado usando la entrada del ratón
+OK El grabado 1 abre el recuerdo del padre
+OK La silla 2 activa la cámara de perspectiva
+OK El grabado 2 queda alineado usando la entrada del ratón
+OK El grabado 2 abre el recuerdo del padre
+OK La silla 3 activa la cámara de perspectiva
+OK El grabado 3 queda alineado usando la entrada del ratón
+OK El grabado 3 abre el recuerdo del padre
+OK Vera abre la veta y se habilita la Cornisa
+OK Damián explica el pulso y se registra el checkpoint
+OK Fuelle de 3 segundos completa cuatro pulsos
+OK Fuelle de 4 segundos completa cuatro pulsos
+OK Fuelle de 6 segundos completa cuatro pulsos
+OK Damián pone en marcha los ductos
+OK El descenso acaba en el checkpoint del Pie de la Escala
+OK La resolución de los dos acertijos se conserva al recargar

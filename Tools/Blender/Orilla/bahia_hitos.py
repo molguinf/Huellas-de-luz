@@ -119,21 +119,57 @@ class Obra:
 # ---------------------------------------------------------------- Faro
 
 
+def invade_rampa(p, radio, x, y, z0):
+    """¿Un tubo de este radio en p entra en el paso de la rampa en espiral (suelo + 2,6 m de altura libre)?"""
+    ang = math.atan2(p.y - y, p.x - x) % math.tau
+    dist = math.hypot(p.x - x, p.y - y)
+    for vuelta in range(3):
+        t = (ang + vuelta * math.tau - 0.6) / (math.tau * 2.6)
+        if not 0 <= t <= 1:
+            continue
+        r = 31 - 16 * (t ** 0.75)
+        suelo = z0 + 30 + 106 * t
+        if r - 1 - radio <= dist <= r + 5 + radio and suelo - 0.3 < p.z + radio and p.z - radio < suelo + 2.6:
+            return True
+    return False
+
+
+TORRE = [(37, 18), (31, 34), (25, 58), (20, 88), (16.5, 122), (15, 138)]
+TORRE_ALTA = [(14, 149), (12.5, 168), (12, 172)]
+
+
+def nervios_faro(a, z):
+    k = max(0.0, 1.0 - z / 96.0)
+    return 1.0 + 0.16 * k * max(0.0, math.cos(a * 6)) ** 6
+
+
+def pared_faro(centro, angulo, altura, lateral=0.0, relieve=0.0):
+    radio = np.interp(altura, [z for r, z in TORRE + TORRE_ALTA], [r for r, z in TORRE + TORRE_ALTA])
+    a = angulo + math.atan2(lateral, radio)
+    radio *= nervios_faro(a, altura) if altura < 138 else 1.0
+    return Vector((centro[0] + math.cos(a) * (radio + relieve),
+                   centro[1] + math.sin(a) * (radio + relieve), centro[2] + altura))
+
+
+def ventanas_faro():
+    for piso in (60, 92, 120, 158):
+        lados = 48 if piso < 138 else 36
+        for k in range(8):
+            a = math.tau * (round(k * lados / 8) + 0.5) / lados
+            yield piso, a
+
+
 def faro(ob):
     x, y = L.FARO
     z0 = L.Z_CABO - 3
     c = (x, y, z0)
 
-    def nervios(a, z):
-        # Doce contrafuertes en la falda de la torre: se atenúan al subir.
-        k = max(0.0, 1.0 - z / 96.0)
-        return 1.0 + 0.16 * k * max(0.0, math.cos(a * 6)) ** 6
-
     ob.revolucion(c, [(52, 0), (50, 7), (44, 9), (43, 15), (37, 18)], 48, OSCURA, luz=0.72)
-    ob.hiladas(c, [(37, 18), (31, 34), (25, 58), (20, 88), (16.5, 122), (15, 138)], 48, MARFIL, nervios)
+    ob.hiladas(c, TORRE, 48, MARFIL, nervios_faro)
     # Primer balcón.
-    ob.revolucion(c, [(15, 138), (21, 143), (22, 146), (21, 148), (14, 149)], 36, MARFIL_CLARO)
-    ob.hiladas(c, [(14, 149), (12.5, 168), (12, 172)], 36, MARFIL, None, 5.0)
+    # El vientre del balcón sube: la rampa final pasa por debajo y antes chocaba con la cabeza.
+    ob.revolucion(c, [(15, 142.5), (21, 145), (22, 146.6), (21, 148), (14, 149)], 36, MARFIL_CLARO)
+    ob.hiladas(c, TORRE_ALTA, 36, MARFIL, None, 5.0)
     ob.revolucion(c, [(12, 172), (16.5, 175), (17, 178), (11, 179)], 36, MARFIL_CLARO)
     # Linterna: cámara oscura rodeada de columnas, cúpula y aguja.
     ob.revolucion(c, [(9, 179), (9, 193)], 24, HUECO, luz=0.6)
@@ -156,6 +192,13 @@ def faro(ob):
         ob.revolucion(tuple(pie + Vector((0, 0, 28))), [(4.6, 0), (0.4, 15)], 8, BRONCE)
         cabeza = Vector((x, y, z0 + 96)) + d * 21
         arco = [pie.lerp(cabeza, t) + Vector((0, 0, 26 + 26 * math.sin(t * math.pi) * 0.4)) * (1 - t * 0.98) for t in np.linspace(0, 1, 14)]
+        # Pulido 2026-11-30: un arbotante bajaba sobre la rampa a 200 m y tapaba media rampa. Se corta donde entraría en el
+        # paso de la rampa: acaba bajo su borde, como si la sostuviera. Los que no la tocan quedan igual.
+        for j, p in enumerate(arco):
+            if j > 0 and invade_rampa(p, 3.6 - 1.6 * j / (len(arco) - 1), x, y, z0):
+                print("ARBOTANTE", k, "cortado en", j, "de", len(arco), tuple(round(c, 1) for c in p))
+                arco = arco[:j]
+                break
         ob.tubo(arco, lambda t: 3.6 - 1.6 * t, MARFIL, 6)
     # Rampa en espiral: el camino final, legible desde el otro lado de la bahía.
     n = 180
@@ -167,23 +210,26 @@ def faro(ob):
         r = 31 - 16 * (t ** 0.75)
         d = Vector((math.cos(a), math.sin(a), 0))
         cen = Vector((x, y, z0 + z))
-        filas.append((cen + d * (r - 1.0), cen + d * (r + 5.0), cen + d * (r + 5.0) + Vector((0, 0, 2.4))))
+        # Mantén una banda libre junto a la pared, incluso delante de los nervios.
+        interior = min(r + 3.4, max(r - 1.0, np.interp(z, [h for _, h in TORRE],
+            [rad for rad, _ in TORRE]) * nervios_faro(a, z) + 0.18))
+        filas.append((cen + d * interior, cen + d * (r + 5.0), cen + d * (r + 5.0) + Vector((0, 0, 2.4))))
     for i in range(n):
         a, b = filas[i], filas[i + 1]
         ob.cara((a[0], a[1], b[1], b[0]), MARFIL_CLARO, 1.0)
-        # El pretil se abre donde desemboca la escalera ceremonial.
-        if not 2 <= i < 8:
+        # El pretil se abre donde desemboca la escalera ceremonial (a = 1,0 rad, 7,2 m de ancho). Antes la abertura medía
+        # 18 m y a los lados de la escalera se caía de la rampa (pulido 2026-11-30).
+        if not 3 <= i < 6:
             ob.cara((a[1], a[2], b[2], b[1]), MARFIL_CLARO, 0.95)
         ob.cara((a[0] - Vector((0, 0, 2.2)), a[1] - Vector((0, 0, 1.0)), b[1] - Vector((0, 0, 1.0)), b[0] - Vector((0, 0, 2.2))), OSCURA, 0.5)
         ob.cara((a[1] - Vector((0, 0, 1.0)), a[1], b[1], b[1] - Vector((0, 0, 1.0))), OSCURA, 0.6)
-    # Ventanas altas y estrechas.
-    for piso, r in ((60, 25.4), (92, 20.4), (120, 17.2), (158, 13.4)):
-        for k in range(10):
-            a = k / 10 * math.tau + piso
-            d = Vector((math.cos(a), math.sin(a), 0))
-            lado = Vector((-d.y, d.x, 0))
-            cen = Vector((x, y, z0 + piso)) + d * r
-            ob.cara((cen - lado * 1.3, cen + lado * 1.3, cen + lado * 1.3 + Vector((0, 0, 8)), cen + Vector((0, 0, 10)), cen - lado * 1.3 + Vector((0, 0, 8))), HUECO, 0.5)
+    # Jambas y vidrio siguen el mismo perfil inclinado que la mampostería.
+    for piso, a in ventanas_faro():
+        puntos = [pared_faro(c, a, piso + h, l, 0.10)
+                  for l, h in ((-1.3, 0), (1.3, 0), (1.3, 8), (0, 10), (-1.3, 8))]
+        medio = pared_faro(c, a, piso + 4, 0, 0.10)
+        for k in range(len(puntos)):
+            ob.cara((medio, puntos[k], puntos[(k + 1) % len(puntos)]), HUECO, 0.5)
 
 
 def estrella(ob, cen, derecha, arriba, radio, color, luz):
@@ -216,21 +262,19 @@ def faro_luz(ob):
         p = centro + Vector((0, 0, z)) + d * (r + 5.0) + Vector((0, 0, 2.4))
         filas.append((p + d * 0.28 - arriba * 1.5, p + d * 0.28 + arriba * 0.15, t))
     for i in range(n):
+        # Comparte la abertura de la escalera con el pretil sólido.
+        if 6 <= i < 12:
+            continue
         a, b = filas[i], filas[i + 1]
         ob.cara((a[0], b[0], b[1], a[1]), oro, [a[2], b[2], b[2], a[2]])
-    # Vidrieras: resto de luz cálida tras las ventanas altas, con un parteluz oscuro.
     ambar, celeste = (1.0, 0.58, 0.24), (0.30, 0.46, 0.85)
-    for piso, r in ((60, 25.4), (92, 20.4), (120, 17.2), (158, 13.4)):
-        for k in range(10):
-            a = k / 10 * math.tau + piso
-            d = Vector((math.cos(a), math.sin(a), 0))
-            lado = Vector((-d.y, d.x, 0))
-            cen = centro + Vector((0, 0, piso)) + d * (r + 0.12)
-            t = (piso - 30) / 130
-            for s in (-1, 1):
-                i0, i1 = lado * s * 0.14, lado * s * 1.12
-                ob.cara((cen + i0, cen + i1, cen + i1 + arriba * 5, cen + i0 + arriba * 5), ambar, t)
-                ob.cara((cen + i0 + arriba * 5, cen + i1 + arriba * 5, cen + i1 + arriba * 7.8, cen + i0 + arriba * 9.4), celeste, t)
+    for piso, a in ventanas_faro():
+        t = (piso - 30) / 130
+        for s in (-1, 1):
+            i0, i1 = s * 0.14, s * 1.12
+            for color, contorno in ((ambar, ((i0, .2), (i1, .2), (i1, 5), (i0, 5))),
+                                    (celeste, ((i0, 5), (i1, 5), (i1, 7.8), (i0, 9.4)))):
+                ob.cara([pared_faro(centro, a, piso + h, l, 0.16) for l, h in contorno], color, t)
     # Estrellas en los balcones y gran estrella en la aguja.
     for z, r, m in ((146, 22.3, 16), (177, 17.3, 12)):
         for k in range(m):

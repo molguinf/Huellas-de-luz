@@ -1,0 +1,733 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.5/staging' branch; Version is '6000.5.5f1 (d16e074b49fd) revision 13725191'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 10  (10.0.19045) 64bit Professional' Language: 'es' Physical Memory: 15573 MB
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Constanza" at "2026-11-25T17:57:52.6775911Z"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-11-25T17:57:52Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 20580, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.1.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              c768864d058246ceac217d8899950225
+  Correlation Id:          a8580633534679bdf65b12c973020c1c
+  External correlation Id: 1900039051211690192
+  Machine Id:              zHYJExJHtuMEYUU3QrcJgnxpwcM=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Constanza" (connect: 0.00s, validation: 0.00s, handshake: 0.75s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Constanza-notifications" at "2026-11-25T17:57:53.4324709Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4674238803063-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.77s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+-executeMethod
+HuellasDeLuz.EditorTools.RescoldoArte.Informe
+-logFile
+Docs/Revisiones/Rescoldo/Arte_2026-11-25/log_informe.txt
+Successfully changed project path to: C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=0"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.Player connection [11644]  Target information:
+
+Player connection [11644]  * "[IP] 192.168.179.1 [Port] 55504 [Flags] 2 [Guid] 4150528569 [EditorId] 4150528569 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [11644]  * "[IP] 192.168.216.1 [Port] 55504 [Flags] 2 [Guid] 4150528569 [EditorId] 4150528569 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [11644]  * "[IP] 192.168.56.1 [Port] 55504 [Flags] 2 [Guid] 4150528569 [EditorId] 4150528569 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [11644]  * "[IP] 10.253.10.149 [Port] 55504 [Flags] 2 [Guid] 4150528569 [EditorId] 4150528569 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-T3MQ4MP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [11644] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [11644] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-24688" after 1.1 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Refreshing native plugins compatible for Editor in 2.01 ms, found 0 plugins.
+Initialize engine version: 6000.5.5f1 (d16e074b49fd)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.1]
+    Renderer:        Intel(R) UHD Graphics 620 (ID=0x3ea0)
+    Vendor:          Intel
+    VRAM:            7786 MB
+    App VRAM Budget: 7141 MB
+    Driver:          30.0.101.1338
+    Unified Memory Architecture
+    Cache Coherent UMA
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56688
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.013604 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.412 seconds
+Domain Reload Profiling: 3760ms
+	BeginReloadAssembly (816ms)
+		CreateAndSetChildDomain (22ms)
+	RebuildCommonClasses (23ms)
+	RebuildNativeTypeToScriptingClass (95ms)
+	initialDomainReloadingComplete (313ms)
+	LoadAllAssembliesAndSetupDomain (1088ms)
+		LoadAssemblies (778ms)
+		AnalyzeDomain (827ms)
+			TypeCache.Refresh (824ms)
+				TypeCache.ScanAssembly (774ms)
+	FinalizeReload (1426ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (6ms)
+			BeforeProcessingInitializeOnLoad (326ms)
+			ProcessInitializeOnLoadAttributes (314ms)
+			ProcessInitializeOnLoadMethodAttributes (487ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 62 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.navigation@2.0.14 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b)
+    com.unity.cinemachine@3.1.7 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.cinemachine@f3f96bcb59af)
+    com.unity.collab-proxy@2.13.3 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.collab-proxy@4f3be89e8675)
+    com.unity.ide.rider@3.0.38 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.19.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.inputsystem@21a28c3a6c83)
+    com.unity.probuilder@6.1.4 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.probuilder@7ffe746297d0)
+    com.unity.terrain-tools@5.3.3 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.terrain-tools@7c2b357ea7bd)
+    com.unity.timeline@1.8.12 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.timeline@8cd8509afae5)
+    com.unity.visualscripting@1.9.11 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.visualscripting@8bed5ad90189)
+    com.unity.settings-manager@2.1.1 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+    com.unity.splines@2.9.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.splines@e6e1d5900acc)
+    com.unity.searcher@4.9.4 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.searcher@d45a78918735)
+    com.unity.burst@1.8.29 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.burst@6bb9aca3ef38)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.test-framework.performance@3.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.test-framework.performance@8b56083ec0f0)
+  Built-in packages:
+    com.unity.multiplayer.center@1.0.1 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.multiplayer.center@b860850997d0)
+    com.unity.render-pipelines.universal@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.render-pipelines.universal@040461d037aa)
+    com.unity.test-framework@1.7.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.test-framework@1405238725ab)
+    com.unity.ugui@2.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ugui@f2d87ebaaa32)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.ext.nunit@44f7d31723bd)
+    com.unity.render-pipelines.core@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.render-pipelines.core@b19a46951e65)
+    com.unity.shadergraph@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.shadergraph@8d7376ec43ee)
+    com.unity.render-pipelines.universal-config@17.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.render-pipelines.universal-config@fdda01c80fe3)
+    com.unity.collections@6.5.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.collections@a43cabe808ca)
+    com.unity.mathematics@1.4.0 (location: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz\Library\PackageCache\com.unity.mathematics@981956d94fb6)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.05 seconds
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:80
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\Constanza\Documents\COMPU\UNI\4TO_SEMESTRE\GAME_DEVELOPMENT\HuellasDeLuz
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping - 200 - application/grpc 346.1387ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+DisplayProgressbar: Compiling Scripts
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll" in favor of "C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll"
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil, Version=0.11.6.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst@6bb9aca3ef38\Unity.Burst.CodeGen\Unity.Burst.Cecil.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Mono.Cecil, Version=0.11.5.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors - 200 - application/grpc 419.4924ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly - application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 140 defines and 371 references
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Jobs.CodeGen.JobsILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Collections, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with Library\Bee\artifacts\1900b0aE.dag\Unity.Collections.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved UnityEditor.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Managed\UnityEngine\UnityEditor.CoreModule.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Managed\UnityEngine\UnityEngine.CoreModule.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Scripting, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null with C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\Managed\UnityEngine\Unity.Scripting.dll
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil.Rocks, Version=0.11.6.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst@6bb9aca3ef38\Unity.Burst.CodeGen\Unity.Burst.Cecil.Rocks.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly - 200 - application/grpc 2736.3734ms
+ExitCode: 0 Duration: 12s
+[ 848/1090  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[BUSY       6s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[1086/1090  8s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+Assets\01_Scripts\Editor\RescoldoCapturas.cs(35,96): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\01_Scripts\Editor\RescoldoCapturas.cs(35,43): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\01_Scripts\Editor\BahiaCapturas.cs(43,80): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\01_Scripts\Editor\BahiaCapturas.cs(43,41): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\01_Scripts\Editor\BahiaCapturas.cs(54,34): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\01_Scripts\Editor\BahiaCapturas.cs(61,91): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\01_Scripts\Editor\BahiaCapturas.cs(61,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\01_Scripts\Editor\BahiaCapturas.cs(91,29): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\01_Scripts\Editor\OrillaBuilder.cs(238,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\01_Scripts\Editor\RescoldoArte.cs(108,108): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\01_Scripts\Editor\RescoldoArte.cs(108,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\01_Scripts\Editor\RescoldoArte.cs(286,108): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\01_Scripts\Editor\RescoldoArte.cs(286,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\01_Scripts\Editor\RescoldoArte.cs(374,21): warning CS8321: The local function 'S' is declared but never used
+[1087/1090  3s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 140 defines and 371 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[1088/1090  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[1089/1090  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (12.68 seconds), 5 items updated, 1090 evaluated
+Assets\01_Scripts\Editor\RescoldoCapturas.cs(35,96): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\01_Scripts\Editor\RescoldoCapturas.cs(35,43): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\01_Scripts\Editor\BahiaCapturas.cs(43,80): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\01_Scripts\Editor\BahiaCapturas.cs(43,41): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\01_Scripts\Editor\BahiaCapturas.cs(54,34): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\01_Scripts\Editor\BahiaCapturas.cs(61,91): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\01_Scripts\Editor\BahiaCapturas.cs(61,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\01_Scripts\Editor\BahiaCapturas.cs(91,29): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\01_Scripts\Editor\OrillaBuilder.cs(238,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\01_Scripts\Editor\RescoldoArte.cs(108,108): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\01_Scripts\Editor\RescoldoArte.cs(108,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\01_Scripts\Editor\RescoldoArte.cs(286,108): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\01_Scripts\Editor\RescoldoArte.cs(286,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\01_Scripts\Editor\RescoldoArte.cs(374,21): warning CS8321: The local function 'S' is declared but never used
+AssetDatabase: script compilation time: 15.124016s
+Begin MonoManager ReloadAssembly
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 11.02 ms, found 4 plugins.
+Native extension for WindowsStandalone target not found
+Refreshing native plugins compatible for Editor in 6.93 ms, found 4 plugins.
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Huellas de luz
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in 10.952 seconds
+Domain Reload Profiling: 16322ms
+	BeginReloadAssembly (1445ms)
+		DisableScriptedObjects (153ms)
+		CreateAndSetChildDomain (282ms)
+	RebuildCommonClasses (66ms)
+	RebuildNativeTypeToScriptingClass (267ms)
+	initialDomainReloadingComplete (360ms)
+	LoadAllAssembliesAndSetupDomain (3227ms)
+		LoadAssemblies (2006ms)
+		AnalyzeDomain (1304ms)
+			TypeCache.Refresh (883ms)
+				TypeCache.ScanAssembly (840ms)
+			BuildScriptInfoCaches (378ms)
+			ResolveRequiredComponents (35ms)
+	FinalizeReload (10958ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (488ms)
+			ProcessInitializeOnLoadAttributes (7195ms)
+			ProcessInitializeOnLoadMethodAttributes (1642ms)
+			AfterProcessingInitializeOnLoad (26ms)
+		AwakeInstancesAfterBackupRestoration (291ms)
+Starting new worker id: 0 with log in C:/Users/Constanza/Documents/COMPU/UNI/4TO_SEMESTRE/GAME_DEVELOPMENT/HuellasDeLuz/Logs/AssetImportWorkerHW0.log
+Refreshing native plugins compatible for Editor in 8.30 ms, found 4 plugins.
+
+Asset Pipeline Refresh (id=a91bd70143a98784fb1d988fc1528686): Total: 35.455 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=13483 ms
+		Asset DB Callback time: managed=693 ms, native=89 ms
+		Scripting: domain reloads=1, domain reload time=5779 ms, compile time=15133 ms, other=275 ms
+		Project Asset Count: scripts=1563, non-scripts=3583
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 69.178ms
+	ApplyChangesToAssetFolders: 2.666ms
+	Scan: 539.926ms
+	Collect global state as custom dependencies: 15.995ms
+	OnSourceAssetsModified: 3.284ms
+	CategorizeScriptCompilationAssets: 368.798ms
+	ProcessAssetsWithTransientArtifactChanges: 393.174ms
+	CategorizeAssets: 247.011ms
+	CompileScripts: 15132.965ms
+	ImportOutOfDateAssets: 11353.091ms (11037.728ms without children)
+		ReloadNativeAssets: 0.098ms
+		UnloadImportedAssets: 2.628ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.816ms
+		ImportSchedulerStart: 309.813ms
+	PostProcessAllAssets: 701.427ms
+		VCAutoAddAssetPostprocess 3.707ms
+		XRBuildSystem.XRAssetImported 2.200ms
+		PostProcessCallbackCreateDeferredMaterials 0.596ms
+		ShaderAssetModifiedCallback 0.053ms
+		MonoPostProcessAllAssets: 691.618ms
+			AssetPostprocessor.OnPostprocessAllAssets 366.046ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 92.548ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 47.540ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 30.669ms
+			SyncVS.PostprocessSyncProject 15.199ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 9.980ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 8.094ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 7.037ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 7.035ms
+			AssetChangedListener.OnPostprocessAllAssets 6.558ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 5.373ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 3.802ms
+			MaterialPostprocessor.OnPostprocessAllAssets 2.539ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 2.389ms
+			TerrainToolsPostprocessor.OnPostprocessAllAssets 1.906ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 1.765ms
+			SampleDependencyImporterPostProcessor.OnPostprocessAllAssets 1.762ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 1.750ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 1.617ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 1.549ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 1.532ms
+			CinemachineSettings.OnPostprocessAllAssets 1.493ms
+			AssetEvents.OnPostprocessAllAssets 1.415ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 1.254ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 1.244ms
+			PostProcessor.OnPostprocessAllAssets 1.034ms
+			DomainReloadProcessor.OnPostprocessAllAssets 1.016ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.939ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.749ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.622ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.618ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.612ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.606ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.509ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.473ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.401ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.365ms
+	PostAssetChangesProfiler: 18.730ms
+	UnloadStreamsBegin: 12.113ms
+	PersistCurrentRevisions: 0.679ms
+	GenerateScriptTypeHashes: 6.987ms
+	GenerateScriptTypeSerializationHashes: 12.363ms
+	Untracked: 6553.813ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.05 seconds
+Scanning for USB devices : 5.074ms
+Initializing Unity extensions:
+Unloading 41 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 7659 unused Assets / (9.9 MB). Loaded Objects now: 8632.
+Memory consumption went from 457.9 MB to 448.0 MB.
+Total: 54.940600 ms (FindLiveObjects: 2.067300 ms CreateObjectMapping: 9.108300 ms MarkObjects: 25.527000 ms  DeleteObjects: 18.230600 ms)
+
+Opening scene 'Assets/00_Scenes/Mundo2_Rescoldo.unity'
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+d3d12: upload buffer was too small for the requested resource! Size: 16777216. Requested: 18375280.
+Loaded scene 'Assets/00_Scenes/Mundo2_Rescoldo.unity'
+	Deserialize:            81.969 ms
+	Integration:            3226.599 ms
+	Integration of assets:  0.514 ms
+	Thread Wait Time:       0.126 ms
+	Total Operation Time:   3309.209 ms
+Unloading 3 unused Assets / (2.8 KB). Loaded Objects now: 9764.
+Memory consumption went from 0.57 GB to 0.57 GB.
+Total: 37.552700 ms (FindLiveObjects: 1.311800 ms CreateObjectMapping: 3.868800 ms MarkObjects: 32.246300 ms  DeleteObjects: 0.122900 ms)
+
+RESCOLDO malla Llano_Luz activa=True mat=M_RescoldoArte_Luz verts=288 tam=(122.28, 1.11, 371.69)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Rescoldo_Hitos activa=False mat=M_Rescoldo_Hitos verts=43711 tam=(660.62, 394.92, 633.43)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Ojo_Piedra activa=True mat=M_RescoldoArte_Piedra verts=29064 tam=(357.00, 16.74, 224.20)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Escala_Piedra_Solido activa=True mat=M_RescoldoArte_Piedra verts=18424 tam=(231.91, 358.04, 130.84)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Cantera_Luz activa=True mat=M_RescoldoArte_Luz verts=2808 tam=(73.78, 180.04, 286.56)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Rescoldo_Pared activa=False mat=M_Rescoldo_Roca verts=417620 tam=(645.81, 333.58, 708.50)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Caldera_Luz activa=True mat=M_RescoldoArte_Luz verts=4272 tam=(695.18, 185.47, 676.76)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Caldera_Follaje activa=True mat=M_RescoldoArte_Follaje verts=333202 tam=(769.00, 234.70, 749.02)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Rescoldo_Velos activa=False mat=Lit verts=1478 tam=(569.01, 329.00, 577.53)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Puentes_Luz activa=True mat=M_RescoldoArte_Luz verts=1128 tam=(491.70, 58.29, 319.79)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Fragua_Piedra_Solido activa=True mat=M_RescoldoArte_Piedra verts=26368 tam=(168.15, 256.00, 180.43)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Llano_Losas_Piedra activa=True mat=M_RescoldoArte_Piedra verts=34392 tam=(148.71, 3.36, 440.79)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Llano_Piedra_Solido activa=True mat=M_RescoldoArte_Piedra verts=17140 tam=(394.31, 204.94, 460.08)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Caldera_Velo activa=True mat=M_RescoldoArte_Velo verts=2966 tam=(658.70, 331.00, 701.60)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Rescoldo_Corona activa=False mat=M_Rescoldo_Roca verts=30772 tam=(781.26, 143.92, 776.08)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Caldera_Piedra activa=True mat=M_RescoldoArte_Piedra verts=185172 tam=(769.96, 276.29, 749.62)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Caldera_Roca activa=True mat=M_RescoldoArte_Roca verts=370 tam=(756.66, 117.16, 698.40)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Caldera_Pared_Acantilado activa=True mat=M_RescoldoArte_Acantilado verts=328092 tam=(870.92, 335.08, 842.05)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Cantera_Obsidiana_Solido activa=True mat=M_RescoldoArte_Obsidiana verts=26070 tam=(95.03, 213.32, 297.02)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Puentes_Piedra_Solido activa=True mat=M_RescoldoArte_Piedra verts=151632 tam=(546.91, 146.36, 515.91)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+RESCOLDO malla Rescoldo_Suelo activa=True mat=M_Rescoldo_Roca verts=200516 tam=(640.00, 231.16, 635.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HuellasDeLuz.EditorTools.RescoldoArte:Informe () (at Assets/01_Scripts/Editor/RescoldoArte.cs:290)
+
+(Filename: Assets/01_Scripts/Editor/RescoldoArte.cs Line: 290)
+
+MonoPathRemapper: Attempts to remap: 22812; Successful remaps: 210
+Serialized file version minimum: 23, current 23
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Constanza-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Constanza channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 0000000000002EFC, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000002A04, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000002EFC, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000002A04, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3372
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1795629530165,"processId":24688,"allocatedMemory":16987494,"memoryLabels":[{"Default":246318},{"Permanent":15516},{"NewDelete":67091},{"Thread":4205176},{"Manager":31429},{"VertexData":8},{"Geometry":816},{"Texture":24},{"Shader":854603},{"Material":24},{"GfxDevice":57368},{"Animation":5816},{"Audio":1544},{"FreeType":8},{"FontEngine":736},{"Physics":2146},{"Physics2D":16},{"Serialization":1744},{"Input":42840},{"JobScheduler":256},{"TextLib":280},{"Mono":48},{"MonoCode":64},{"ScriptingNativeRuntime":1451860},{"BaseObject":1621896},{"Resource":1208},{"Renderer":3080},{"Transform":4685},{"File":4009},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":16375},{"StaticString":3808},{"Utility":2672694},{"Curl":2676},{"PoolAlloc":2264},{"AI":80},{"TypeTree":14869},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":3432},{"CloudService":8248},{"WebRequest":552},{"VR":47114},{"SceneManager":608},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":2377},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":728},{"Hierarchy":1176},{"UIElements":72},{"CoreStats":13688},{"Identifiers":6768},{"Gui":128},{"EditorUtility":123142},{"VersionControl":8},{"Undo":931},{"AssetDatabase":5019661},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":38905},{"Upm":1912},{"UpmDiagnostics":8},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":268},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3486},{"Windowing":456},{"Licensing":776},{"AssetReference":32},{"IPCStream":32}]}
+~StackAllocator(ALLOC_TEMP_MAIN) m_LastAlloc not NULL. Did you forget to call FreeAllStackAllocations()? To get more information, run app with -diag-temp-memory-leak-validation cmd line argument

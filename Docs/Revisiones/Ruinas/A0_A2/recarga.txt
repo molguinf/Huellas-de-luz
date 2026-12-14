@@ -1,0 +1,14 @@
+Prueba de A0–A2 · 2026-12-13 01:21 · guardado C:/Users/Constanza/AppData/LocalLow/HuellasDeLuz/Huellas de luz\ruinas_autotest.json
+OK    [   1,1s] La partida vuelve con A0, A1 y A2 resueltos
+OK    [   1,1s] Reaparece en el centro de la plaza ((-6.00, 48.05, 326.00))
+OK    [   1,1s] A0: la arcada sigue restaurada, sin repetir el eco
+OK    [   1,1s] A0: la estela ya no se ofrece
+OK    [   1,1s] A1: los tres tramos siguen restaurados
+OK    [   1,1s] A1: la puerta del Barrio sigue abierta
+OK    [   1,1s] A2: los tres recuerdos siguen en el Cuaderno
+OK    [   1,1s] A2: las agujas siguen en 08 · 12 · 18, sin pedestales señalados
+OK    [   1,1s] A2: las puertas siguen abiertas
+OK    [   1,1s] Ninguna cinemática se repite al cargar
+OK    [   1,1s] Objetivo tras A2: «Habla con Nerea, en el mirador del acueducto.»
+OK    [  71,8s] Desde la plaza se vuelve a pie al estribo sur, cruzando el puente restaurado
+OK    [  72,0s] FIN · 12 comprobaciones

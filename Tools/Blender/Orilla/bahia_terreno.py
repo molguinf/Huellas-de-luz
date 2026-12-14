@@ -272,10 +272,19 @@ def losetas_activas():
 
 
 def bajo_detalle(X, Y, losetas):
-    """Máscara de la malla lejana que queda bajo una loseta: se hunde para no pelearse con ella."""
-    m = np.zeros(X.shape, dtype=bool)
-    for r in losetas:
-        m |= (X > r[0] + 5) & (X < r[1] - 5) & (Y > r[2] + 5) & (Y < r[3] - 5)
+    """Máscara de la malla lejana que queda bajo una loseta: se hunde para no pelearse con ella.
+    El margen de 5 m solo se deja en el borde exterior de la zona jugable. Antes se dejaba en el borde de cada
+    loseta, y en las juntas entre dos losetas vecinas la malla lejana asomaba por encima del camino (pulido 2026-11-27)."""
+    def dentro(xx, yy):
+        m = np.zeros(X.shape, dtype=bool)
+        for r in losetas:
+            # Inclusivo: un vértice justo en la junta entre dos losetas pertenece a las dos.
+            m |= (xx >= r[0]) & (xx <= r[1]) & (yy >= r[2]) & (yy <= r[3])
+        return m
+
+    m = dentro(X, Y)
+    for dx, dy in ((5, 0), (-5, 0), (0, 5), (0, -5), (3.6, 3.6), (-3.6, 3.6), (3.6, -3.6), (-3.6, -3.6)):
+        m &= dentro(X + dx, Y + dy)
     return m
 
 
@@ -309,7 +318,10 @@ def construir(nombre, x0, x1, y0, y1, paso, recorte=None, losetas=()):
         rx0, rx1, ry0, ry1 = recorte
         H = np.where((X > rx0) & (X < rx1) & (Y > ry0) & (Y < ry1), H - 6.0, H)
     if len(losetas):
-        H = np.where(bajo_detalle(X, Y, losetas), H - 5.0, H)
+        # 10 m: los caminos tallados (como la Bajamar) son más estrechos que la rejilla de 6 m y la malla lejana
+        # tapaba el fondo. Sobre las Galerías solo 5 m, para no asomar dentro de las cuevas (pulido 2026-11-27).
+        galerias = (X > 646) & (X < 742) & (Y > 36) & (Y < 304)
+        H = np.where(bajo_detalle(X, Y, losetas), H - np.where(galerias, 5.0, 10.0), H)
     verts = np.stack((X.ravel(), Y.ravel(), H.ravel()), axis=1)
     idx = np.arange(X.size).reshape(X.shape)
     caras = np.stack((idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]), axis=-1).reshape(-1, 4)

@@ -52,7 +52,8 @@ namespace HuellasDeLuz.EditorTools
             Transform cameraTarget = BuildPlayer(actions, spawn);
             Camera camera = BuildCamera(actions, cameraTarget);
             MareaDeNubes tide = OrillaBuilder.BuildBay(camera.transform);
-            Set(tide, ("teclaDePrueba", false), ("banderaEnMarcha", BahiaIds.RelojMarcha));
+            // El puerto usa un ciclo ágil y una bajamar más larga para explorar la calzada.
+            Set(tide, ("teclaDePrueba", false), ("banderaEnMarcha", BahiaIds.RelojMarcha), ("duracion", 12f), ("permanencia", 20f), ("aviso", 10f), ("permanenciaBaja", 47f));
 
             world = GameObject.Find("Bahia").transform;
             rock = OrillaBuilder.Mat("M_Orilla_Paisaje", "Huellas/Paisaje");
@@ -91,7 +92,7 @@ namespace HuellasDeLuz.EditorTools
             // Las Galerías no se inundan: las nubes se quedan fuera.
             var dry = new[]
             {
-                new Bounds(new Vector3(670f, -40f, 280f), new Vector3(110f, 62f, 44f)),
+                new Bounds(new Vector3(682f, -43f, 278f), new Vector3(70f, 42f, 44f)),
                 new Bounds(new Vector3(685f, -50f, 150f), new Vector3(90f, 40f, 260f)),
             };
             var deep = new[] { new Bounds(new Vector3(124f, 54f, 301f), new Vector3(86f, 7f, 84f)) };
@@ -99,86 +100,44 @@ namespace HuellasDeLuz.EditorTools
             Set(player.GetComponent<RegresoDeMarea>(), ("zonasSecas", dry), ("zonasHondas", deep), ("zonasDudosas", tricky));
         }
 
-        /// <summary>Texturas y animación de la protagonista. Sigue siendo el modelo de la ronda 1: el aprobado llegará después.</summary>
+        /// <summary>
+        /// Luz para el personaje: su material es URP Lit y la bahía no tiene luces de Unity. La luz sigue a la luna
+        /// de la marea (ver LuzDePersonaje); los sombreadores de la bahía la ignoran.
+        /// </summary>
         static void DressPlayer()
         {
-            Transform model = player.transform.Find("Modelo");
-            const string folder = "Assets/04_Models/Characters/Protagonista/Textures";
-            Material Cloth(string texture, Color tint)
-            {
-                Material m = OrillaBuilder.Mat("M_Prota_" + texture, "Huellas/Alma");
-                m.SetFloat("_UsarVertice", 0f);
-                m.SetTexture("_Base", AssetDatabase.LoadAssetAtPath<Texture2D>($"{folder}/T_Prota_{texture}_Color.png"));
-                m.SetTexture("_Emision", AssetDatabase.LoadAssetAtPath<Texture2D>($"{folder}/T_Prota_{texture}_Emision.png"));
-                m.SetColor("_Tinte", tint);
-                return m;
-            }
-            Material Plain(string name, Color color)
-            {
-                Material m = OrillaBuilder.Mat("M_Prota_" + name, "Huellas/Alma");
-                m.SetFloat("_UsarVertice", 0f);
-                m.SetTexture("_Base", Texture2D.whiteTexture);
-                m.SetColor("_Tinte", color);
-                return m;
-            }
-            var byName = new Dictionary<string, Material>
-            {
-                ["Prota_Cabello"] = Cloth("Cabello", Color.white), ["Prota_Falda"] = Cloth("Falda", Color.white), ["Prota_Manto"] = Cloth("Manto", Color.white), ["Prota_Velos"] = Cloth("Velo", Color.white),
-                ["Prota_Cuerpo"] = Plain("Rostro", new Color(0.09f, 0.1f, 0.15f)), ["Prota_Ojos"] = Plain("Ojos", new Color(3f, 3f, 3.4f)), ["Prota_Botas"] = Plain("Botas", new Color(0.3f, 0.32f, 0.44f)),
-                ["Prota_Vestido"] = Plain("Vestido", new Color(0.72f, 0.74f, 0.82f)), ["Prota_Bufanda"] = Plain("Bufanda", new Color(0.36f, 0.46f, 0.72f)), ["Prota_Medallon"] = Plain("Medallon", new Color(1.2f, 0.9f, 0.5f)),
-            };
-            foreach (Renderer r in model.GetComponentsInChildren<Renderer>())
-            {
-                if (!byName.TryGetValue(r.name, out Material m))
-                    continue;
-                var mats = new Material[r.sharedMaterials.Length];
-                for (int i = 0; i < mats.Length; i++)
-                    mats[i] = m;
-                r.sharedMaterials = mats;
-                r.shadowCastingMode = ShadowCastingMode.Off;
-                r.receiveShadows = false;
-            }
-            Transform B(string n) => Mundo1Builder.FindChild(model, n);
-            Set(player.gameObject.AddComponent<AnimacionProtagonista>(), ("control", player),
-                ("muslo_I", B("LeftUpperLeg")), ("muslo_D", B("RightUpperLeg")), ("rodilla_I", B("LeftLowerLeg")), ("rodilla_D", B("RightLowerLeg")),
-                ("brazo_I", B("LeftUpperArm")), ("brazo_D", B("RightUpperArm")), ("codo_I", B("LeftLowerArm")), ("codo_D", B("RightLowerArm")),
-                ("pecho", B("Chest")), ("cabeza", B("Head")), ("cadera", B("Hips")));
+            var go = new GameObject("Luz_Protagonista");
+            go.transform.SetParent(systems, false);
+            var luz = go.AddComponent<Light>();
+            luz.type = LightType.Directional;
+            luz.shadows = LightShadows.None;
+            luz.intensity = 1f;
+            go.AddComponent<LuzDePersonaje>();
         }
 
+        /// <summary>La protagonista es el prefab de Assets/Personaje (modelo definitivo, Animator y controlador).</summary>
         static Transform BuildPlayer(InputActionAsset actions, Vector3 spawn)
         {
-            var go = new GameObject("Protagonista") { tag = "Player" };
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PersonajeSetup.PrefabPath);
+            if (prefab == null)
+            {
+                PersonajeSetup.Configurar();
+                prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PersonajeSetup.PrefabPath);
+            }
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            go.name = "Protagonista";
             go.transform.SetPositionAndRotation(spawn, Quaternion.Euler(0f, 96f, 0f));
-            var controller = go.AddComponent<CharacterController>();
-            controller.height = 1.8f;
-            controller.radius = 0.35f;
-            controller.center = new Vector3(0f, 0.9f, 0f);
-            controller.slopeLimit = 50f;
-            controller.stepOffset = 0.4f;
-            controller.skinWidth = 0.05f;
-            controller.minMoveDistance = 0f;
-
-            var asset = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/04_Models/Characters/Protagonista/Models/Protagonista.fbx");
-            var model = (GameObject)PrefabUtility.InstantiatePrefab(asset, go.transform);
-            model.name = "Modelo";
-            model.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
             var names = new List<string>();
-            foreach (Renderer r in model.GetComponentsInChildren<Renderer>())
+            foreach (Renderer r in go.GetComponentsInChildren<Renderer>())
                 names.Add(r.name + ":" + r.sharedMaterials.Length);
             Debug.Log("BAHIA mallas protagonista " + string.Join(", ", names));
-            var bones = new List<string>();
-            foreach (Transform t in model.GetComponentsInChildren<Transform>())
-                bones.Add(t.name);
-            Debug.Log("BAHIA huesos " + string.Join(" ", bones));
 
-            var target = new GameObject("CameraTarget").transform;
-            target.SetParent(go.transform, false);
-            target.localPosition = new Vector3(0f, 1.5f, 0f);
-
-            player = go.AddComponent<PlayerController>();
-            Set(player, ("actions", actions), ("cameraTarget", target));
+            player = go.GetComponent<PlayerController>();
+            Set(player, ("actions", actions));
             go.AddComponent<FocoProtagonista>();
-            return target;
+            // Postura del descenso: solo en esta escena, no en el prefab compartido.
+            go.AddComponent<PosturaDeDescenso>();
+            return go.transform.Find("CameraTarget");
         }
 
         static Camera BuildCamera(InputActionAsset actions, Transform cameraTarget)
@@ -290,7 +249,7 @@ namespace HuellasDeLuz.EditorTools
             };
             var list = new List<AudioDirector.NamedClip>();
             foreach (KeyValuePair<string, string> pair in map)
-                list.Add(new AudioDirector.NamedClip { name = pair.Key, clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioFolder}/{pair.Value}.ogg") });
+                list.Add(new AudioDirector.NamedClip { name = pair.Key, clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioFolder}/{pair.Value}.ogg") ?? AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/Resources/Huellas/Sonidos/{pair.Value}.ogg") });
             return list.ToArray();
         }
 

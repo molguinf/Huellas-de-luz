@@ -1,0 +1,29 @@
+OK Q responde después de la llegada
+OK Interacción con Amparo desde el camino
+OK Diálogo avanzado con E
+OK A0 completado en el Umbral
+OK Llegada y checkpoint al pie
+OK Diálogo avanzado con E
+OK Eco de las reglas desde la galería inferior
+OK Depositar sin ceniza conserva la configuración
+OK Se puede retirar y transportar una palada
+OK Se puede corregir la cesta
+OK Guardar y cargar una cesta a media carga
+OK Ascensor 1 llega a 22 m
+OK Ascensor 1 llega a 6 m
+OK Ascensor 1 llega a 22 m
+OK Ascensor 1 llega a 6 m
+OK Las dos cestas pequeñas quedan llenas
+OK Ascensor 1 llega a 22 m
+OK Ascensor 1 llega a 40 m
+OK Ascensor 1 llega a 22 m
+OK Ascensor 1 llega a 6 m
+OK Ascensor 1 llega a 22 m
+OK Ascensor 1 llega a 40 m
+OK La cesta grande acepta dos paladas con ambas pequeñas llenas
+OK Ascensor 3 llega a 60 m
+OK Ascensor 3 llega a 80 m
+OK Diálogo avanzado con E
+OK A1 se completa al hablar con Lía
+OK Paso por el mirador desbloqueado
+OK La resolución y el checkpoint sobreviven a la recarga

@@ -1,0 +1,8 @@
+OK Arranca la escena con el tramo final
+OK A5 habilita la Gran Escala
+OK Subida física hasta el último descanso
+OK El hueco deja caer a la repisa sin reiniciar
+OK El yunque convierte la correa en el tramo final
+OK El tramo forjado se sube desde la repisa
+OK La Puerta del Alba carga Las Ruinas del Recuerdo
+OK La resolución y el cierre quedan guardados antes de cargar el Mundo 3

@@ -177,7 +177,7 @@ Cada una aporta algo nuevo. Las referencias entre comillas son las viñetas de t
 - **Roca Errante:** Musgo pasa junto a distintos acantilados según tu progreso. Si te sientas con ella, te cuenta quién fue Ilen antes del faro.
 - **Cueva de Bruma:** ramal de las Galerías. Si la acompañas a la luz, aparece en la despedida final.
 - **Seis páginas de Ilen:** en miradores y secretos, nunca como recoger por recoger.
-- **Bancos del caminante:** cinco sitios para sentarse. La cámara se abre sola y no pasa nada más: son momentos de contemplación.
+- ~~**Bancos del caminante**~~ (retirados el 2026-11-27, ver sección 16): los miradores siguen; se contempla de pie.
 
 ---
 
@@ -412,7 +412,7 @@ El faro sigue sin luz hasta el final, pero **no está muerto: guarda la memoria 
 
 ### La marea como mecanismo
 
-Cuando el reloj vuelve a andar, la marea cambia sola entre las tres horas, y una campana avisa antes de cada cambio. Sentarse en un banco deja pasar el tiempo hasta la hora siguiente, así que nadie queda esperando ni bloqueado.
+Cuando el reloj vuelve a andar, la marea cambia sola entre las tres horas, y una campana avisa antes de cada cambio. Cada hora dura 80 s (antes 150 s y un banco dejaba pasar el tiempo; los bancos se retiraron el 2026-11-27), así que nadie espera más de minuto y medio.
 
 | Hora | Nivel | Qué abre | Qué cierra |
 |---|---|---|---|
@@ -440,3 +440,40 @@ Eloy no arranca el reloj hasta que lo que traes de Alba y de Noa le demuestra qu
 
 La verdadera prueba viene después. La reja de las Galerías está unida por una cadena a la argolla del puerto. **La marea es la máquina:** hay que amarrar la barca a la argolla con marea alta, único momento en que la barca llega hasta ella. Al bajar la marea, el peso de la barca tira de la cadena y levanta la reja. Las pistas son el mural del puerto, el eco de los estibadores y la frase de Sereno. Hay que dejar pasar el tiempo para que se abra el camino, justo lo que Eloy no sabía hacer.
 
+
+
+---
+
+## 16. Pulido integral (2026-11-27)
+
+Mejora la organización, la comunicación y la presentación de lo que ya existía. No cambia la historia, las soluciones ni la identidad visual.
+
+### Acertijo 3: un solo vocabulario
+- Las cuatro campanas se llaman siempre igual, por su tamaño: **la grande, la mediana, la pequeña y la diminuta**. La grande suena grave y la diminuta, aguda. Lo usan Noa, las cuerdas («Tirar de la cuerda de la campana grande»), los peñascos («Soltar la cuerda de la campana mediana»), el carillón y el Cuaderno. La palabra «grave» solo aparece junto al nombre de la campana.
+- Cada cuerda lleva colgada una campanita del tamaño de la suya, y el carillón tiene las mismas proporciones.
+- La canción no cambia: grande, mediana, pequeña (lo que recuerda Noa) + diminuta, grande, mediana (lo que guarda el carillón).
+- **El final de la canción** tiene sitio y señal: Noa dice que está en el carillón de la plaza, junto al reloj; mientras falta, el carillón reluce y deja escapar una nota de vez en cuando, y el objetivo y el medallón llevan hasta él.
+- **Partitura** en el puesto de Noa: una piedra oscura con seis marcas del tamaño de cada campana. Las tres primeras se ven al conocer a Noa y las tres últimas al oír el carillón. Al tocar bien, cada marca se enciende en oro; una nota equivocada las apaga con un tono mate. Tras dos intentos fallidos, Noa da consejos que orientan sin dar la solución.
+- Noa tararea de verdad las tres primeras notas al terminar de hablar con ella.
+
+### Campanas y cuerdas
+Cada campana soltada tiene su escena en cuatro planos: la campana que se mece, el hilo cruzando la bahía, la llegada al puesto y la vuelta junto a la protagonista. Las posiciones de cámara se buscan en sitios libres desde los que se ve el objetivo (`EncuadreSeguro`). La prueba comprueba que la cámara no entra en la geometría.
+
+### Descenso al puerto: la Puerta del Viento
+- Al sur de la plaza hay una entrada con postes, farolillos y cordeles de banderines que bajan por la ladera. Con el reloj parado está quieta y azul. Cuando el reloj anda, los banderines ondean, los farolillos se vuelven dorados y baja una corriente de motas. La escena del reloj termina mostrándola.
+- Al cruzarla con el reloj en marcha empieza el descenso: la música crece, la protagonista se pone de lado con una postura propia (`PosturaDeDescenso`, solo en esta escena), la velocidad sube poco a poco y la cámara la acompaña en cuatro tiempos: detrás, de costado con la bahía, de frente y alta sobre el puerto. Abajo aparece el título «El Puerto» y vuelve el control.
+- Antes del reloj la bajada se camina sin descenso.
+
+### Orientación
+- Lo pendiente reluce en oro suave mientras hace falta: las campanas de los peñascos (también se oyen), el carillón, los partidores y la argolla. El nicho del ascua se oye.
+- Las zonas tienen nombre al llegar: Paso, Marisma, Jardines, Campanario y Galerías, además de los que ya existían.
+- El objetivo nombra cada paso, también los que faltaban: hablar con Alba y Noa después de ayudarlas, bajar por la Puerta del Viento, leer el mural y escuchar el eco, amarrar la barca y esperar a la marea, y entrar por la reja. El medallón (Q) señala lo mismo.
+- **Ayuda progresiva:** a los 2,5 min sin avanzar se recuerda el medallón, y a los 5 min traza su estela por sí solo una vez.
+- Los acertijos tienen escena de consecuencia: la canción (las corrientes vuelven entre los peñascos), la reja (se levanta y el fondo lleva hasta ella) y el reloj (marea y Puerta del Viento).
+
+### Construcción física
+- `Bahia_Lejos` se hundía bajo las losetas dejando 5 m de margen en el borde de **cada** loseta de 64 m. En cada junta entre dos losetas el terreno lejano asomaba sobre el camino, y se veían baldosas hundidas o a la protagonista metida en la roca. Ahora el margen solo se deja en el borde exterior de la zona jugable, y el hundimiento pasa a ser de 10 m (5 m sobre las Galerías).
+- Las rocas grandes y el arco roto de la playa tienen colisión. Antes se atravesaban. El camino del medallón las rodea.
+
+### Interfaz
+Tipografía Cormorant Garamond (OFL). Velos degradados en lugar de paneles opacos, un rombo y líneas finas como ornamento, la tecla en un círculo y colores perla y oro apagado. Se aplica solo en la Bahía (`InterfazBahia`); el HUD compartido no cambia.

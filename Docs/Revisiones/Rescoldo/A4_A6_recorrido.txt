@@ -1,0 +1,39 @@
+OK Arranca la escena con el tramo final
+OK La marca errónea deja corregir la brasa
+OK Se confirma la marca 1
+OK Se confirma la marca 2
+OK Se confirma la marca 3
+OK A4 enciende la Fragua
+OK La corriente llega al checkpoint del Vado
+OK Salto físico 0 → 1 · posición (31.33, 130.55, 79.68)
+OK Salto físico 1 → 2 · posición (32.49, 131.05, 88.11)
+OK Salto físico 2 → 3 · posición (33.63, 131.45, 96.43)
+OK Salto físico 3 → 4 · posición (34.77, 131.95, 104.75)
+OK Salto físico 4 → 5 · posición (35.88, 132.45, 112.86)
+OK Salto físico 5 → 6 · posición (37.34, 133.05, 120.96)
+OK Salto físico 6 → 7 · posición (40.65, 133.55, 128.32)
+OK Salto físico 7 → 8 · posición (44.13, 133.95, 135.58)
+OK Salto físico 8 → 9 · posición (48.47, 134.03, 144.48)
+OK Salto físico 9 → 10 · posición (51.92, 134.39, 151.55)
+OK Salto físico 10 → 11 · posición (55.46, 134.60, 158.80)
+OK Salto físico 11 → 12 · posición (60.26, 134.74, 164.74)
+OK Salto físico 12 → 13 · posición (66.99, 134.71, 168.61)
+OK Salto físico 13 → 14 · posición (74.02, 134.55, 172.36)
+OK Salto físico 14 → 15 · posición (81.00, 134.38, 176.04)
+OK Salto físico 15 → 16 · posición (87.91, 134.35, 179.67)
+OK Llega a la isla de Columna_1
+OK Salto físico 18 → 19 · posición (114.21, 162.15, 188.84)
+OK Salto físico 19 → 20 · posición (121.99, 162.55, 190.40)
+OK Llega a la isla de Columna_2
+OK Salto físico 22 → 23 · posición (146.12, 190.35, 195.23)
+OK Salto físico 23 → 24 · posición (152.96, 191.15, 195.43)
+OK Salto físico 24 → 25 · posición (159.92, 191.95, 194.58)
+OK Salto físico 25 → 26 · posición (166.68, 192.75, 193.68)
+OK Salto físico 26 → 27 · posición (173.29, 193.55, 192.78)
+OK Salto físico 27 → 28 · posición (180.26, 194.35, 191.81)
+OK Salto físico 28 → 29 · posición (187.07, 195.15, 190.87)
+OK Salto físico 29 → 30 · posición (193.82, 195.95, 189.94)
+OK Salto físico 30 → 31 · posición (200.37, 196.75, 189.03)
+OK Salto físico 31 → 32 · posición (207.27, 197.55, 188.08)
+FALLO No se alcanza (216.29, 200.00, 186.83) a pie desde (210.80, 197.55, 187.59)
+FALLO A5 habilita la Gran Escala

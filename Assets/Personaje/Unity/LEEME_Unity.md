@@ -64,3 +64,12 @@ Si la velocidad del juego es otra, ajusta `Animator.speed = velocidadJuego / vel
 - Con los brazos levantados hacia delante más de ~60°, el poncho se estira de forma visible.
 - Con las rodillas muy flexionadas (muslo > ~65°), las rodillas se marcan a través de la falda delantera.
 - No se ha probado dentro de Unity: la verificación se hizo reimportando el FBX en Blender (ver informe).
+
+## Caminar y Correr rehechos (noviembre 2026)
+
+Los clips Caminar y Correr de este FBX avanzaban demasiado poco y los pies patinaban a la velocidad del juego.
+Ahora se usan los de `Personaje_Etapa03_Locomocion.fbx` (solo esqueleto y clips, 60 fps), generados con
+`Tools/Blender/Protagonista/animar_locomocion.py` para avanzar exactamente 1,8 m/s (caminar) y 7 m/s (correr)
+con la protagonista a 1,7 m. Unity los importa como Humanoid copiando el Avatar de este modelo; los originales
+quedan como `Caminar_Original` y `Correr_Original`. Si cambian las velocidades del PlayerController, hay que
+cambiarlas en el script y volver a exportar.

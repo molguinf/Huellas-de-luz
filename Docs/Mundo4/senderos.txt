@@ -1,0 +1,34 @@
+Pendientes de los senderos (máximo que la protagonista sube: 50°; cómodo: ≤ 30°)
+Principal      pendiente máx  16,3°   desvío máx respecto a la cota del sendero  0,02 m     en (2,7, 198,3) · desvío en (2,9, 196,5)
+Brote1         pendiente máx   4,4°   desvío máx respecto a la cota del sendero  0,00 m     en (-9,2, 129,1) · desvío en (-6,5, 129,9)
+Mirador        pendiente máx   6,2°   desvío máx respecto a la cota del sendero  0,01 m     en (40,9, 163,7) · desvío en (42,7, 162,8)
+Orilla         pendiente máx   6,2°   desvío máx respecto a la cota del sendero  0,01 m     en (1,7, 195,6) · desvío en (0,3, 195,1)
+Estanque       pendiente máx   2,2°   desvío máx respecto a la cota del sendero  0,00 m     en (-4,9, 52,7) · desvío en (-2,5, 52,1)
+Fondo          pendiente máx  19,6°   desvío máx respecto a la cota del sendero  0,02 m     en (-2,7, 362,6) · desvío en (-2,4, 364,8)
+Remanso        pendiente máx  11,0°   desvío máx respecto a la cota del sendero  0,02 m     en (-3,6, 249,6) · desvío en (-0,4, 245,2)
+PieOeste       pendiente máx   4,0°   desvío máx respecto a la cota del sendero  0,00 m     en (-19,0, 336,7) · desvío en (0,1, 330,3)
+CornisaEste    pendiente máx  26,5°   desvío máx respecto a la cota del sendero  0,02 m     en (17,6, 399,7) · desvío en (17,8, 400,1)
+Manantial      pendiente máx   0,0°   desvío máx respecto a la cota del sendero  0,00 m     en (22,3, 420,9) · desvío en (22,3, 420,4)
+Arco           pendiente máx  17,9°   desvío máx respecto a la cota del sendero  0,00 m     en (11,2, 425,4) · desvío en (0,0, 0,0)
+Balsa          pendiente máx  27,5°   desvío máx respecto a la cota del sendero  0,02 m     en (-3,4, 425,5) · desvío en (-5,1, 425,7)
+BajadaOeste    pendiente máx  28,7°   desvío máx respecto a la cota del sendero  0,02 m     en (-26,6, 353,5) · desvío en (-29,0, 345,4)
+Nenufares      pendiente máx  39,7°   desvío máx respecto a la cota del sendero  0,00 m     en (-1,9, 369,1) · desvío en (0,0, 0,0)
+Grieta         pendiente máx   6,6°   desvío máx respecto a la cota del sendero  0,01 m     en (6,1, 399,8) · desvío en (6,1, 400,3)
+Llegada        pendiente máx   1,7°   desvío máx respecto a la cota del sendero  0,00 m     en (0,0, 478,1) · desvío en (0,0, 479,5)
+Anillo         pendiente máx   4,6°   desvío máx respecto a la cota del sendero  0,03 m     en (24,5, 503,1) · desvío en (22,3, 515,1)
+Semilla1       pendiente máx   0,9°   desvío máx respecto a la cota del sendero  0,00 m     en (-25,4, 495,5) · desvío en (-22,8, 493,4)
+Semilla2       pendiente máx  12,7°   desvío máx respecto a la cota del sendero  0,04 m     en (25,0, 514,0) · desvío en (24,0, 515,0)
+Semilla3       pendiente máx   3,5°   desvío máx respecto a la cota del sendero  0,01 m     en (-2,6, 532,8) · desvío en (-0,3, 530,3)
+Promontorio    pendiente máx   0,9°   desvío máx respecto a la cota del sendero  0,00 m     en (0,3, 550,8) · desvío en (0,1, 531,9)
+
+Llegada        y = 0,94
+Brote1         y = 5,96
+Brote2         y = 9,26
+Brote3         y = 12,74
+MuroRaices     y = 14,42
+Lirio1         y = 48,14
+Lirio2         y = 39,55
+Semilla1       y = 14,24
+Semilla2       y = 16,62
+Semilla3       y = 14,37
+Contemplacion  y = 13,65

@@ -1,0 +1,20 @@
+Prueba de Los Jardines (recorrido completo) · 2026-12-13 12:47 · guardado C:/Users/Constanza/AppData/LocalLow/HuellasDeLuz/Huellas de luz\jardines_autotest.json
+      Ruta de (0.00, 13.12, 225.00) a (-8.04, 7.34, 365.04): 44 puntos
+OK    [  40,1s] Diálogo avanzado con E hasta el final
+OK    [  40,1s] Abril cuenta de dónde venía el agua
+OK    [  40,1s] Objetivo: «Sube por la cornisa este hasta el manantial y abre su lirio de piedra.»
+OK    [  40,1s] Sin agua, la guía no cruza la Poza
+      Ruta de (-7.86, 7.49, 365.02) a (22.60, 51.00, 422.60): 64 puntos
+      Sin avanzar hacia (14.00, 50.00, 425.40): en (10.04, 48.21, 427.02), suelo «COL_Arco_Natural», teclas LeftShift+D
+      Sin avanzar hacia (14.00, 50.00, 425.40): en (10.12, 48.45, 426.37), suelo «COL_Arco_Natural», teclas LeftShift+D
+      Sin avanzar hacia (14.00, 50.00, 425.40): en (10.15, 48.46, 426.39), suelo «COL_Arco_Natural», teclas LeftShift+D
+      Sin avanzar hacia (14.00, 50.00, 425.40): en (10.04, 48.42, 426.40), suelo «COL_Arco_Natural», teclas LeftShift+D
+      Sin avanzar hacia (14.00, 50.00, 425.40): en (10.06, 48.32, 426.59), suelo «COL_Arco_Natural», teclas LeftShift+D
+      Sin avanzar hacia (14.00, 50.00, 425.40): en (10.11, 48.32, 426.61), suelo «COL_Arco_Natural», teclas LeftShift+D
+FALLO [ 109,4s] Caminar a (14.00, 50.00, 425.40): atascada en (9.96, 48.18, 426.79)
+FALLO [ 109,4s] Subida por la cornisa este hasta el manantial (y = 48,2)
+FALLO [ 115,9s] Objetivo: «Sube por la cornisa este hasta el manantial y abre su lirio de piedra.»
+FALLO [ 116,5s] Punto seguro: manantial
+OK    [ 117,8s] La escena se recarga con la partida guardada
+      FPS en el editor (orientativo, no es la GPU objetivo): mediana 37, mínimo 9, muestras 116.
+FALLO [ 117,8s] FIN · 9 comprobaciones

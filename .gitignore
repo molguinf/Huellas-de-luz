@@ -107,3 +107,9 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+# Copias de seguridad, compilaciones y recuperación de Unity: fuera del repositorio
+/Builds.zip
+/Backups/
+/Respaldos/
+/Assets/_Recovery/
+/Assets/_Recovery.meta

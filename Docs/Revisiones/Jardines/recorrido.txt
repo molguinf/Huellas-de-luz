@@ -1,0 +1,38 @@
+Prueba de Los Jardines (recorrido completo) · 2026-12-13 11:27 · guardado C:/Users/Constanza/AppData/LocalLow/HuellasDeLuz/Huellas de luz\jardines_autotest.json
+OK    [   0,0s] Llegada al bosque con partida nueva ((0.00, 0.99, -40.00))
+OK    [   0,0s] Objetivo inicial: «Habla con el jardinero que espera junto al camino.»
+OK    [   0,7s] Q traza una estela hacia Olmo (5 puntos)
+OK    [   0,8s] M abre el mapa y detiene el tiempo
+OK    [   0,9s] M vuelve a cerrar el mapa
+OK    [   0,9s] Tab abre el Cuaderno (1 notas en Pistas)
+OK    [   5,2s] Conversación con Olmo
+OK    [   9,2s] Diálogo avanzado con E hasta el final
+OK    [   9,2s] Olmo queda anotado en el Cuaderno
+OK    [   9,2s] Objetivo: «Despierta los brotes de luz dormidos del bosque (0/3).»
+OK    [   9,2s] Con el muro cerrado, la guía no encuentra paso al desfiladero
+OK    [  56,8s] Brote 1: encuadre del despertar
+OK    [  60,1s] Brote 1 despierto
+OK    [  60,1s] Progreso del objetivo: «Despierta los brotes de luz dormidos del bosque (1/3).»
+OK    [  86,9s] Diálogo avanzado con E hasta el final
+OK    [  86,9s] Bruno, en el mirador (opcional)
+OK    [  90,3s] Brote 2: encuadre del despertar
+OK    [  93,5s] Brote 2 despierto
+OK    [  93,5s] Progreso del objetivo: «Despierta los brotes de luz dormidos del bosque (2/3).»
+OK    [ 125,4s] Brote 3: encuadre del despertar
+OK    [ 128,7s] Brote 3 despierto
+OK    [ 128,7s] Progreso del objetivo: «Las raíces se están recogiendo...»
+OK    [ 143,2s] Con los tres brotes, las raíces se recogen y el sendero se abre
+OK    [ 143,2s] El bloqueo del muro desaparece
+OK    [ 143,2s] El objetivo pasa al cañón: «Sigue el cañón hasta la gran cascada seca.»
+OK    [ 157,0s] Con el muro abierto, la guía cruza el desfiladero
+OK    [ 201,9s] Diálogo avanzado con E hasta el final
+OK    [ 201,9s] Abril cuenta de dónde venía el agua
+OK    [ 201,9s] Objetivo: «Sube por la cornisa este hasta el manantial y abre su lirio de piedra.»
+OK    [ 201,9s] Sin agua, la guía no cruza la Poza
+FALLO [ 247,3s] Caída inesperada camino de (-2.50, 44.20, 425.40), desde (-3.64, 43.78, 425.71)
+FALLO [ 247,3s] Subida por la cornisa este hasta el manantial (y = 43,8)
+FALLO [ 253,8s] Objetivo: «Sube por la cornisa este hasta el manantial y abre su lirio de piedra.»
+FALLO [ 254,3s] Punto seguro: manantial
+OK    [ 255,7s] La escena se recarga con la partida guardada
+      FPS en el editor (orientativo, no es la GPU objetivo): mediana 27, mínimo 10, muestras 252.
+FALLO [ 255,7s] FIN · 35 comprobaciones

@@ -31,6 +31,46 @@ namespace HuellasDeLuz.Audio
         Dictionary<string, AudioClip> byName;
         Coroutine fade;
         float musicLevel;
+        readonly Dictionary<string, float> factores = new Dictionary<string, float>();
+        static string fondo;
+
+        /// <summary>Volumen de la música que suena: el de las opciones por el de la canción (las de fondo, suaves).</summary>
+        float Nivel => musicLevel * (currentMusic != null && factores.TryGetValue(currentMusic, out float f) ? f : 1f);
+
+        /// <summary>
+        /// La canción de fondo del mundo (Assets/05_Audio/Background songs), si ya suena. Mientras está puesta, los
+        /// cambios de música por zona o por momento no la sustituyen: la canción sigue.
+        /// </summary>
+        public static string Fondo => fondo;
+
+        public static void PonerFondo(string clave, AudioClip clip, float volumen)
+        {
+            if (Instance == null || clip == null)
+                return;
+            Instance.byName[clave] = clip;
+            Instance.factores[clave] = volumen;
+            fondo = clave;
+            Instance.SwitchMusic(clave);
+        }
+
+        /// <summary>Quita la canción de fondo; con «callar», la música se apaga con un fundido.</summary>
+        public static void QuitarFondo(bool callar)
+        {
+            fondo = null;
+            if (callar && Instance != null)
+                Instance.Callar();
+        }
+
+        void Callar()
+        {
+            currentMusic = null;
+            if (fade != null)
+                StopCoroutine(fade);
+            AudioSource sonando = usingA ? musicA : musicB;
+            AudioSource otra = usingA ? musicB : musicA;
+            otra.Stop();
+            fade = StartCoroutine(Crossfade(sonando, null));
+        }
 
         void Awake()
         {
@@ -77,9 +117,40 @@ namespace HuellasDeLuz.Audio
             musicLevel = GameSettings.MusicVolume;
             if (fade == null)
             {
-                musicA.volume = usingA ? musicLevel : 0f;
-                musicB.volume = usingA ? 0f : musicLevel;
+                float nivel = currentMusic != null ? Nivel : 0f;
+                musicA.volume = usingA ? nivel : 0f;
+                musicB.volume = usingA ? 0f : nivel;
             }
+        }
+
+        /// <summary>
+        /// Efectos comunes de la Bahía (pasos, voces, pistas, checkpoints, errores, Cuaderno) en cualquier escena que no
+        /// traiga su propio director de audio: El Rescoldo y los mundos siguientes. Sin música ni viento: cada mundo pone los suyos.
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void Preparar()
+        {
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= AlCargar;
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += AlCargar;
+        }
+
+        static readonly (string nombre, string archivo)[] Comunes =
+        {
+            ("paso_a", "Sfx_Paso_A"), ("paso_b", "Sfx_Paso_B"), ("voz", "Sfx_Voz"), ("pista", "Sfx_Pista"),
+            ("checkpoint", "Sfx_Checkpoint"), ("error", "Sfx_Error"), ("hojas", "Sfx_Hojas"),
+        };
+
+        static void AlCargar(UnityEngine.SceneManagement.Scene escena, UnityEngine.SceneManagement.LoadSceneMode modo)
+        {
+            if (Instance == null)
+                new GameObject("Audio_Comun").AddComponent<AudioDirector>();
+            foreach (var (nombre, archivo) in Comunes)
+                if (!Instance.byName.ContainsKey(nombre))
+                {
+                    AudioClip clip = Resources.Load<AudioClip>("Huellas/Sonidos/" + archivo);
+                    if (clip != null)
+                        Instance.byName[nombre] = clip;
+                }
         }
 
         public static void Sfx(string name, float volume = 1f)
@@ -107,8 +178,10 @@ namespace HuellasDeLuz.Audio
 
         public static void Music(string name)
         {
-            if (Instance != null)
-                Instance.SwitchMusic(name);
+            if (Instance == null)
+                return;
+            // Con la canción del mundo puesta, ningún tema de zona la corta.
+            Instance.SwitchMusic(fondo ?? name);
         }
 
         void SwitchMusic(string name)
@@ -134,11 +207,13 @@ namespace HuellasDeLuz.Audio
             {
                 float k = t / crossfade;
                 from.volume = start * (1f - k);
-                to.volume = musicLevel * k;
+                if (to != null)
+                    to.volume = Nivel * k;
                 yield return null;
             }
             from.Stop();
-            to.volume = musicLevel;
+            if (to != null)
+                to.volume = Nivel;
             fade = null;
         }
     }

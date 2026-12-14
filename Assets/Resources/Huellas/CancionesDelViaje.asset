@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cafb43bba1640bcbbbc9bfdd605c63b, type: 3}
+  m_Name: CancionesDelViaje
+  m_EditorClassIdentifier: 
+  mundo1: {fileID: 8300000, guid: 8d6133c3b3e599142ab834fc75731ed1, type: 3}
+  mundo2: {fileID: 8300000, guid: 56eee99cd30e1b94bbfdaf77618db509, type: 3}
+  mundo3: {fileID: 8300000, guid: 4422bf09f58ae9a4594668d06e619a07, type: 3}
+  mundo4: {fileID: 8300000, guid: c002a78f2164d504b92ddb057701d6f5, type: 3}
+  mundo5: {fileID: 8300000, guid: 9e565587600052d48a9da866590dd199, type: 3}
+  reencuentro: {fileID: 8300000, guid: 60c382e74b3c0af44911b68a7df06ebb, type: 3}
+  volumenFondo: 0.45
+  volumenReencuentro: 0.7
